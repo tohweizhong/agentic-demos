@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Headless Gemini Enterprise Demo</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f5f7fa; color: #1f2937; }
+    header { background: #1a73e8; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    main { max-width: 1100px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 320px 1fr; gap: 16px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-top: 10px; color: #4b5563; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; }
+    button { background: #1a73e8; color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 13px; cursor: pointer; margin-top: 10px; }
+    button.secondary { background: #e5e7eb; color: #111827; }
+    #messages { height: 420px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; background: #fafafa; }
+    .msg { margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; font-size: 14px; }
+    .msg.user { background: #dbeafe; margin-left: 40px; }
+    .msg.bot { background: #fff; border: 1px solid #e5e7eb; margin-right: 40px; }
+    .meta { font-size: 11px; color: #6b7280; margin-top: 6px; font-family: monospace; word-break: break-all; }
+    pre { background: #111827; color: #e5e7eb; padding: 10px; border-radius: 6px; font-size: 11px; overflow-x: auto; max-height: 200px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Headless Gemini Enterprise Demo (Custom UI over streamAssist)</strong>
+    <span id="status">Ready</span>
+  </header>
+  <main>
+    <section class="card">
+      <h3 style="margin-top:0">Target GE App</h3>
+      <label>Project ID <input id="project" /></label>
+      <label>Location (sg, global, us, eu) <input id="location" /></label>
+      <label>Engine ID <input id="engine" /></label>
+      <button onclick="loadAgents()">Discover Agents (v1alpha)</button>
+      <label>Target Agent (optional)
+        <select id="agent">
+          <option value="">Default Assistant (Core Search / RAG)</option>
+        </select>
+      </label>
+      <label>Active Session <input id="session" readonly placeholder="Auto-created on Turn 1" /></label>
+      <button class="secondary" onclick="resetSession()">New Session</button>
+      <h4>Last REST Request</h4>
+      <pre id="rawReq">{}</pre>
+    </section>
+    <section class="card">
+      <div id="messages"></div>
+      <label>Prompt <textarea id="prompt" rows="3" placeholder="Ask Gemini Enterprise headlessly..."></textarea></label>
+      <button onclick="sendChat()">Send via streamAssist</button>
+    </section>
+  </main>
+  <script>
+    async function init() {
+      const cfg = await (await fetch('/api/config')).json();
+      document.getElementById('project').value = cfg.project_id;
+      document.getElementById('location').value = cfg.location;
+      document.getElementById('engine').value = cfg.engine_id;
+      if (cfg.project_id && cfg.engine_id) {
+        await loadAgents();
+      }
+    }
+    function currentCfg() {
+      return {
+        project_id: document.getElementById('project').value.trim(),
+        location: document.getElementById('location').value.trim(),
+        engine_id: document.getElementById('engine').value.trim(),
+      };
+    }
+    async function loadAgents() {
+      document.getElementById('status').textContent = 'Listing agents...';
+      const resp = await fetch('/api/agents', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(currentCfg())
+      });
+      const data = await resp.json();
+      const sel = document.getElementById('agent');
+      sel.innerHTML = '<option value="">Default Assistant (Core Search / RAG)</option>';
+      (data.agents || []).forEach(a => {
+        const opt = document.createElement('option');
+        opt.value = a.agent_id;
+        opt.textContent = `${a.display_name} [${a.kind}] (${a.agent_id})`;
+        sel.appendChild(opt);
+      });
+      document.getElementById('status').textContent = `Loaded ${(data.agents || []).length} agent(s)`;
+    }
+    function appendMsg(role, text, meta) {
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      if (meta) {
+        const m = document.createElement('div');
+        m.className = 'meta';
+        m.textContent = meta;
+        div.appendChild(m);
+      }
+      const box = document.getElementById('messages');
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+    function resetSession() {
+      document.getElementById('session').value = '';
+      document.getElementById('messages').innerHTML = '';
+    }
+    async function sendChat() {
+      const q = document.getElementById('prompt').value.trim();
+      if (!q) return;
+      document.getElementById('prompt').value = '';
+      appendMsg('user', q);
+      document.getElementById('status').textContent = 'Streaming...';
+      const payload = {
+        ...currentCfg(),
+        query: q,
+        session: document.getElementById('session').value.trim() || null,
+        agent_id: document.getElementById('agent').value || null,
+      };
+      const resp = await fetch('/api/chat', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+      });
+      const data = await resp.json();
+      if (data.error) {
+        appendMsg('bot', 'ERROR: ' + data.error);
+      } else {
+        if (data.session) document.getElementById('session').value = data.session;
+        document.getElementById('rawReq').textContent = JSON.stringify({url: data.request_url, body: data.request_body}, null, 2);
+        appendMsg('bot', data.text || '(empty response)', `state=${data.state} | assistToken=${data.assist_token}`);
+      }
+      document.getElementById('status').textContent = 'Ready';
+    }
+    init();
+  </script>
+</body>
+</html>
