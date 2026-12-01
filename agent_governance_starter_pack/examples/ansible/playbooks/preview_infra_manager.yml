@@ -1,0 +1,44 @@
+---
+- name: Create Infrastructure Manager preview for GEAP spoke project
+  hosts: localhost
+  gather_facts: false
+  vars:
+    gcp_access_token: "{{ lookup('env', 'GCP_ACCESS_TOKEN') }}"
+    im_location: "asia-southeast1"
+    tf_version_constraint: "1.5.7"
+  tasks:
+    - name: Verify required inputs are set
+      ansible.builtin.assert:
+        that:
+          - gcp_access_token | length > 0
+          - mgmt_project_id is defined
+          - preview_id is defined
+          - git_repo is defined
+          - git_ref is defined
+          - git_dir is defined
+          - deployer_sa is defined
+        fail_msg: "Provide GCP_ACCESS_TOKEN and mgmt_project_id, preview_id, git_repo, git_ref, git_dir, deployer_sa."
+
+    - name: Trigger Infrastructure Manager preview
+      ansible.builtin.uri:
+        url: "https://config.googleapis.com/v1/projects/{{ mgmt_project_id }}/locations/{{ im_location }}/previews?previewId={{ preview_id }}"
+        method: POST
+        headers:
+          Authorization: "Bearer {{ gcp_access_token }}"
+          Content-Type: "application/json"
+        body_format: json
+        body:
+          serviceAccount: "{{ deployer_sa }}"
+          previewMode: "DEFAULT"
+          terraformBlueprint:
+            gitSource:
+              repo: "{{ git_repo }}"
+              directory: "{{ git_dir }}"
+              ref: "{{ git_ref }}"
+          tfVersionConstraint: "{{ tf_version_constraint }}"
+        status_code: [200, 202]
+      register: preview_op
+
+    - name: Print Infrastructure Manager operation name
+      ansible.builtin.debug:
+        msg: "Started preview operation: {{ preview_op.json.name }}"

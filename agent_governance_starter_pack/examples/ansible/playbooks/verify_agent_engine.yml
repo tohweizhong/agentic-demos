@@ -1,0 +1,17 @@
+---
+- name: Read-only verification of Vertex AI Reasoning Engine instances
+  hosts: localhost
+  gather_facts: false
+  vars:
+    region: "asia-southeast1"
+  tasks:
+    - name: List live ReasoningEngine resources in spoke project
+      google.cloud.gcp_vertexai_reasoning_engine_info:
+        project: "{{ spoke_project_id }}"
+        region: "{{ region }}"
+        auth_kind: application
+      register: engines
+
+    - name: Display discovered agent engines
+      ansible.builtin.debug:
+        var: engines.resources
