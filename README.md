@@ -32,6 +32,7 @@ Self-contained demos, starter packs, utilities, and codelabs for Gemini Enterpri
   * [ge_wif_scim_check](./ge_utils/ge_wif_scim_check/): Script to check a Workforce Identity Federation pool for SCIM tenants and provider attribute mappings.
   * [ge_connector_iam_test](./ge_utils/ge_connector_iam_test/): Repeatable test of connector-level IAM for a Custom MCP connector in classic Gemini Enterprise, with a Go MCP server.
   * [ge_headless_demo](./ge_utils/ge_headless_demo/): Zero-dependency Python and HTML demo calling Gemini Enterprise headlessly over regional REST (`streamAssist` v1 and `v1alpha` agent discovery).
+  * [ge_agy_quota_monitor](./ge_utils/ge_agy_quota_monitor/): Script to check Gemini Enterprise and Google Antigravity weekly pooled Weighted Token Unit (WTU) quota usage from Cloud Monitoring.
 
 ## Codelabs
 
