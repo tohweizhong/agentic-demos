@@ -140,7 +140,7 @@ Then set the backend in `.env`:
 | Backend | Settings in `.env` | Status |
 |---|---|---|
 | Gemini Developer API (default) | `GEMINI_API_KEY` from Google AI Studio | Tested on 12 Nov 2026. |
-| Vertex AI | `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION=global`, and `gcloud auth application-default login` | **Not tested.** The Decisions API on Vertex AI is in early access. The project must be on the allowlist. |
+| Vertex AI | `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION=global`, and `gcloud auth application-default login` | Tested on 05 Dec 2026 (`gemini-decision-exp`, `global`). The Decisions API on Vertex AI is in early access. The project must be on the allowlist. |
 
 To confirm the setup, send one real request:
 
@@ -273,9 +273,11 @@ adk run decisions_agent
 
 The session state shows `category`, `routed_to`, `model_tier`, and `complexity_score`.
 
-## Results on 12 Nov 2026
+## Results
 
 These numbers come from single runs from Singapore. They are not benchmarks.
+
+### Gemini Developer API (12 Nov 2026)
 
 | Run | Result |
 |---|---|
@@ -284,6 +286,21 @@ These numbers come from single runs from Singapore. They are not benchmarks.
 | `eval` (24 synthetic emails) | 24 of 24 correct, mean confidence 0.99. The emails are easy. |
 | `compare` | Decisions API 396 ms. `gemini-3.5-flash-lite` 46,122 ms in the first run and 5,846 ms in a second run (the service was slow that day). 5 of 6 answers agreed. |
 | ADK agent | Routed a damage claim to `damage_claim_agent` and selected the pro tier. |
+
+### Vertex AI (05 Dec 2026)
+
+Tested with `gemini-decision-exp` in `global` on an allowlisted project.
+
+| Run | Result |
+|---|---|
+| `scripts/check_api.py` (3 questions) | HTTP 200, 391 input tokens, 0 output tokens, 2,135 ms |
+| `triage` (6 questions) | 543 input tokens, 0 output tokens, 1,543 ms |
+| `tools` (2 questions) | 302 input tokens, 0 output tokens, 388 ms |
+| `multimodal` (4 questions, 1 image) | 1,375 input tokens, 0 output tokens, 1,735 ms |
+| `eval` (24 synthetic emails) | 24 of 24 correct, mean confidence 0.99, 4,876 input tokens, median latency 395 ms |
+| `judge` (20 synthetic answers) | 20 of 20 correct, Cohen's kappa 1.00, 3 review rows, 8,020 input tokens |
+| `compare` | Decisions API 317 ms. `gemini-3.5-flash-lite` 2,180 ms. 5 of 6 answers agreed. |
+| ADK agent | Routed a damage claim (`confidence 1.00`, 409 ms) to `damage_claim_agent` and selected the pro tier (`complexity_score 1.67`). |
 
 ## Cost
 
@@ -316,7 +333,8 @@ change the input text or the questions.
   `gemini-4-argon`. On 12 Nov 2026, the flash and pro models returned `504`, so the ADK
   test used `MODEL_TIER_FLASH` and `MODEL_TIER_PRO` overrides in `.env`. You can set
   these overrides for any model.
-- **Vertex AI** is not tested.
+- **Vertex AI early access.** Tested on 05 Dec 2026 with `gemini-decision-exp` in `global`.
+  The project must be on the allowlist, and the caller needs `aiplatform.endpoints.predict`.
 - **`include_none_of_above`** is not in the official documentation. The `tools` command
   adds a `none` option as a normal option.
 
