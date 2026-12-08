@@ -11,6 +11,7 @@ Self-contained demos, starter packs, utilities, and codelabs for Gemini Enterpri
 * [gemini_decisions_api](./gemini_decisions_api/): Gemini Decisions API demo: typed yes/no, choice, and score decisions in Python, an evaluation command, and an ADK router agent.
 * [okf_context_sets](./okf_context_sets/): Push an Open Knowledge Format (OKF) bundle into a Knowledge Catalog context set with `kcmd`, pull it back, load a matching BigQuery table, and test it in a Gemini Enterprise app.
 * [agents_cli](./agents_cli/): Agents generated and managed with `agents-cli` (for example `hr-onboarding-agent`).
+* [antigravity_port_demos](./antigravity_port_demos/): Three self-contained 4-minute Google Antigravity demos (Cymbal Port): live Databricks yard route optimization, offline Finance PDF/CSV invoice reconciliation with `/learn` and Automations, and governed Terraform security audit with strict Permission Presets.
 
 ## ADK and Agent-to-Agent (A2A)
 

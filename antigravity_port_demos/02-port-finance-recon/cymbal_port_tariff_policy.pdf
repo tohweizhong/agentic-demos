@@ -1,0 +1,118 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2659 >>
+stream
+BT
+/F2 18 Tf
+1 0 0 1 48 760 Tm
+(CYMBAL PORT TERMINAL AUTHORITY) Tj
+/F2 13 Tf
+1 0 0 1 48 733 Tm
+(Port Tariff and Vessel Billing Policy Schedule \(2026 Synthetic Demo\)) Tj
+/F1 10 Tf
+1 0 0 1 48 711 Tm
+(Document ID: CPT-FIN-2026-04   |   Effective: 01 Jan 2026   |   Currency: Singapore Dollars \(SGD\)) Tj
+/F1 10 Tf
+1 0 0 1 48 692 Tm
+(-----------------------------------------------------------------------------------------------) Tj
+/F2 12 Tf
+1 0 0 1 48 673 Tm
+(1. Base Container Handling Fee) Tj
+/F1 10 Tf
+1 0 0 1 48 652 Tm
+(Every vessel call pays a standard Base Handling Fee of SGD 18.00 per TEU handled.) Tj
+/F1 10 Tf
+1 0 0 1 48 633 Tm
+(Formula: base_handling_sgd = teu_count * 18.00) Tj
+/F1 10 Tf
+1 0 0 1 48 614 Tm
+( ) Tj
+/F2 12 Tf
+1 0 0 1 48 595 Tm
+(2. Rule 1 - Reefer Power Surcharge) Tj
+/F1 10 Tf
+1 0 0 1 48 574 Tm
+(Refrigerated containers pay SGD 45.00 per reefer plug-hour connected to shore power.) Tj
+/F1 10 Tf
+1 0 0 1 48 555 Tm
+(Formula: reefer_surcharge_sgd = reefer_plug_hours * 45.00) Tj
+/F1 10 Tf
+1 0 0 1 48 536 Tm
+(Audit rule: Reefer power surcharge applies ONCE per vessel stay. Duplicate surcharges must be refunded.) Tj
+/F1 10 Tf
+1 0 0 1 48 517 Tm
+( ) Tj
+/F2 12 Tf
+1 0 0 1 48 498 Tm
+(3. Rule 2 - Quay Crane Usage Tariff \(Standard vs Overtime\)) Tj
+/F1 10 Tf
+1 0 0 1 48 477 Tm
+(Standard shift rate: SGD 650.00 per crane-hour for the first 12 crane-hours \(hours 1 through 12\).) Tj
+/F1 10 Tf
+1 0 0 1 48 458 Tm
+(Overtime shift rate: SGD 975.00 per crane-hour ONLY for crane-hours strictly exceeding 12 hours.) Tj
+/F1 10 Tf
+1 0 0 1 48 439 Tm
+(Formula: crane_fee_sgd = min\(crane_hours, 12\) * 650.00 + max\(crane_hours - 12, 0\) * 975.00) Tj
+/F1 10 Tf
+1 0 0 1 48 420 Tm
+(Audit rule: Billing overtime rates \(SGD 975/hr\) on standard hours \(1 to 12\) is an invalid overcharge.) Tj
+/F1 10 Tf
+1 0 0 1 48 401 Tm
+( ) Tj
+/F2 12 Tf
+1 0 0 1 48 382 Tm
+(4. Rule 3 - Transshipment Volume Rebate) Tj
+/F1 10 Tf
+1 0 0 1 48 361 Tm
+(Eligibility: cargo_type MUST equal TRANSSHIPMENT AND teu_count MUST strictly exceed 5,000 TEUs.) Tj
+/F1 10 Tf
+1 0 0 1 48 342 Tm
+(Discount: 10 percent rebate applied to Base Handling Fee only \(0.10 * teu_count * 18.00\).) Tj
+/F1 10 Tf
+1 0 0 1 48 323 Tm
+(Vessels with 5,000 TEUs or fewer, or non-transshipment cargo, receive SGD 0.00 volume rebate.) Tj
+/F1 10 Tf
+1 0 0 1 48 304 Tm
+( ) Tj
+/F2 12 Tf
+1 0 0 1 48 285 Tm
+(5. Total Expected Vessel Invoice Formula) Tj
+/F1 10 Tf
+1 0 0 1 48 264 Tm
+(expected_sgd = base_handling_sgd - volume_rebate_sgd + crane_fee_sgd + reefer_surcharge_sgd) Tj
+/F1 10 Tf
+1 0 0 1 48 245 Tm
+(Any positive variance \(billed_sgd - expected_sgd > 0.01\) must be flagged for CFO dispute recovery.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3107
+%%EOF
