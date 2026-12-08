@@ -6,7 +6,7 @@ Three self-contained 4-minute Google Antigravity demos tailored for maritime and
 
 | Folder | Persona | Data Source | Antigravity Features |
 | --- | --- | --- | --- |
-| [01-port-ops-route](./01-port-ops-route/) | Port Ops and Engineering | Live Databricks SQL warehouse (plus offline CSV backups) | Databricks plugin and CLI, Python route optimization, HTML map, `/browser` |
+| [01-port-ops-route](./01-port-ops-route/) | Port Ops and Engineering | Live Databricks SQL warehouse (plus offline CSV backups) | Databricks plugin and CLI, Python route optimization, native `generative_ui` HTML map |
 | [02-port-finance-recon](./02-port-finance-recon/) | Finance and Commercial Ops | Local CSV and PDF (`cymbal_port_invoices.csv`, `cymbal_port_tariff_policy.pdf`) | `@` file references, Python audit script, HTML report, `/learn` Skill, Automations |
 | [03-port-it-audit](./03-port-it-audit/) | IT, Platform, and Security | Local Terraform repo (`main.tf`, `port_security_baseline.md`) | Multi-project switch, strict Permission Presets, Review diff, human approval gate |
 

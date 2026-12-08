@@ -11,4 +11,4 @@ Synthetic maritime port operations demo for Google Antigravity.
 
 1. Copy `.env.example` to `.env` and fill in your Databricks host, warehouse ID, and schema.
 2. Run `databricks auth login --host "$DATABRICKS_HOST"`.
-3. Open this folder as a Project in Antigravity and ask the agent to query the live tables, optimize AGV routing in Python, and verify the generated HTML terminal map with `/browser`.
+3. Open this folder as a Project in Antigravity and ask the agent to query the live tables, optimize AGV routing in Python, and render the interactive HTML terminal map with native `generative_ui` (inline widget and side-pane artifact).
