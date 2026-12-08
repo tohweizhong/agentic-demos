@@ -2,9 +2,9 @@
 
 Follow these rules for fast, deterministic execution in this project:
 
-1. **Databricks SQL shortcut (Turn 1):** Read `DATABRICKS_HOST`, `DATABRICKS_WAREHOUSE_ID`, and `DATABRICKS_SCHEMA` from `.env`. Query live tables with one `databricks` CLI call:
+1. **Databricks SQL shortcut (Turn 1):** Read `DATABRICKS_HOST`, `DATABRICKS_WAREHOUSE_ID`, and `DATABRICKS_SCHEMA` from `.env`. Query live tables with one `databricks` CLI call (pass `DATABRICKS_HOST` as an env var, not `--host`):
    ```bash
-   databricks --host "$DATABRICKS_HOST" api post /api/2.0/sql/statements --json "{\"warehouse_id\":\"$DATABRICKS_WAREHOUSE_ID\",\"statement\":\"SELECT * FROM ${DATABRICKS_SCHEMA}.berth_schedule\",\"wait_timeout\":\"30s\"}"
+   DATABRICKS_HOST="$DATABRICKS_HOST" databricks api post /api/2.0/sql/statements --json "{\"warehouse_id\":\"$DATABRICKS_WAREHOUSE_ID\",\"statement\":\"SELECT * FROM ${DATABRICKS_SCHEMA}.berth_schedule\",\"wait_timeout\":\"30s\"}"
    ```
    Do not read external Databricks skill guides or probe CLI flags first.
 2. **Deterministic optimizer and HTML map (Turn 2):** Run `python3 templates/render_map.py` directly. It queries live Databricks SQL (with automatic CSV fallback), computes priority-first minimum-deadhead routes, and renders `port_route_map.html` from `templates/route_map.html` (preserving the animated AGV moving dots). Do not write new HTML or CSS from scratch.
