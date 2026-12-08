@@ -1,8 +1,7 @@
 # Project Guidance: Port Billing Reconciliation
 
-Follow these rules for fast, reliable execution in this project:
+Follow these rules for fast, deterministic execution in this project:
 
-1. **Direct audit:** Read `cymbal_port_invoices.csv` and `cymbal_port_tariff_policy.pdf` directly using Python standard libraries (`csv`, `re`, or built-in PDF reading).
-2. **Single-pass script and HTML:** Write one self-contained Python script (`audit_invoices.py`) that verifies every invoice against all three tariff rules and generates a clean standalone HTML exception report (`finance_exceptions.html`). Do not search or load external web-design guidance.
-3. **Native Antigravity rendering:** Render `finance_exceptions.html` directly inside Antigravity using `generative_ui` (side-pane artifact) instead of running headless Chrome verification scripts.
-4. **Stage pace:** Print a compact table of flagged invoices and total recoverable SGD variance.
+1. **Deterministic tariff audit and HTML report:** Run `python3 templates/render_exception_report.py` directly. It parses `cymbal_port_tariff_policy.pdf`, audits `cymbal_port_invoices.csv` with exact `Decimal` math across Rules 1 to 3, and renders `port_billing_exception_report.html` from `templates/exception_report.html`. Do not write new HTML or CSS from scratch.
+2. **Native Antigravity rendering:** Display `port_billing_exception_report.html` directly inside Antigravity using `generative_ui` (side-pane artifact) instead of headless Chrome.
+3. **Stage pace:** Print a compact table of the flagged invoices, violated rules, and total recoverable SGD variance.
