@@ -13,6 +13,6 @@ Follow these rules for fast, deterministic execution in this project:
    ```bash
    python3 templates/render_map.py --close-berth T02 --delay-hours 2
    ```
-   Then re-render `port_route_map.html`.
-4. **Native Antigravity rendering:** Display `port_route_map.html` inside Antigravity using `generative_ui` (standalone side-pane artifact plus a compact inline `<agent-embed>` widget) instead of headless Chrome.
+   Then republish the updated `port_route_map.html` to the same standalone artifact path using `write_file` (`Overwrite: true`) with `ArtifactMetadata` so the side pane refreshes.
+4. **Consistent side-pane rendering (`generative_ui`):** Never rely on shell `cp` or Python file output alone, because shell commands skip `ArtifactMetadata`. After `templates/render_map.py` writes `port_route_map.html`, read it and save it into the conversation artifact directory using `write_file` with `ArtifactMetadata` (`UserFacing: true`, `RequestFeedback: false`, and a short `Summary`). Omit `<agent-embed>` in chat and reference the artifact link so Antigravity always shows the `</> Port Route Map` card in chat and opens the full-height map in the right-hand side pane.
 5. **Stage pace:** Keep chat summaries concise with baseline minutes, optimized minutes, percentage saved, and per-fleet breakdown.
