@@ -1,0 +1,14 @@
+# Local secrets and generated stage outputs
+.env
+*.env.local
+.DS_Store
+__pycache__/
+.venv/
+
+# Generated live demo outputs in root demo folders
+01-port-ops-route/*.py
+01-port-ops-route/*.html
+01-port-ops-route/*.json
+02-port-finance-recon/*.py
+02-port-finance-recon/*.html
+02-port-finance-recon/.agents/
