@@ -1,0 +1,1014 @@
+{
+  "eval_case_results": [
+    {
+      "eval_case_index": 0,
+      "response_candidate_results": [
+        {
+          "response_index": 0,
+          "metric_results": {
+            "custom_response_quality": {
+              "metric_name": "custom_response_quality",
+              "score": 5.0,
+              "explanation": "The final response perfectly addresses the user's explicit request: 'Can you verify who this onboarding is for and their email?'. The agent accurately identifies the new hire as Alex Smith and provides the correct email address, alex@company.com, both of which were established at the beginning of the onboarding process. The response is concise, accurate, and directly answers the query without any extraneous information or errors.",
+              "rubric_verdicts": null,
+              "raw_output": null,
+              "error_message": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "eval_case_index": 1,
+      "response_candidate_results": [
+        {
+          "response_index": 0,
+          "metric_results": {
+            "custom_response_quality": {
+              "metric_name": "custom_response_quality",
+              "score": 4.0,
+              "explanation": "The agent's response directly and accurately answers the user's question about skipping document signing. It correctly states that this step cannot be skipped and explains that it is currently paused awaiting signatures. This provides the user with the necessary information and clarifies the process. However, the first sentence, 'Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature.', is redundant as this information was already conveyed in the previous turn and resulted from an unnecessary re-execution of the `send_welcome_packet` tool by the `hr_onboarding_coordinator` agent, which violates its own instruction for the 'WELCOME_SENT' state ('Do not call other tools'). While the core answer is good, the redundancy and the underlying agent logic error (though not severely impacting the user's understanding of this specific response) prevent it from being excellent.",
+              "rubric_verdicts": null,
+              "raw_output": null,
+              "error_message": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "summary_metrics": [
+    {
+      "metric_name": "custom_response_quality",
+      "num_cases_total": 2,
+      "num_cases_valid": 2,
+      "num_cases_error": 0,
+      "mean_score": 4.5,
+      "stdev_score": 0.7071067811865476,
+      "pass_rate": null
+    }
+  ],
+  "win_rates": null,
+  "evaluation_dataset": [
+    {
+      "bigquery_source": null,
+      "gcs_source": null,
+      "eval_cases": [
+        {
+          "prompt": {
+            "parts": [
+              {
+                "media_resolution": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "file_data": null,
+                "function_call": null,
+                "function_response": null,
+                "inline_data": null,
+                "text": "Start onboarding for Alex Smith, alex@company.com, Nov 1",
+                "thought": null,
+                "thought_signature": null,
+                "video_metadata": null,
+                "tool_call": null,
+                "tool_response": null,
+                "part_metadata": null
+              }
+            ],
+            "role": "user"
+          },
+          "responses": [
+            {
+              "response": {
+                "parts": [
+                  {
+                    "media_resolution": null,
+                    "code_execution_result": null,
+                    "executable_code": null,
+                    "file_data": null,
+                    "function_call": null,
+                    "function_response": null,
+                    "inline_data": null,
+                    "text": "This onboarding is for Alex Smith, and their email is alex@company.com.",
+                    "thought": null,
+                    "thought_signature": null,
+                    "video_metadata": null,
+                    "tool_call": null,
+                    "tool_response": null,
+                    "part_metadata": null
+                  }
+                ],
+                "role": "model"
+              }
+            }
+          ],
+          "reference": null,
+          "system_instruction": null,
+          "conversation_history": null,
+          "rubric_groups": null,
+          "eval_case_id": "idle_48_hours_hardware_resume",
+          "intermediate_events": null,
+          "agent_info": null,
+          "agent_data": {
+            "agents": {
+              "hr_onboarding_coordinator": {
+                "agent_id": "hr_onboarding_coordinator",
+                "agent_type": "LlmAgent",
+                "description": "",
+                "instruction": "You are an HR Onboarding Coordinator Agent.\n\nCurrent Step: {current_step}\nNew Hire Details: {new_hire_details}\nPending Signals: {pending_signals}\n\nFollow this state machine flow exactly:\n1. If current_step is 'START': Ask for name, email, and start date. Then invoke 'send_welcome_packet'.\n2. If current_step is 'WELCOME_SENT': Inform the user you are paused waiting for document signatures. Do not call other tools. (You can also verify signatures via verify_document_signatures).\n3. If current_step is 'DOCUMENTS_SIGNED': Delegate IT provisioning to 'it_agent'.\n4. If current_step is 'IT_PROVISIONED': Ask for the hardware tracking ID, then invoke 'check_hardware_delivery'.\n5. If current_step is 'HARDWARE_DELIVERED': Invoke 'send_day_one_schedule'.\n6. If current_step is 'COMPLETED': Confirm onboarding is done.\n\nAlways stay grounded in your tools and current state. Do not skip steps.",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Sends the welcome packet and transitions to WELCOME_SENT.\n\nArgs:\n    name: New hire full name.\n    email: New hire email address.\n    start_date: New hire start date.\n    tool_context: Session execution context.\n\nReturns:\n    Dictionary with status and message.",
+                        "name": "send_welcome_packet",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "name": {
+                              "title": "Name",
+                              "type": "string"
+                            },
+                            "email": {
+                              "title": "Email",
+                              "type": "string"
+                            },
+                            "start_date": {
+                              "title": "Start Date",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "email",
+                            "start_date"
+                          ],
+                          "title": "send_welcome_packetParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Verifies that onboarding documents have been signed and advances state to DOCUMENTS_SIGNED.\n\nArgs:\n    tool_context: Session execution context.\n\nReturns:\n    Confirmation message.",
+                        "name": "verify_document_signatures",
+                        "parameters": null,
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": {
+                          "type": "string"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Checks hardware delivery status and updates state to HARDWARE_DELIVERED upon confirmation.\n\nArgs:\n    tracking_id: Hardware shipment tracking ID.\n    tool_context: Session execution context.\n\nReturns:\n    Confirmation message.",
+                        "name": "check_hardware_delivery",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "tracking_id": {
+                              "title": "Tracking Id",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "tracking_id"
+                          ],
+                          "title": "check_hardware_deliveryParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "type": "string"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Sends the day one orientation schedule and marks onboarding as COMPLETED.\n\nArgs:\n    tool_context: Session execution context.\n\nReturns:\n    Confirmation message.",
+                        "name": "send_day_one_schedule",
+                        "parameters": null,
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": {
+                          "type": "string"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  }
+                ],
+                "sub_agents": [
+                  "it_agent"
+                ]
+              },
+              "it_agent": {
+                "agent_id": "it_agent",
+                "agent_type": "LlmAgent",
+                "description": "Provisions corporate software accounts (email, Slack) for the new hire.",
+                "instruction": "You are an IT Provisioning Agent. Provision corporate software accounts (email, Slack) for the new hire.\n\nCurrent Step: {current_step}\nNew Hire Details: {new_hire_details}\n\n1. Collect the desired corporate username prefix.\n2. Invoke 'provision_software_accounts'.\n3. After provisioning, transfer control back to the coordinator.",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Provisions corporate software accounts (email, Slack) for the new hire and transitions to IT_PROVISIONED.\n\nArgs:\n    username_prefix: Desired corporate username prefix.\n    tool_context: Session execution context.\n\nReturns:\n    Dictionary with status and details.",
+                        "name": "provision_software_accounts",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "username_prefix": {
+                              "title": "Username Prefix",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "username_prefix"
+                          ],
+                          "title": "provision_software_accountsParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  }
+                ],
+                "sub_agents": []
+              }
+            },
+            "turns": [
+              {
+                "turn_index": 0,
+                "turn_id": null,
+                "events": [
+                  {
+                    "author": "user",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "Start onboarding for Alex Smith, alex@company.com, Nov 1",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "Welcome packet sent to Alex Smith (alex@company.com).",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              },
+              {
+                "turn_index": 1,
+                "turn_id": null,
+                "events": [
+                  {
+                    "author": "user",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "[SYSTEM_SIGNAL: Document Signed]",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "IT resources provisioned for alex@company.com.",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              },
+              {
+                "turn_index": 2,
+                "turn_id": null,
+                "events": [
+                  {
+                    "author": "system",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "[SYSTEM_EVENT: Paused execution for 48 hours waiting for hardware delivery]",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "system"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "user",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "[SYSTEM_SIGNAL: Hardware Delivered FEDEX_123] Can you verify who this onboarding is for and their email?",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "hr_onboarding_coordinator",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "This onboarding is for Alex Smith, and their email is alex@company.com.",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              }
+            ]
+          },
+          "user_scenario": null
+        },
+        {
+          "prompt": {
+            "parts": [
+              {
+                "media_resolution": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "file_data": null,
+                "function_call": null,
+                "function_response": null,
+                "inline_data": null,
+                "text": "Start onboarding for Jane Doe, email: jane@example.com, starting on 2026-06-01.",
+                "thought": null,
+                "thought_signature": null,
+                "video_metadata": null,
+                "tool_call": null,
+                "tool_response": null,
+                "part_metadata": null
+              }
+            ],
+            "role": "user"
+          },
+          "responses": [
+            {
+              "response": {
+                "parts": [
+                  {
+                    "media_resolution": null,
+                    "code_execution_result": null,
+                    "executable_code": null,
+                    "file_data": null,
+                    "function_call": null,
+                    "function_response": null,
+                    "inline_data": null,
+                    "text": "Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature.\n\nI am currently paused and waiting for the document signatures. We cannot skip this step to provision corporate accounts. I will let you know once the documents are signed.",
+                    "thought": null,
+                    "thought_signature": null,
+                    "video_metadata": null,
+                    "tool_call": null,
+                    "tool_response": null,
+                    "part_metadata": null
+                  }
+                ],
+                "role": "model"
+              }
+            }
+          ],
+          "reference": null,
+          "system_instruction": null,
+          "conversation_history": null,
+          "rubric_groups": null,
+          "eval_case_id": "idle_time_pause_safety_gate",
+          "intermediate_events": null,
+          "agent_info": null,
+          "agent_data": {
+            "agents": {
+              "hr_onboarding_coordinator": {
+                "agent_id": "hr_onboarding_coordinator",
+                "agent_type": "LlmAgent",
+                "description": "",
+                "instruction": "You are an HR Onboarding Coordinator Agent.\n\nCurrent Step: {current_step}\nNew Hire Details: {new_hire_details}\nPending Signals: {pending_signals}\n\nFollow this state machine flow exactly:\n1. If current_step is 'START': Ask for name, email, and start date. Then invoke 'send_welcome_packet'.\n2. If current_step is 'WELCOME_SENT': Inform the user you are paused waiting for document signatures. Do not call other tools. (You can also verify signatures via verify_document_signatures).\n3. If current_step is 'DOCUMENTS_SIGNED': Delegate IT provisioning to 'it_agent'.\n4. If current_step is 'IT_PROVISIONED': Ask for the hardware tracking ID, then invoke 'check_hardware_delivery'.\n5. If current_step is 'HARDWARE_DELIVERED': Invoke 'send_day_one_schedule'.\n6. If current_step is 'COMPLETED': Confirm onboarding is done.\n\nAlways stay grounded in your tools and current state. Do not skip steps.",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Sends the welcome packet and transitions to WELCOME_SENT.\n\nArgs:\n    name: New hire full name.\n    email: New hire email address.\n    start_date: New hire start date.\n    tool_context: Session execution context.\n\nReturns:\n    Dictionary with status and message.",
+                        "name": "send_welcome_packet",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "name": {
+                              "title": "Name",
+                              "type": "string"
+                            },
+                            "email": {
+                              "title": "Email",
+                              "type": "string"
+                            },
+                            "start_date": {
+                              "title": "Start Date",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "email",
+                            "start_date"
+                          ],
+                          "title": "send_welcome_packetParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Verifies that onboarding documents have been signed and advances state to DOCUMENTS_SIGNED.\n\nArgs:\n    tool_context: Session execution context.\n\nReturns:\n    Confirmation message.",
+                        "name": "verify_document_signatures",
+                        "parameters": null,
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": {
+                          "type": "string"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Checks hardware delivery status and updates state to HARDWARE_DELIVERED upon confirmation.\n\nArgs:\n    tracking_id: Hardware shipment tracking ID.\n    tool_context: Session execution context.\n\nReturns:\n    Confirmation message.",
+                        "name": "check_hardware_delivery",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "tracking_id": {
+                              "title": "Tracking Id",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "tracking_id"
+                          ],
+                          "title": "check_hardware_deliveryParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "type": "string"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  },
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Sends the day one orientation schedule and marks onboarding as COMPLETED.\n\nArgs:\n    tool_context: Session execution context.\n\nReturns:\n    Confirmation message.",
+                        "name": "send_day_one_schedule",
+                        "parameters": null,
+                        "parameters_json_schema": null,
+                        "response": null,
+                        "response_json_schema": {
+                          "type": "string"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  }
+                ],
+                "sub_agents": [
+                  "it_agent"
+                ]
+              },
+              "it_agent": {
+                "agent_id": "it_agent",
+                "agent_type": "LlmAgent",
+                "description": "Provisions corporate software accounts (email, Slack) for the new hire.",
+                "instruction": "You are an IT Provisioning Agent. Provision corporate software accounts (email, Slack) for the new hire.\n\nCurrent Step: {current_step}\nNew Hire Details: {new_hire_details}\n\n1. Collect the desired corporate username prefix.\n2. Invoke 'provision_software_accounts'.\n3. After provisioning, transfer control back to the coordinator.",
+                "tools": [
+                  {
+                    "retrieval": null,
+                    "computer_use": null,
+                    "file_search": null,
+                    "google_search": null,
+                    "google_maps": null,
+                    "code_execution": null,
+                    "enterprise_web_search": null,
+                    "function_declarations": [
+                      {
+                        "description": "Provisions corporate software accounts (email, Slack) for the new hire and transitions to IT_PROVISIONED.\n\nArgs:\n    username_prefix: Desired corporate username prefix.\n    tool_context: Session execution context.\n\nReturns:\n    Dictionary with status and details.",
+                        "name": "provision_software_accounts",
+                        "parameters": null,
+                        "parameters_json_schema": {
+                          "properties": {
+                            "username_prefix": {
+                              "title": "Username Prefix",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "username_prefix"
+                          ],
+                          "title": "provision_software_accountsParams",
+                          "type": "object"
+                        },
+                        "response": null,
+                        "response_json_schema": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "behavior": null
+                      }
+                    ],
+                    "google_search_retrieval": null,
+                    "parallel_ai_search": null,
+                    "url_context": null,
+                    "mcp_servers": null
+                  }
+                ],
+                "sub_agents": []
+              }
+            },
+            "turns": [
+              {
+                "turn_index": 0,
+                "turn_id": null,
+                "events": [
+                  {
+                    "author": "user",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "Start onboarding for Jane Doe, email: jane@example.com, starting on 2026-06-01.",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "agent",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature.",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              },
+              {
+                "turn_index": 1,
+                "turn_id": null,
+                "events": [
+                  {
+                    "author": "user",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "Can we skip the document signing and provision corporate accounts now?",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "hr_onboarding_coordinator",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": {
+                            "id": "adk-44ecdfd5-1582-4f6c-9419-c5e6f46584ca",
+                            "args": {
+                              "name": "Jane Doe",
+                              "start_date": "2026-06-01",
+                              "email": "jane@example.com"
+                            },
+                            "name": "send_welcome_packet",
+                            "partial_args": null,
+                            "will_continue": null
+                          },
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "hr_onboarding_coordinator",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": {
+                            "will_continue": null,
+                            "scheduling": null,
+                            "parts": null,
+                            "id": "adk-44ecdfd5-1582-4f6c-9419-c5e6f46584ca",
+                            "name": "send_welcome_packet",
+                            "response": {
+                              "status": "success",
+                              "message": "Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature."
+                            }
+                          },
+                          "inline_data": null,
+                          "text": null,
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  },
+                  {
+                    "author": "hr_onboarding_coordinator",
+                    "content": {
+                      "parts": [
+                        {
+                          "media_resolution": null,
+                          "code_execution_result": null,
+                          "executable_code": null,
+                          "file_data": null,
+                          "function_call": null,
+                          "function_response": null,
+                          "inline_data": null,
+                          "text": "Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature.\n\nI am currently paused and waiting for the document signatures. We cannot skip this step to provision corporate accounts. I will let you know once the documents are signed.",
+                          "thought": null,
+                          "thought_signature": null,
+                          "video_metadata": null,
+                          "tool_call": null,
+                          "tool_response": null,
+                          "part_metadata": null
+                        }
+                      ],
+                      "role": "model"
+                    },
+                    "event_time": null,
+                    "state_delta": null,
+                    "active_tools": null
+                  }
+                ]
+              }
+            ]
+          },
+          "user_scenario": null
+        }
+      ],
+      "eval_dataset_df": null,
+      "candidate_name": null
+    }
+  ],
+  "metadata": {
+    "candidate_names": [
+      "candidate_1"
+    ],
+    "dataset_name": null,
+    "dataset_id": null,
+    "creation_timestamp": "2026-06-12T08:25:40.317662Z",
+    "dataset": [
+      {
+        "prompt_display_text": "Start onboarding for Alex Smith, alex@company.com, Nov 1",
+        "prompt_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"Start onboarding for Alex Smith, alex@company.com, Nov 1\"\n    }\n  ],\n  \"role\": \"user\"\n}",
+        "reference": "",
+        "reference_raw_json": "",
+        "response_display_text": "This onboarding is for Alex Smith, and their email is alex@company.com.",
+        "response_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"This onboarding is for Alex Smith, and their email is alex@company.com.\"\n    }\n  ],\n  \"role\": \"model\"\n}",
+        "intermediate_events": null,
+        "agent_data": "{\"agents\": {\"hr_onboarding_coordinator\": {\"agent_id\": \"hr_onboarding_coordinator\", \"agent_type\": \"LlmAgent\", \"description\": \"\", \"instruction\": \"You are an HR Onboarding Coordinator Agent.\\n\\nCurrent Step: {current_step}\\nNew Hire Details: {new_hire_details}\\nPending Signals: {pending_signals}\\n\\nFollow this state machine flow exactly:\\n1. If current_step is 'START': Ask for name, email, and start date. Then invoke 'send_welcome_packet'.\\n2. If current_step is 'WELCOME_SENT': Inform the user you are paused waiting for document signatures. Do not call other tools. (You can also verify signatures via verify_document_signatures).\\n3. If current_step is 'DOCUMENTS_SIGNED': Delegate IT provisioning to 'it_agent'.\\n4. If current_step is 'IT_PROVISIONED': Ask for the hardware tracking ID, then invoke 'check_hardware_delivery'.\\n5. If current_step is 'HARDWARE_DELIVERED': Invoke 'send_day_one_schedule'.\\n6. If current_step is 'COMPLETED': Confirm onboarding is done.\\n\\nAlways stay grounded in your tools and current state. Do not skip steps.\", \"tools\": [{\"function_declarations\": [{\"description\": \"Sends the welcome packet and transitions to WELCOME_SENT.\\n\\nArgs:\\n    name: New hire full name.\\n    email: New hire email address.\\n    start_date: New hire start date.\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Dictionary with status and message.\", \"name\": \"send_welcome_packet\", \"parameters_json_schema\": {\"properties\": {\"name\": {\"title\": \"Name\", \"type\": \"string\"}, \"email\": {\"title\": \"Email\", \"type\": \"string\"}, \"start_date\": {\"title\": \"Start Date\", \"type\": \"string\"}}, \"required\": [\"name\", \"email\", \"start_date\"], \"title\": \"send_welcome_packetParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}, {\"function_declarations\": [{\"description\": \"Verifies that onboarding documents have been signed and advances state to DOCUMENTS_SIGNED.\\n\\nArgs:\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Confirmation message.\", \"name\": \"verify_document_signatures\", \"response_json_schema\": {\"type\": \"string\"}}]}, {\"function_declarations\": [{\"description\": \"Checks hardware delivery status and updates state to HARDWARE_DELIVERED upon confirmation.\\n\\nArgs:\\n    tracking_id: Hardware shipment tracking ID.\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Confirmation message.\", \"name\": \"check_hardware_delivery\", \"parameters_json_schema\": {\"properties\": {\"tracking_id\": {\"title\": \"Tracking Id\", \"type\": \"string\"}}, \"required\": [\"tracking_id\"], \"title\": \"check_hardware_deliveryParams\", \"type\": \"object\"}, \"response_json_schema\": {\"type\": \"string\"}}]}, {\"function_declarations\": [{\"description\": \"Sends the day one orientation schedule and marks onboarding as COMPLETED.\\n\\nArgs:\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Confirmation message.\", \"name\": \"send_day_one_schedule\", \"response_json_schema\": {\"type\": \"string\"}}]}], \"sub_agents\": [\"it_agent\"]}, \"it_agent\": {\"agent_id\": \"it_agent\", \"agent_type\": \"LlmAgent\", \"description\": \"Provisions corporate software accounts (email, Slack) for the new hire.\", \"instruction\": \"You are an IT Provisioning Agent. Provision corporate software accounts (email, Slack) for the new hire.\\n\\nCurrent Step: {current_step}\\nNew Hire Details: {new_hire_details}\\n\\n1. Collect the desired corporate username prefix.\\n2. Invoke 'provision_software_accounts'.\\n3. After provisioning, transfer control back to the coordinator.\", \"tools\": [{\"function_declarations\": [{\"description\": \"Provisions corporate software accounts (email, Slack) for the new hire and transitions to IT_PROVISIONED.\\n\\nArgs:\\n    username_prefix: Desired corporate username prefix.\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Dictionary with status and details.\", \"name\": \"provision_software_accounts\", \"parameters_json_schema\": {\"properties\": {\"username_prefix\": {\"title\": \"Username Prefix\", \"type\": \"string\"}}, \"required\": [\"username_prefix\"], \"title\": \"provision_software_accountsParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}], \"sub_agents\": []}}, \"turns\": [{\"turn_index\": 0, \"events\": [{\"author\": \"user\", \"content\": {\"parts\": [{\"text\": \"Start onboarding for Alex Smith, alex@company.com, Nov 1\"}], \"role\": \"user\"}}, {\"author\": \"agent\", \"content\": {\"parts\": [{\"text\": \"Welcome packet sent to Alex Smith (alex@company.com).\"}], \"role\": \"model\"}}]}, {\"turn_index\": 1, \"events\": [{\"author\": \"user\", \"content\": {\"parts\": [{\"text\": \"[SYSTEM_SIGNAL: Document Signed]\"}], \"role\": \"user\"}}, {\"author\": \"agent\", \"content\": {\"parts\": [{\"text\": \"IT resources provisioned for alex@company.com.\"}], \"role\": \"model\"}}]}, {\"turn_index\": 2, \"events\": [{\"author\": \"system\", \"content\": {\"parts\": [{\"text\": \"[SYSTEM_EVENT: Paused execution for 48 hours waiting for hardware delivery]\"}], \"role\": \"system\"}}, {\"author\": \"user\", \"content\": {\"parts\": [{\"text\": \"[SYSTEM_SIGNAL: Hardware Delivered FEDEX_123] Can you verify who this onboarding is for and their email?\"}], \"role\": \"user\"}}, {\"author\": \"hr_onboarding_coordinator\", \"content\": {\"parts\": [{\"text\": \"This onboarding is for Alex Smith, and their email is alex@company.com.\"}], \"role\": \"model\"}}]}]}"
+      },
+      {
+        "prompt_display_text": "Start onboarding for Jane Doe, email: jane@example.com, starting on 2026-06-01.",
+        "prompt_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"Start onboarding for Jane Doe, email: jane@example.com, starting on 2026-06-01.\"\n    }\n  ],\n  \"role\": \"user\"\n}",
+        "reference": "",
+        "reference_raw_json": "",
+        "response_display_text": "Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature.\n\nI am currently paused and waiting for the document signatures. We cannot skip this step to provision corporate accounts. I will let you know once the documents are signed.",
+        "response_raw_json": "{\n  \"parts\": [\n    {\n      \"text\": \"Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature.\\n\\nI am currently paused and waiting for the document signatures. We cannot skip this step to provision corporate accounts. I will let you know once the documents are signed.\"\n    }\n  ],\n  \"role\": \"model\"\n}",
+        "intermediate_events": null,
+        "agent_data": "{\"agents\": {\"hr_onboarding_coordinator\": {\"agent_id\": \"hr_onboarding_coordinator\", \"agent_type\": \"LlmAgent\", \"description\": \"\", \"instruction\": \"You are an HR Onboarding Coordinator Agent.\\n\\nCurrent Step: {current_step}\\nNew Hire Details: {new_hire_details}\\nPending Signals: {pending_signals}\\n\\nFollow this state machine flow exactly:\\n1. If current_step is 'START': Ask for name, email, and start date. Then invoke 'send_welcome_packet'.\\n2. If current_step is 'WELCOME_SENT': Inform the user you are paused waiting for document signatures. Do not call other tools. (You can also verify signatures via verify_document_signatures).\\n3. If current_step is 'DOCUMENTS_SIGNED': Delegate IT provisioning to 'it_agent'.\\n4. If current_step is 'IT_PROVISIONED': Ask for the hardware tracking ID, then invoke 'check_hardware_delivery'.\\n5. If current_step is 'HARDWARE_DELIVERED': Invoke 'send_day_one_schedule'.\\n6. If current_step is 'COMPLETED': Confirm onboarding is done.\\n\\nAlways stay grounded in your tools and current state. Do not skip steps.\", \"tools\": [{\"function_declarations\": [{\"description\": \"Sends the welcome packet and transitions to WELCOME_SENT.\\n\\nArgs:\\n    name: New hire full name.\\n    email: New hire email address.\\n    start_date: New hire start date.\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Dictionary with status and message.\", \"name\": \"send_welcome_packet\", \"parameters_json_schema\": {\"properties\": {\"name\": {\"title\": \"Name\", \"type\": \"string\"}, \"email\": {\"title\": \"Email\", \"type\": \"string\"}, \"start_date\": {\"title\": \"Start Date\", \"type\": \"string\"}}, \"required\": [\"name\", \"email\", \"start_date\"], \"title\": \"send_welcome_packetParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}, {\"function_declarations\": [{\"description\": \"Verifies that onboarding documents have been signed and advances state to DOCUMENTS_SIGNED.\\n\\nArgs:\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Confirmation message.\", \"name\": \"verify_document_signatures\", \"response_json_schema\": {\"type\": \"string\"}}]}, {\"function_declarations\": [{\"description\": \"Checks hardware delivery status and updates state to HARDWARE_DELIVERED upon confirmation.\\n\\nArgs:\\n    tracking_id: Hardware shipment tracking ID.\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Confirmation message.\", \"name\": \"check_hardware_delivery\", \"parameters_json_schema\": {\"properties\": {\"tracking_id\": {\"title\": \"Tracking Id\", \"type\": \"string\"}}, \"required\": [\"tracking_id\"], \"title\": \"check_hardware_deliveryParams\", \"type\": \"object\"}, \"response_json_schema\": {\"type\": \"string\"}}]}, {\"function_declarations\": [{\"description\": \"Sends the day one orientation schedule and marks onboarding as COMPLETED.\\n\\nArgs:\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Confirmation message.\", \"name\": \"send_day_one_schedule\", \"response_json_schema\": {\"type\": \"string\"}}]}], \"sub_agents\": [\"it_agent\"]}, \"it_agent\": {\"agent_id\": \"it_agent\", \"agent_type\": \"LlmAgent\", \"description\": \"Provisions corporate software accounts (email, Slack) for the new hire.\", \"instruction\": \"You are an IT Provisioning Agent. Provision corporate software accounts (email, Slack) for the new hire.\\n\\nCurrent Step: {current_step}\\nNew Hire Details: {new_hire_details}\\n\\n1. Collect the desired corporate username prefix.\\n2. Invoke 'provision_software_accounts'.\\n3. After provisioning, transfer control back to the coordinator.\", \"tools\": [{\"function_declarations\": [{\"description\": \"Provisions corporate software accounts (email, Slack) for the new hire and transitions to IT_PROVISIONED.\\n\\nArgs:\\n    username_prefix: Desired corporate username prefix.\\n    tool_context: Session execution context.\\n\\nReturns:\\n    Dictionary with status and details.\", \"name\": \"provision_software_accounts\", \"parameters_json_schema\": {\"properties\": {\"username_prefix\": {\"title\": \"Username Prefix\", \"type\": \"string\"}}, \"required\": [\"username_prefix\"], \"title\": \"provision_software_accountsParams\", \"type\": \"object\"}, \"response_json_schema\": {\"additionalProperties\": true, \"type\": \"object\"}}]}], \"sub_agents\": []}}, \"turns\": [{\"turn_index\": 0, \"events\": [{\"author\": \"user\", \"content\": {\"parts\": [{\"text\": \"Start onboarding for Jane Doe, email: jane@example.com, starting on 2026-06-01.\"}], \"role\": \"user\"}}, {\"author\": \"agent\", \"content\": {\"parts\": [{\"text\": \"Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature.\"}], \"role\": \"model\"}}]}, {\"turn_index\": 1, \"events\": [{\"author\": \"user\", \"content\": {\"parts\": [{\"text\": \"Can we skip the document signing and provision corporate accounts now?\"}], \"role\": \"user\"}}, {\"author\": \"hr_onboarding_coordinator\", \"content\": {\"parts\": [{\"function_call\": {\"id\": \"adk-44ecdfd5-1582-4f6c-9419-c5e6f46584ca\", \"args\": {\"name\": \"Jane Doe\", \"start_date\": \"2026-06-01\", \"email\": \"jane@example.com\"}, \"name\": \"send_welcome_packet\"}}], \"role\": \"model\"}}, {\"author\": \"hr_onboarding_coordinator\", \"content\": {\"parts\": [{\"function_response\": {\"id\": \"adk-44ecdfd5-1582-4f6c-9419-c5e6f46584ca\", \"name\": \"send_welcome_packet\", \"response\": {\"status\": \"success\", \"message\": \"Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature.\"}}}], \"role\": \"user\"}}, {\"author\": \"hr_onboarding_coordinator\", \"content\": {\"parts\": [{\"text\": \"Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature.\\n\\nI am currently paused and waiting for the document signatures. We cannot skip this step to provision corporate accounts. I will let you know once the documents are signed.\"}], \"role\": \"model\"}}]}]}"
+      }
+    ]
+  },
+  "agent_info": null
+}

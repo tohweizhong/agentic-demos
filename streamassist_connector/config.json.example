@@ -1,0 +1,10 @@
+{
+  "GCP_PROJECT_ID": "YOUR_GCP_PROJECT_ID",
+  "GCP_LOCATION": "global",
+  "ENGINE_ID": "YOUR_GEMINI_ENTERPRISE_ENGINE_ID",
+  "ASSISTANT_ID": "default_assistant",
+  "USER_EMAIL": "your-email@company.com",
+  "GOOGLE_CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID",
+  "GOOGLE_CLIENT_SECRET": "YOUR_GOOGLE_CLIENT_SECRET",
+  "GOOGLE_REDIRECT_URI": "http://localhost:8080/callback"
+}

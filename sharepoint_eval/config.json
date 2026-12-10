@@ -1,0 +1,10 @@
+{
+  "TENANT_ID": "96ead54b-9a4d-40a0-9ba2-bbf8140e8a55",
+  "CLIENT_ID": "fe27549f-c527-424f-a502-b87f35bcd143",
+  "CLIENT_SECRET": "YOUR_CLIENT_SECRET",
+  "SHAREPOINT_SITE_HOST": "weizhongt.sharepoint.com",
+  "SHAREPOINT_SITE_PATH": "/sites/sharepoint-site-demo1",
+  "MODEL_NAME": "gemini-2.5-flash",
+  "GCP_PROJECT_ID": "weizhong-project03",
+  "GCP_LOCATION": "us-central1"
+}

@@ -1,0 +1,25 @@
+{
+  "gcp": {
+    "project_id": "weizhong-project03",
+    "project_number": "699113512731",
+    "location": "global",
+    "engine_id": "gemini-enterprise-17623074_1762307482499"
+  },
+  "oauth": {
+    "client_id": "your-google-oauth-client-id.apps.googleusercontent.com",
+    "client_secret": "your-google-oauth-client-secret",
+    "redirect_uri": "http://localhost:8080/auth/callback",
+    "scopes": [
+      "https://www.googleapis.com/auth/cloud-platform",
+      "https://www.googleapis.com/auth/discoveryengine"
+    ]
+  },
+  "connectors": {
+    "jira": {
+      "client_id": "your-jira-oauth-client-id",
+      "client_secret": "your-jira-oauth-client-secret",
+      "instance_url": "https://your-domain.atlassian.net",
+      "redirect_uri": "https://auth.cloudactions.google.com/redirect/success"
+    }
+  }
+}

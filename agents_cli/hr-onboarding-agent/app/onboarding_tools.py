@@ -15,6 +15,7 @@
 import logging
 from typing import Any
 from google.adk.tools.tool_context import ToolContext
+from app.state_schema import OnboardingStep
 
 logger = logging.getLogger(__name__)
 
@@ -189,3 +190,42 @@ def get_company_policy_info(topic: str) -> str:
         "Standard company policies can be found in section 3 of the Employee Handbook. "
         "Available topics I can answer directly: 'working hours', 'dress code', 'benefits', 'holidays'."
     )
+
+
+def get_onboarding_step(tool_context: ToolContext) -> str:
+    """Retrieves the current onboarding step from the session state.
+
+    Args:
+        tool_context: The injected execution context containing session state.
+
+    Returns:
+        The current onboarding step string (e.g., START, WELCOME_SENT).
+    """
+    step = tool_context.state.get("onboarding_step", OnboardingStep.START)
+    return f"Current onboarding step is: {step}"
+
+
+def advance_onboarding_step(new_step: str, tool_context: ToolContext) -> str:
+    """Advances or updates the onboarding state machine to a new step.
+
+    Args:
+        new_step: The new step to transition to (must be one of: START, WELCOME_SENT, DOCUMENTS_SIGNED, IT_PROVISIONED, HARDWARE_DELIVERED, COMPLETED).
+        tool_context: The injected execution context containing session state.
+
+    Returns:
+        A success message confirming the new onboarding step.
+    """
+    valid_steps = {
+        OnboardingStep.START,
+        OnboardingStep.WELCOME_SENT,
+        OnboardingStep.DOCUMENTS_SIGNED,
+        OnboardingStep.IT_PROVISIONED,
+        OnboardingStep.HARDWARE_DELIVERED,
+        OnboardingStep.COMPLETED,
+    }
+    step_upper = new_step.upper().strip()
+    if step_upper not in valid_steps:
+        return f"Invalid step '{new_step}'. Valid steps are: {', '.join(sorted(valid_steps))}."
+
+    tool_context.state.update({"onboarding_step": step_upper})
+    return f"Success! Onboarding progress advanced to step: {step_upper}"

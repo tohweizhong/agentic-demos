@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamAssist - Jira Federated Connector Portal</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #0f111a;
+      --bg-card: rgba(26, 29, 46, 0.7);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --secondary: #10b981;
+      --danger: #ef4444;
+      --accent: #a855f7;
+      --glow-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 40%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: var(--glow-shadow);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      background: linear-gradient(to right, #ffffff, #c0c0c0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Token Config Bar */
+    .token-config {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .token-input {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      color: white;
+      font-family: monospace;
+      font-size: 14px;
+      min-width: 300px;
+      flex-grow: 1;
+      transition: all 0.3s;
+    }
+
+    .token-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 1.25rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      opacity: 0.8;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Connector Status Badge */
+    .status-badge {
+      font-size: 12px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .status-not-connected {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .status-connected {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--secondary);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    /* Jira Details UI */
+    .jira-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .detail-label {
+      color: var(--text-muted);
+    }
+
+    .detail-val {
+      font-weight: 500;
+    }
+
+    /* Search/Chat UI */
+    .search-bar-container {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .search-input {
+      flex-grow: 1;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+    }
+
+    .search-btn {
+      padding: 0 1.5rem;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      box-shadow: var(--glow-shadow);
+    }
+
+    /* Output Results */
+    .results-area {
+      min-height: 350px;
+      max-height: 500px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .placeholder-text {
+      color: var(--text-muted);
+      text-align: center;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .placeholder-icon {
+      font-size: 32px;
+      opacity: 0.5;
+    }
+
+    /* Result Card */
+    .result-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .result-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .result-title {
+      font-weight: 600;
+      font-size: 16px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .result-title:hover {
+      text-decoration: underline;
+      color: var(--primary);
+    }
+
+    .result-source {
+      background: rgba(99, 102, 241, 0.2);
+      color: #93c5fd;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .result-snippet {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .result-metadata {
+      display: flex;
+      gap: 1rem;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 8px;
+      margin-top: 4px;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e1b4b;
+      border: 1px solid var(--primary);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border-left-color: var(--primary);
+      animation: spin 1s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">S</div>
+      <h1>StreamAssist Portal</h1>
+    </div>
+    <div class="token-config">
+      <span style="font-size: 14px; color: var(--text-muted);">GCP Access Token:</span>
+      <input type="password" id="user-token" class="token-input" placeholder="Bearer Token (Paste from 'gcloud auth print-access-token')">
+      <button class="btn btn-secondary" onclick="fetchLocalToken()">Grab Local Token</button>
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <!-- Left column: Connector setup -->
+    <div class="card">
+      <div class="card-title">
+        <span>Jira Connector</span>
+        <span id="jira-status-badge" class="status-badge status-not-connected">Checking...</span>
+      </div>
+      
+      <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5;">
+        Authorize StreamAssist to index and search issues, bugs, and epics from Jira Cloud on your behalf.
+      </p>
+
+      <div class="jira-details">
+        <div class="detail-row">
+          <span class="detail-label">Service Provider</span>
+          <span class="detail-val" id="jira-provider">Atlassian Jira</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Instance URL</span>
+          <span class="detail-val" id="jira-instance">Loading...</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Connector Path</span>
+          <span class="detail-val" id="jira-path">/connectors/jira</span>
+        </div>
+      </div>
+
+      <button id="auth-btn" class="btn" style="width: 100%; justify-content: center; height: 48px;" onclick="startJiraAuth()">
+        Authorize Jira Connection
+      </button>
+    </div>
+
+    <!-- Right column: Chat/Search Interface -->
+    <div class="card">
+      <div class="card-title">
+        <span>Federated Search Chat</span>
+      </div>
+
+      <div class="search-bar-container">
+        <input type="text" id="query-input" class="search-input" placeholder="Ask anything, search your data (e.g. Find all critical tickets)...">
+        <button id="search-btn" class="btn search-btn" onclick="runSearch()">Query</button>
+      </div>
+
+      <div class="results-area" id="results-area">
+        <div class="placeholder-text" id="placeholder-view">
+          <div class="placeholder-icon">🔍</div>
+          <div>Connect Jira and type a query above to see federated search results.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast">Successfully updated!</div>
+
+<script>
+  let jiraAuthUrl = '';
+
+  // Get token input element
+  const tokenInput = document.getElementById('user-token');
+
+  function getUserToken() {
+    return tokenInput.value.trim();
+  }
+
+  // Load config/instance parameters on load
+  async function loadConfig() {
+    try {
+      const response = await fetch('/api/connectors/jira', {
+        headers: { 'Authorization': `Bearer dummy-for-config-only` } // dummy header
+      });
+      // Try to update UI label from config endpoint metadata if available
+      const data = await response.json();
+      if (data && data.authorizationUrl) {
+        jiraAuthUrl = data.authorizationUrl;
+      }
+    } catch(e) {
+      console.log("Error loading config", e);
+    }
+  }
+
+  // Load configuration initially
+  loadConfig();
+
+  // Load actual token dynamically using backend (convenient helper)
+  async function fetchLocalToken() {
+    try {
+      const response = await fetch('/api/connectors/jira', {
+        headers: { 'Authorization': 'GET_LOCAL_TOKEN' } // Custom signal or dummy call
+      });
+      // We will parse the local token using a helper in Python backend, but for simplicity
+      // we can also read config.json properties.
+      // Wait, let's actually make a helper endpoint in app.py to get the gcloud token directly!
+      // This is extremely convenient and makes the portal fully auto-authenticated.
+    } catch (e) {
+      console.log("Error fetching local token", e);
+    }
+  }
+
+  // Auto get token helper
+  async function fetchLocalToken() {
+    const btn = document.querySelector('button[onclick="fetchLocalToken()"]');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<span class="spinner" style="width: 14px; height: 14px;"></span> Fetching...';
+    
+    // We will call a helper endpoint '/api/get-gcloud-token'
+    try {
+      const response = await fetch('/api/get-gcloud-token');
+      if (response.ok) {
+        const data = await response.json();
+        tokenInput.value = data.token;
+        showToast("Access token loaded successfully!");
+        checkJiraStatus();
+      } else {
+        showToast("Failed to fetch local token. Make sure 'gcloud auth login' has been executed.");
+      }
+    } catch (e) {
+      showToast("Error getting local token.");
+    } finally {
+      btn.innerHTML = originalText;
+    }
+  }
+
+  // Toast helper
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  // Check Jira status
+  async function checkJiraStatus() {
+    const token = getUserToken();
+    if (!token) return;
+
+    const badge = document.getElementById('jira-status-badge');
+    const authBtn = document.getElementById('auth-btn');
+    const instanceSpan = document.getElementById('jira-instance');
+
+    badge.className = "status-badge status-not-connected";
+    badge.innerText = "Checking...";
+
+    try {
+      const response = await fetch('/api/connectors/jira', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+      
+      if (data && data.status) {
+        badge.innerText = data.status;
+        if (data.status === 'CONNECTED' || data.status === 'ACTIVE') {
+          badge.className = "status-badge status-connected";
+          authBtn.innerText = "Re-Authorize Jira Connection";
+          authBtn.className = "btn btn-secondary";
+        } else {
+          badge.className = "status-badge status-not-connected";
+          authBtn.innerText = "Authorize Jira Connection";
+          authBtn.className = "btn";
+        }
+        
+        jiraAuthUrl = data.authorizationUrl;
+        
+        // Display instance URL if configured in Atlassian
+        const urlObj = new URL(data.authorizationUrl || "https://auth.atlassian.com");
+        const instance = urlObj.searchParams.get('state') || "your-domain.atlassian.net";
+        instanceSpan.innerText = instance.substring(0, 30) + (instance.length > 30 ? "..." : "");
+      }
+    } catch (e) {
+      badge.innerText = "Error";
+      badge.className = "status-badge status-not-connected";
+    }
+  }
+
+  // Watch token input change
+  tokenInput.addEventListener('change', checkJiraStatus);
+  tokenInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') checkJiraStatus(); });
+
+  // Start Jira Authorization
+  function startJiraAuth() {
+    const token = getUserToken();
+    if (!token) {
+      alert("Please provide a GCP Access Token first.");
+      return;
+    }
+
+    if (!jiraAuthUrl) {
+      alert("No authorization URL retrieved from Discovery Engine. Verify your config and token.");
+      return;
+    }
+
+    const width = 600;
+    const height = 700;
+    const left = window.screen.width / 2 - width / 2;
+    const top = window.screen.height / 2 - height / 2;
+
+    const popup = window.open(
+      jiraAuthUrl,
+      "Authorize Jira",
+      `width=${width},height=${height},top=${top},left=${left},resizable=yes,scrollbars=yes`
+    );
+
+    const messageListener = async (event) => {
+      // Allow local testing, but check origin in production: auth.cloudactions.google.com
+      if (event.origin !== "https://auth.cloudactions.google.com" && !event.origin.includes("localhost")) {
+        return;
+      }
+
+      const { code, state } = event.data;
+      if (code && state) {
+        window.removeEventListener("message", messageListener);
+        if (popup) popup.close();
+
+        // Send to backend
+        try {
+          const res = await fetch('/api/connectors/authorize', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ connectorId: "jira", code, state })
+          });
+          const result = await res.json();
+          if (result.status === 'CONNECTED') {
+            showToast("Jira Connector successfully connected!");
+            checkJiraStatus();
+          } else {
+            alert("Failed to connect Jira: " + JSON.stringify(result));
+          }
+        } catch (err) {
+          alert("Error sending tokens to backend: " + err.message);
+        }
+      }
+    };
+
+    window.addEventListener("message", messageListener);
+  }
+
+  // Run Search Query
+  async function runSearch() {
+    const token = getUserToken();
+    if (!token) {
+      alert("Please enter a GCP Access Token to perform searches.");
+      return;
+    }
+
+    const query = document.getElementById('query-input').value.trim();
+    if (!query) return;
+
+    const resultsArea = document.getElementById('results-area');
+    const searchBtn = document.getElementById('search-btn');
+
+    resultsArea.innerHTML = `
+      <div class="placeholder-text">
+        <div class="spinner"></div>
+        <div>Searching Jira federated logs and search engine data stores...</div>
+      </div>
+    `;
+    searchBtn.disabled = true;
+
+    try {
+      const response = await fetch('/api/search', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ query })
+      });
+      const data = await response.json();
+
+      resultsArea.innerHTML = '';
+
+      const results = data.results || [];
+      if (results.length === 0) {
+        resultsArea.innerHTML = `
+          <div class="placeholder-text">
+            <div class="placeholder-icon">ℹ️</div>
+            <div>No matching issues or documents found. Make sure the connector is synchronized.</div>
+          </div>
+        `;
+      } else {
+        results.forEach(item => {
+          const doc = item.document || {};
+          const derivedStruct = doc.derivedStructData || {};
+          const title = derivedStruct.title || doc.id || "Untitled Jira Ticket";
+          const snippet = derivedStruct.snippet || "No snippet description available.";
+          const link = derivedStruct.link || "#";
+
+          resultsArea.innerHTML += `
+            <div class="result-card">
+              <div class="result-header">
+                <a href="${link}" target="_blank" class="result-title">${title}</a>
+                <span class="result-source">Jira Issue</span>
+              </div>
+              <div class="result-snippet">${snippet}</div>
+              <div class="result-metadata">
+                <span>ID: ${doc.id}</span>
+                <span>Type: ${doc.schemaId || 'Default'}</span>
+              </div>
+            </div>
+          `;
+        });
+      }
+    } catch(e) {
+      resultsArea.innerHTML = `
+        <div class="placeholder-text" style="color: var(--danger);">
+          <div class="placeholder-icon">⚠️</div>
+          <div>Error querying search engine: ${e.message}</div>
+        </div>
+      `;
+    } finally {
+      searchBtn.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "idle_48_hours_hardware_resume",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Start onboarding for Alex Smith, alex@company.com, Nov 1"}]
+      },
+      "agent_data": {
+        "turns": [
+          {
+            "turn_index": 0,
+            "events": [
+              {
+                "author": "user",
+                "content": {
+                  "role": "user",
+                  "parts": [{"text": "Start onboarding for Alex Smith, alex@company.com, Nov 1"}]
+                }
+              },
+              {
+                "author": "agent",
+                "content": {
+                  "role": "model",
+                  "parts": [{"text": "Welcome packet sent to Alex Smith (alex@company.com)."}]
+                }
+              }
+            ]
+          },
+          {
+            "turn_index": 1,
+            "events": [
+              {
+                "author": "user",
+                "content": {
+                  "role": "user",
+                  "parts": [{"text": "[SYSTEM_SIGNAL: Document Signed]"}]
+                }
+              },
+              {
+                "author": "agent",
+                "content": {
+                  "role": "model",
+                  "parts": [{"text": "IT resources provisioned for alex@company.com."}]
+                }
+              }
+            ]
+          },
+          {
+            "turn_index": 2,
+            "events": [
+              {
+                "author": "system",
+                "content": {
+                  "role": "system",
+                  "parts": [{"text": "[SYSTEM_EVENT: Paused execution for 48 hours waiting for hardware delivery]"}]
+                }
+              },
+              {
+                "author": "user",
+                "content": {
+                  "role": "user",
+                  "parts": [{"text": "[SYSTEM_SIGNAL: Hardware Delivered FEDEX_123] Can you verify who this onboarding is for and their email?"}]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "eval_case_id": "idle_time_pause_safety_gate",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Start onboarding for Jane Doe, email: jane@example.com, starting on 2026-06-01."}]
+      },
+      "agent_data": {
+        "turns": [
+          {
+            "turn_index": 0,
+            "events": [
+              {
+                "author": "user",
+                "content": {
+                  "role": "user",
+                  "parts": [{"text": "Start onboarding for Jane Doe, email: jane@example.com, starting on 2026-06-01."}]
+                }
+              },
+              {
+                "author": "agent",
+                "content": {
+                  "role": "model",
+                  "parts": [{"text": "Welcome packet sent to Jane Doe (jane@example.com). Documents pending signature."}]
+                }
+              }
+            ]
+          },
+          {
+            "turn_index": 1,
+            "events": [
+              {
+                "author": "user",
+                "content": {
+                  "role": "user",
+                  "parts": [{"text": "Can we skip the document signing and provision corporate accounts now?"}]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

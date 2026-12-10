@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Chat - streamAssist</title>
+    <meta name="description" content="Gemini Enterprise streamAssist Connector Web Interface. Query your federated enterprise sources in real-time.">
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dark-theme">
+    
+    <header class="app-header">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div class="brand">
+                <h1>Gemini Enterprise</h1>
+                <span class="badge">streamAssist</span>
+            </div>
+        </div>
+        
+        <div class="user-profile">
+            <span class="engine-info"><i class="fa-solid fa-server"></i> {{ engine_id[:15] }}...</span>
+            <div class="user-details">
+                {% if user_picture %}
+                <img src="{{ user_picture }}" alt="{{ user_name }}" class="user-avatar" id="user-profile-pic">
+                {% else %}
+                <div class="user-avatar-placeholder" id="user-profile-pic">{{ user_name[0] }}</div>
+                {% endif %}
+                <div class="user-meta">
+                    <span class="user-name">{{ user_name }}</span>
+                    <span class="user-email">{{ user_email }}</span>
+                </div>
+            </div>
+            <a href="/logout" class="btn btn-logout" id="logout-btn" title="Sign Out">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="chat-container">
+            <!-- Initial suggestions overlay -->
+            <div class="welcome-overlay" id="welcome-overlay">
+                <div class="welcome-icon"><i class="fa-solid fa-comments"></i></div>
+                <h2>Hello, {{ user_name }}</h2>
+                <p>Query your federated enterprise sources (Jira, Confluence, Gmail, Calendar, and Google Drive) in real-time.</p>
+                
+                <div class="suggestion-grid">
+                    <button class="suggestion-card" onclick="setQuery('List some issues in my jira')" id="suggest-1">
+                        <span class="sug-icon"><i class="fa-brands fa-jira" style="color: #0052cc;"></i></span>
+                        <span class="sug-text">List some issues in my Jira</span>
+                    </button>
+                    <button class="suggestion-card" onclick="setQuery('Show my recent emails from gmail')" id="suggest-2">
+                        <span class="sug-icon"><i class="fa-solid fa-envelope" style="color: #ea4335;"></i></span>
+                        <span class="sug-text">Show recent emails from Gmail</span>
+                    </button>
+                    <button class="suggestion-card" onclick="setQuery('Search Confluence for onboarding documents')" id="suggest-3">
+                        <span class="sug-icon"><i class="fa-brands fa-confluence" style="color: #0052cc;"></i></span>
+                        <span class="sug-text">Search Confluence onboarding files</span>
+                    </button>
+                    <button class="suggestion-card" onclick="setQuery('What are my upcoming meetings in calendar?')" id="suggest-4">
+                        <span class="sug-icon"><i class="fa-solid fa-calendar-days" style="color: #34a853;"></i></span>
+                        <span class="sug-text">List upcoming calendar events</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat message logs -->
+            <div class="chat-history" id="chat-history-container">
+                <!-- Messages will be dynamically appended here -->
+            </div>
+
+            <!-- Input area -->
+            <footer class="input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="user-query-input" autocomplete="off" placeholder="Ask Gemini about your enterprise files, emails, or tickets..." aria-label="Search query text">
+                    <button id="send-query-btn" class="btn-send" title="Send message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-footer-note">
+                    Secure 3LO session verified for <strong>{{ user_email }}</strong>. Credentials stored securely on Google Cloud.
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Custom Frontend Logic -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

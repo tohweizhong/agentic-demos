@@ -1,15 +1,13 @@
-name: "hr-onboarding-agent"
-acli_version: "0.4.0"
-agent_directory: "app"
-region: "us-east1"
-base_template: "adk"
-generated_at: "2026-06-12T06:47:31.240199+00:00"
-language: "python"
+name: hr-onboarding-agent
+acli_version: 0.4.0
+agent_directory: app
+region: us-east1
+base_template: adk
+generated_at: '2026-06-12T06:47:31.240199+00:00'
+language: python
 create_params:
-  deployment_target: "agent_runtime"
-  session_type: "none"
-  cicd_runner: "skip"
+  deployment_target: agent_runtime
+  cicd_runner: skip
   include_data_ingestion: false
-  
-  datastore: "none"
-  agent_guidance_filename: "GEMINI.md"
+  datastore: none
+  agent_guidance_filename: GEMINI.md

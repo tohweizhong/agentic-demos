@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jira Direct Search API Client</title>
+    <!-- Modern Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(22, 28, 45, 0.6);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-color: #4285f4;
+            --accent-hover: #357ae8;
+            --text-main: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --glass-blur: blur(12px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(66, 133, 244, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(138, 43, 226, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        header {
+            padding: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #4285f4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-section p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .user-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .search-container {
+            background: var(--card-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            margin-bottom: 2rem;
+        }
+
+        .search-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 1.1rem;
+            color: #fff;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.25);
+        }
+
+        .search-btn {
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .search-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .search-btn:active {
+            transform: scale(0.98);
+        }
+
+        .debug-panel {
+            margin-top: 1rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #818cf8;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.8rem;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .results-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+
+        .ticket-id {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            background: rgba(66, 133, 244, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .badge-todo { background: rgba(156, 163, 175, 0.2); color: #e5e7eb; }
+        .badge-inprogress { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+        .badge-done { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .badge-generic { background: rgba(245, 158, 11, 0.2); color: #fde047; }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .project-tag {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .view-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .view-link:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        .shimmer-card {
+            height: 140px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <h1>Direct Search API</h1>
+            <p>Bypassing Conversational Agent Blocks</p>
+        </div>
+        <div class="user-tag">
+            👤 {{ user_email }}
+        </div>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <h2 class="search-title">Query Federated Data Stores</h2>
+            <p class="search-subtitle">
+                Enter your search terms. Natural language queries are automatically translated into JQL filters under the hood.
+            </p>
+            <div class="input-group">
+                <input type="text" id="queryInput" class="search-input" placeholder="e.g. identity, project = BTS, or status is null..." autofocus>
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+            <div id="debugPanel" class="debug-panel"></div>
+        </div>
+
+        <div id="resultsList" class="results-container">
+            <div class="empty-state">
+                <p>Type a search query and press Search to see results.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const queryInput = document.getElementById('queryInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const resultsList = document.getElementById('resultsList');
+        const debugPanel = document.getElementById('debugPanel');
+
+        async function performSearch() {
+            const query = queryInput.value.strip ? queryInput.value.strip() : queryInput.value.trim();
+            if (!query) return;
+
+            // Render skeleton loader
+            resultsList.innerHTML = `
+                <div class="card shimmer shimmer-card"></div>
+                <div class="card shimmer shimmer-card"></div>
+                <div class="card shimmer shimmer-card"></div>
+            `;
+            debugPanel.style.display = 'none';
+
+            try {
+                const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to fetch search results');
+                }
+
+                // Render debug info
+                const targetSrc = data.source ? data.source.toUpperCase() : 'ALL';
+                debugPanel.textContent = `🎯 Target: ${targetSrc} | ⚡ JQL: ${data.jql_query}`;
+                debugPanel.style.display = 'block';
+
+                if (data.results.length === 0) {
+                    resultsList.innerHTML = `
+                        <div class="empty-state">
+                            <p>No matching tickets or documents found.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                resultsList.innerHTML = '';
+                data.results.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+
+                    let badgeClass = 'badge-generic';
+                    let label = item.type.toUpperCase();
+
+                    if (item.type === 'jira') {
+                        label = item.status || 'JIRA';
+                        const statusLower = label.toLowerCase();
+                        if (statusLower.includes('done') || statusLower.includes('closed')) {
+                            badgeClass = 'badge-done';
+                        } else if (statusLower.includes('progress')) {
+                            badgeClass = 'badge-inprogress';
+                        } else {
+                            badgeClass = 'badge-todo';
+                        }
+                    }
+
+                    const badgeHtml = item.status ? `<span class="badge ${badgeClass}">${label}</span>` : `<span class="badge badge-generic">${label}</span>`;
+                    const keyHtml = item.key ? `<span class="ticket-id">${item.key}</span>` : '';
+
+                    card.innerHTML = `
+                        <div class="card-header">
+                            ${keyHtml}
+                            ${badgeHtml}
+                        </div>
+                        <h3 class="card-title">${escapeHtml(item.title)}</h3>
+                        <div class="card-footer">
+                            <div class="project-tag">
+                                📁 ${item.project || 'External Datastore'}
+                            </div>
+                            <a href="${item.url}" target="_blank" class="view-link">View Original ↗</a>
+                        </div>
+                    `;
+                    resultsList.appendChild(card);
+                });
+
+            } catch (err) {
+                resultsList.innerHTML = `
+                    <div class="empty-state" style="color: #ea4335;">
+                        <p>❌ Error: ${err.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        searchBtn.addEventListener('click', performSearch);
+        queryInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+    </script>
+</body>
+</html>

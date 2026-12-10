@@ -251,3 +251,11 @@ agent_governance_starter_pack/terraform/backend.tf
 
 # Local agent planning scaffolding (keep on disk, do not publish on GitHub)
 **/conductor/
+
+# Session databases
+*.db
+*.sqlite
+*.sqlite3
+
+skaffold
+

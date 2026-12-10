@@ -1,0 +1,18 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Sensitive Configuration & Credentials
+config.json
+session_token.json
+.env
+
+# macOS Specific
+.DS_Store
