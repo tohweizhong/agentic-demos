@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ conference.title }}</title>
+    <meta name="description" content="{{ conference.title }} - Join us for a 1-day deep dive into Google Cloud Technologies, Vertex AI, Gemini, GKE, Cloud Run and database scale.">
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom Theme Styling -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Premium Glassmorphism Navbar -->
+    <header class="app-header">
+        <div class="header-container">
+            <a href="/" class="header-logo" id="logoLink">
+                <span class="logo-dot blue"></span>
+                <span class="logo-dot red"></span>
+                <span class="logo-dot yellow"></span>
+                <span class="logo-dot green"></span>
+                <span class="logo-text">GCT<span class="logo-text-bold">Summit '26</span></span>
+            </a>
+            
+            <!-- Real-time Countdown Timer Widget -->
+            <div class="header-countdown" id="countdownWidget" aria-label="Event Countdown" title="Countdown to Summit Start">
+                <span class="countdown-label">STARTS IN:</span>
+                <div class="countdown-timer">
+                    <div class="countdown-unit"><span class="countdown-num" id="days">00</span><span class="countdown-lbl">d</span></div>:
+                    <div class="countdown-unit"><span class="countdown-num" id="hours">00</span><span class="countdown-lbl">h</span></div>:
+                    <div class="countdown-unit"><span class="countdown-num" id="minutes">00</span><span class="countdown-lbl">m</span></div>:
+                    <div class="countdown-unit"><span class="countdown-num" id="seconds">00</span><span class="countdown-lbl">s</span></div>
+                </div>
+            </div>
+
+            <!-- Accessibility-Minded Theme Toggler -->
+            <button class="theme-toggle" id="themeToggleBtn" aria-label="Toggle light/dark theme" title="Toggle color theme">
+                <!-- Moon Icon (Dark Mode active) -->
+                <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+                <!-- Sun Icon (Light Mode active) -->
+                <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-badge">TECHNICAL CONFERENCE 2026</div>
+            <h1 class="hero-title">{{ conference.title }}</h1>
+            <p class="hero-subtitle">{{ conference.theme }}</p>
+            
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                    <span>{{ conference.date }}</span>
+                </div>
+                <div class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>{{ conference.location }}</span>
+                </div>
+                <div class="meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                    </svg>
+                    <span>{{ conference.timezone }}</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Live Search & Filter Bar -->
+        <section class="search-filter-section" id="searchFilterBar">
+            <form action="/" method="get" class="search-form" id="searchForm" onsubmit="return false;">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        name="q" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search by speaker, title, topic..." 
+                        value="{{ current_query }}"
+                        autocomplete="off"
+                        aria-label="Search conference talks"
+                    >
+                    <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Clear search input" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <div class="category-filters" role="tablist" aria-label="Filter talks by category">
+                <button 
+                    class="category-pill {% if not current_category or current_category == 'all' %}active{% endif %}" 
+                    data-category="all"
+                    role="tab"
+                    aria-selected="{% if not current_category or current_category == 'all' %}true{% else %}false{% endif %}"
+                >
+                    All Sessions
+                </button>
+                {% for cat_id, cat_name in categories.items() %}
+                <button 
+                    class="category-pill {% if current_category == cat_id|string %}active{% endif %}" 
+                    data-category="{{ cat_id }}"
+                    role="tab"
+                    aria-selected="{% if current_category == cat_id|string %}true{% else %}false{% endif %}"
+                >
+                    {{ cat_name }}
+                </button>
+                {% endfor %}
+            </div>
+            
+            <div class="search-status" id="searchStatus" aria-live="polite">
+                {% if current_query or (current_category and current_category != 'all') %}
+                    Server-filtered results displayed. Javascript live search active.
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Vertical Schedule Timeline -->
+        <section class="schedule-section">
+            <div class="timeline-line"></div>
+            
+            <div class="schedule-timeline" id="scheduleTimeline">
+                {% for event in events %}
+                    {% if event.type == "break" %}
+                        <!-- Break Event Layout -->
+                        <div class="timeline-event break-event" id="{{ event.id }}">
+                            <div class="event-time">
+                                <span class="time-start">{{ event.start_time }}</span>
+                                <span class="time-dash">-</span>
+                                <span class="time-end">{{ event.end_time }}</span>
+                            </div>
+                            
+                            <div class="event-marker break-marker">
+                                {% if event.id == "lunch" %}
+                                    <!-- Lunch Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+                                    </svg>
+                                {% elif "coffee" in event.id %}
+                                    <!-- Coffee Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>
+                                    </svg>
+                                {% else %}
+                                    <!-- Clock/General Break Icon -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                                    </svg>
+                                {% endif %}
+                            </div>
+
+                            <div class="event-card break-card">
+                                <div class="break-header">
+                                    <h3 class="break-title">{{ event.title }}</h3>
+                                    <span class="break-duration-badge">{{ event.duration }} min</span>
+                                </div>
+                                <p class="break-description">{{ event.description }}</p>
+                            </div>
+                        </div>
+                    {% else %}
+                        <!-- Talk Event Layout -->
+                        <div class="timeline-event talk-event" id="{{ event.id }}" data-category="{{ event.category_id }}" onclick="openTalkDetails('{{ event.id }}')" role="button" tabindex="0" aria-haspopup="dialog">
+                            <div class="event-time">
+                                <span class="time-start">{{ event.start_time }}</span>
+                                <span class="time-dash">-</span>
+                                <span class="time-end">{{ event.end_time }}</span>
+                            </div>
+                            
+                            <!-- Custom Color-Coded Event Category Marker -->
+                            <div class="event-marker talk-marker category-{{ event.category_id }}"></div>
+
+                            <div class="event-card talk-card">
+                                <div class="talk-card-header">
+                                    <span class="talk-category-tag category-{{ event.category_id }}">{{ event.category_name }}</span>
+                                    <span class="talk-id-tag">#{{ event.id.upper() }}</span>
+                                </div>
+                                
+                                <h3 class="talk-title">{{ event.title }}</h3>
+                                
+                                <p class="talk-description-teaser">{{ event.description[:140] }}...</p>
+                                
+                                <div class="talk-card-footer">
+                                    <div class="card-speakers" aria-label="Speakers for this session">
+                                        {% for speaker in event.speakers %}
+                                            <div class="speaker-avatar-wrapper" title="{{ speaker.first_name }} { { speaker.last_name }} ({{ speaker.company }})">
+                                                <div class="speaker-avatar-circle">
+                                                    {{ speaker.first_name[0] }}{{ speaker.last_name[0] }}
+                                                </div>
+                                                <div class="speaker-avatar-info">
+                                                    <span class="speaker-avatar-name">{{ speaker.first_name }} {{ speaker.last_name }}</span>
+                                                    <span class="speaker-avatar-company">{{ speaker.company }}</span>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                    <span class="card-action-link">
+                                        Details
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            
+            <!-- Empty state element for search failures -->
+            <div class="search-empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/>
+                    </svg>
+                </div>
+                <h3>No sessions match your search</h3>
+                <p>Try refining your search terms or choosing a different session category.</p>
+                <button type="button" class="reset-filter-btn" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Native Premium Dialog Modal (Supports closedby="any" and custom ESC behavior) -->
+    <dialog id="talkModal" class="talk-details-modal" closedby="any" aria-labelledby="modalTalkTitle">
+        <!-- Dialog Content Wrap -->
+        <div class="modal-wrapper">
+            <button class="modal-close-btn" id="closeModalBtn" aria-label="Close details" onclick="document.getElementById('talkModal').close()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            
+            <div class="modal-body">
+                <header class="modal-header-section">
+                    <div class="modal-meta-row">
+                        <span class="talk-category-tag" id="modalCategoryTag">Category</span>
+                        <div class="modal-time-badge">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                            </svg>
+                            <span id="modalTimeText">09:00 AM - 10:00 AM</span>
+                        </div>
+                    </div>
+                    <h2 class="modal-talk-title" id="modalTalkTitle">Talk Title</h2>
+                </header>
+                
+                <section class="modal-desc-section">
+                    <h4 class="section-label">SESSION ABSTRACT</h4>
+                    <p class="modal-talk-description" id="modalTalkDescription">Detailed abstract goes here.</p>
+                </section>
+                
+                <section class="modal-speakers-section">
+                    <h4 class="section-label" id="speakersLabel">SPEAKERS</h4>
+                    <div class="modal-speakers-list" id="modalSpeakersContainer">
+                        <!-- Populated dynamically via Javascript DOM -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Google Cloud Technologies Summit. All rights reserved.</p>
+        <p class="footer-subtext">This is a dynamic technical demonstration website running on Python, Flask & Modern Vanilla CSS.</p>
+    </footer>
+
+    <!-- App Logic Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

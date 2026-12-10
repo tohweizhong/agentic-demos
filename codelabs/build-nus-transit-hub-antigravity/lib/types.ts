@@ -1,11 +1,3 @@
-/**
- * TypeScript interfaces for NUS NextBus, NUSMods, and internal transit models.
- */
-
-// ==========================================
-// NextBus API Raw Payload Types
-// ==========================================
-
 export interface NextBusStop {
   caption: string;
   name: string;
@@ -13,6 +5,12 @@ export interface NextBusStop {
   ShortName: string;
   latitude: number;
   longitude: number;
+}
+
+export interface BusStopsResponse {
+  BusStopsResult?: {
+    busstops: NextBusStop[];
+  };
 }
 
 export interface NextBusEta {
@@ -26,6 +24,7 @@ export interface NextBusEta {
 
 export interface NextBusShuttle {
   name: string;
+  caption?: string;
   arrivalTime: string;
   nextArrivalTime: string;
   arrivalTime_veh_plate: string;
@@ -34,29 +33,19 @@ export interface NextBusShuttle {
   nextPassengers: string;
   routeid: number;
   busstopcode: string;
-  _etas?: NextBusEta[];
+  _etas: NextBusEta[];
 }
 
-export interface NextBusShuttleServiceResult {
-  caption: string;
-  name: string;
-  TimeStamp: string;
-  shuttles: NextBusShuttle[];
-  hints?: string[];
-}
-
-export interface NextBusBusStopsResponse {
-  BusStopsResult?: {
-    busstops?: NextBusStop[];
+export interface ShuttleServiceResponse {
+  ShuttleServiceResult?: {
+    TimeStamp: string;
+    name: string;
+    caption: string;
+    shuttles: NextBusShuttle[];
   };
 }
 
-export interface NextBusShuttleResponse {
-  ShuttleServiceResult?: NextBusShuttleServiceResult;
-  message?: string;
-}
-
-export interface NextBusAnnouncement {
+export interface AnnouncementItem {
   ID: string;
   Text: string;
   Status: string;
@@ -66,92 +55,82 @@ export interface NextBusAnnouncement {
   Created_By: string;
 }
 
-export interface NextBusAnnouncementsResponse {
+export interface AnnouncementsResponse {
   AnnouncementsResult?: {
     TimeStamp: string;
-    Announcement?: NextBusAnnouncement[];
+    Announcement?: AnnouncementItem[];
   };
 }
 
-// ==========================================
-// NUSMods API Types
-// ==========================================
-
-export interface NUSModsLesson {
+export interface TimetableLesson {
   classNo: string;
-  lessonType: string;
   day: string;
-  startTime: string;
   endTime: string;
+  startTime: string;
+  lessonType: string;
   venue: string;
-  weeks: number[] | { start: string; end: string } | number;
   size?: number;
-  covidZone?: string;
+  weeks?: number[] | { start: string; end: string };
 }
 
-export interface NUSModsSemesterData {
+export interface SemesterData {
   semester: number;
-  timetable: NUSModsLesson[];
+  timetable: TimetableLesson[];
   examDate?: string;
   examDuration?: number;
 }
 
-export interface NUSModsModule {
-  acadYear: string;
+export interface ModuleData {
   moduleCode: string;
   title: string;
-  description?: string;
-  department?: string;
-  faculty?: string;
-  semesterData: NUSModsSemesterData[];
+  semesterData: SemesterData[];
 }
 
-// ==========================================
-// Internal Domain Models for Frontend & Bot
-// ==========================================
+export type UrgencyLevel = "green" | "yellow" | "red";
 
-export type UrgencyLevel = "imminent" | "moderate" | "delayed" | "off-service";
-
-export interface ShuttleArrival {
-  serviceName: string;
-  arrivalTime: string;
-  arrivalMinutes: number | null;
-  vehiclePlate: string;
-  nextArrivalTime: string;
-  nextArrivalMinutes: number | null;
-  nextVehiclePlate: string;
-  passengers: string;
+export interface ProcessedShuttle {
+  route: string;
+  eta: string;
+  etaMinutes: number | null;
+  plate: string;
+  nextEta: string;
+  nextPlate: string;
   urgency: UrgencyLevel;
-  urgencyBadge: "🟢" | "🟡" | "🔴";
+  isOperating: boolean;
 }
 
-export interface TransitStop {
-  code: string;
-  caption: string;
-  longName?: string;
-}
-
-export interface TransitDisruption {
-  id: string;
-  text: string;
-  cleanText: string;
-  status: string;
-  priority: string;
-  affectedServices: string[];
-  createdOn: string;
-}
-
-export interface ClassCommuteInfo {
-  moduleCode: string;
-  moduleTitle: string;
-  lessonType: string;
-  classNo: string;
-  day: string;
-  startTime: string;
-  endTime: string;
+export interface VenueStopMapping {
   venue: string;
-  busStopCode: string;
-  busStopCaption: string;
-  arrivals: ShuttleArrival[];
+  stopCode: string;
+  stopName: string;
+  isFallback: boolean;
+}
+
+export interface SmartCommuteResult {
+  moduleCode: string;
+  title: string;
+  lesson: TimetableLesson | null;
+  venue: string;
+  nearestStop: {
+    code: string;
+    name: string;
+  };
+  shuttles: ProcessedShuttle[];
+}
+
+export interface PopularStop {
+  code: string;
+  name: string;
+  description: string;
+}
+
+export interface TransitDashboardData {
+  stop: string;
+  stopName: string;
+  shuttles: ProcessedShuttle[];
+  announcements: AnnouncementItem[];
+  popularStops: PopularStop[];
+  smartCommute?: SmartCommuteResult | null;
+  timestamp: string;
 }
 

@@ -54,24 +54,21 @@ def query_databricks_table(
             "wait_timeout": "30s",
         }
     )
-    sub_env = dict(os.environ)
-    sub_env["DATABRICKS_HOST"] = host
+    env = {**os.environ, "DATABRICKS_HOST": host}
     proc = subprocess.run(
         [cli, "api", "post", "/api/2.0/sql/statements", "--json", payload],
         capture_output=True,
         text=True,
         timeout=45,
         check=False,
-        env=sub_env,
+        env=env,
     )
     if proc.returncode != 0:
         raise RuntimeError(proc.stderr.strip() or f"CLI exited {proc.returncode}")
 
-    raw_out = proc.stdout
-    start = raw_out.find("{")
-    if start < 0:
-        raise RuntimeError(f"Non-JSON CLI output: {raw_out[:200]}")
-    body = json.loads(raw_out[start:])
+    stdout = proc.stdout
+    json_start = stdout.find("{")
+    body = json.loads(stdout[json_start:] if json_start != -1 else stdout)
     state = body.get("status", {}).get("state")
     if state != "SUCCEEDED":
         raise RuntimeError(f"SQL state={state}: {body.get('status')}")

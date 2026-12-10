@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Port Billing Exception Report | Cymbal Port Terminal Authority</title>
+  <style>:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #dbe3ee;
+  --navy: #0b2545;
+  --navy-accent: #1d4ed8;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #991b1b;
+  --danger-accent: #dc2626;
+  --ok-bg: #ecfdf5;
+  --ok-border: #a7f3d0;
+  --ok-text: #065f46;
+  --focus: #1d4ed8;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.05);
+  --radius: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-subtle: #1e293b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #263244;
+    --navy: #0f172a;
+    --navy-accent: #60a5fa;
+    --danger-bg: #2a1215;
+    --danger-border: #7f1d1d;
+    --danger-text: #fca5a5;
+    --danger-accent: #ef4444;
+    --ok-bg: #06281e;
+    --ok-border: #065f46;
+    --ok-text: #6ee7b7;
+    --focus: #93c5fd;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  text-align: start;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-header {
+  background: linear-gradient(135deg, #0b2545 0%, #133c6e 100%);
+  color: #ffffff;
+  padding-block: 28px;
+  padding-inline: clamp(16px, 3vw, 24px);
+  border-block-end: 4px solid #dc2626;
+}
+
+.container {
+  max-inline-size: 1280px;
+  margin-inline: auto;
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.header-row > * {
+  min-inline-size: 0;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  line-height: 1.2;
+}
+
+.header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 12px;
+  font-size: 0.85rem;
+  color: #dbeafe;
+}
+
+.header-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-print {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-print:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+main {
+  padding-block: 28px 48px;
+  padding-inline: clamp(16px, 3vw, 24px);
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin-block-end: 28px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  min-inline-size: 0;
+}
+
+.kpi-card.kpi-alert {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.kpi-label {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-card.kpi-alert .kpi-label {
+  color: var(--danger-text);
+}
+
+.kpi-value {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.kpi-card.kpi-alert .kpi-value {
+  color: var(--danger-text);
+}
+
+.kpi-note {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.section-block {
+  margin-block-end: 32px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-block-end: 14px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.section-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.exception-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.exception-card {
+  background: var(--surface);
+  border: 1px solid var(--danger-border);
+  border-inline-start: 5px solid var(--danger-accent);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.exception-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.exception-meta {
+  margin: -4px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.rule-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+}
+
+.meta-chip {
+  display: inline-block;
+  margin-inline-start: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.variance-figure {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--danger-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.exception-title {
+  margin: 0;
+  font-size: 1.04rem;
+}
+
+.exception-subtitle {
+  margin: -4px 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--danger-text);
+}
+
+.exception-detail {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.mini-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 4px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.mini-breakdown dt {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mini-breakdown dd {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.exception-actions {
+  margin-block-start: auto;
+  padding-block-start: 6px;
+}
+
+.btn-secondary {
+  appearance: none;
+  background: var(--surface-subtle);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--navy-accent);
+  color: var(--navy-accent);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  min-inline-size: 0;
+}
+
+.rule-bars {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.rule-bar-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+  margin-block-end: 6px;
+}
+
+progress.rule-progress {
+  inline-size: 100%;
+  block-size: 10px;
+  appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: clip;
+}
+progress.rule-progress::-webkit-progress-bar {
+  background: var(--surface-subtle);
+}
+progress.rule-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 100%);
+  border-radius: 999px;
+}
+progress.rule-progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 100%);
+  border-radius: 999px;
+}
+
+.policy-list {
+  margin: 12px 0 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.policy-list strong {
+  color: var(--text);
+}
+
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 14px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: 100%;
+}
+
+.search-wrap label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.search-input {
+  inline-size: min(260px, 100%);
+  min-inline-size: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+}
+
+.table-shell {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+caption {
+  text-align: start;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+thead th {
+  text-align: start;
+  padding: 11px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
+  border-block-end: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+thead th.num, tbody td.num, tfoot td.num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+tbody th, tbody td {
+  padding: 11px 12px;
+  border-block-end: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tbody tr.row-overcharge {
+  background: var(--danger-bg);
+}
+
+tbody tr:hover {
+  filter: brightness(0.985);
+}
+
+tfoot td, tfoot th {
+  padding: 12px;
+  font-weight: 800;
+  background: var(--surface-subtle);
+  border-block-start: 2px solid var(--border);
+}
+
+.cell-id {
+  text-align: start;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.link-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--navy-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vessel-name {
+  font-weight: 600;
+}
+
+.cell-sub {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-block-start: 2px;
+}
+
+.cargo-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.variance-pos {
+  color: var(--danger-text);
+  font-weight: 800;
+}
+
+.variance-zero {
+  color: var(--text-muted);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-overcharge {
+  background: var(--danger-accent);
+  color: #ffffff;
+}
+
+.badge-clean {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  border: 1px solid var(--ok-border);
+}
+
+.empty-state {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+dialog {
+  inline-size: min(640px, calc(100% - 32px));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.58);
+}
+
+.dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.dialog-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.dialog-body {
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.formula-list {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.formula-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 8px;
+  border-block-end: 1px dashed var(--border);
+  font-size: 0.88rem;
+}
+
+.formula-row dt {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.formula-row dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.dialog-verdict {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 0.88rem;
+}
+
+.dialog-verdict.verdict-overcharge {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+footer {
+  padding-block: 18px 36px;
+  padding-inline: 24px;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .page-header {
+    background: #ffffff;
+    color: #000000;
+    border-block-end: 2px solid #000000;
+  }
+  .eyebrow, .header-meta {
+    color: #333333;
+  }
+  .btn-print, .table-toolbar, .exception-actions {
+    display: none !important;
+  }
+  .kpi-card, .exception-card, .panel, .table-shell {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}</style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to audit report</a>
+
+  <header class="page-header">
+    <div class="container header-row">
+      <div>
+        <p class="eyebrow">Cymbal Port Terminal Authority &middot; CFO Dispute Recovery</p>
+        <h1>Vessel Invoice Tariff Exception Report</h1>
+        <div class="header-meta">
+          <span class="header-pill">Policy: CPT-FIN-2026-04 (Eff. 01 Jan 2026)</span>
+          <span class="header-pill">Source CSV: cymbal_port_invoices.csv</span>
+          <span class="header-pill">Audited: 2026-12-08 15:05 SGT</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-print" id="print-report-btn">Print / Export PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <section class="kpi-grid" aria-label="Audit summary metrics">
+        <div class="kpi-card kpi-alert">
+          <p class="kpi-label">Total Overcharge Flagged</p>
+          <p class="kpi-value">SGD 30,540.00</p>
+          <p class="kpi-note">2.74% of total billed amount</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Flagged Invoices</p>
+          <p class="kpi-value">3 of 12</p>
+          <p class="kpi-note">9 invoices tariff-compliant</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Total Billed</p>
+          <p class="kpi-value">SGD 1,113,210.00</p>
+          <p class="kpi-note">Across 54,000 TEUs handled</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Total Expected (Tariff)</p>
+          <p class="kpi-value">SGD 1,082,670.00</p>
+          <p class="kpi-note">Threshold: variance &gt; SGD 0.01</p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-header">
+          <h2>Flagged Overcharge Exceptions (3)</h2>
+          <p class="section-caption">Invoices exceeding expected tariff by more than SGD 0.01, prioritized for CFO dispute recovery.</p>
+        </div>
+        <div class="exception-grid">
+            <article class="exception-card">
+              <div class="exception-card-head">
+                <span class="rule-pill">Rule 1</span>
+                <p class="variance-figure">+SGD 14,400.00</p>
+              </div>
+              <p class="exception-meta">2026-12-01 &middot; West Finger 1 &middot; Berth T01</p>
+              <h3 class="exception-title">INV-2026-8801 &mdash; MV MERLION STAR</h3>
+              <p class="exception-subtitle">Duplicate Reefer Power Surcharge (47.15% of total recovery)</p>
+              <p class="exception-detail">Reefer power surcharge (320 plug-hrs × SGD 45.00 = SGD 14,400.00) was billed twice. Policy allows this surcharge once per vessel stay.</p>
+              <dl class="mini-breakdown">
+                <div><dt>Cargo / Volume</dt><dd>REEFER &middot; 4,200 TEUs</dd></div>
+                <div><dt>Crane / Reefer</dt><dd>10 crane-hrs &middot; 320 plug-hrs</dd></div>
+                <div><dt>Billed</dt><dd class="num">SGD 110,900.00</dd></div>
+                <div><dt>Expected</dt><dd class="num">SGD 96,500.00</dd></div>
+              </dl>
+              <div class="exception-actions">
+                <button type="button" class="btn-secondary inspect-btn" data-invoice-id="INV-2026-8801">
+                  Inspect Formula Breakdown
+                </button>
+              </div>
+            </article>
+            <article class="exception-card">
+              <div class="exception-card-head">
+                <span class="rule-pill">Rule 2</span>
+                <p class="variance-figure">+SGD 3,900.00</p>
+              </div>
+              <p class="exception-meta">2026-12-07 &middot; West Finger 2 &middot; Berth T05</p>
+              <h3 class="exception-title">INV-2026-8807 &mdash; MV HARBOUR EXPRESS</h3>
+              <p class="exception-subtitle">Quay Crane Overtime Rate on Standard Hours (12.77% of total recovery)</p>
+              <p class="exception-detail">12 of 12 standard crane-hours (hours 1–12) were billed at the overtime rate (SGD 975.00/hr) instead of standard rate (SGD 650.00/hr), creating a SGD 325.00/hr invalid overcharge.</p>
+              <dl class="mini-breakdown">
+                <div><dt>Cargo / Volume</dt><dd>TRANSSHIPMENT &middot; 7,400 TEUs</dd></div>
+                <div><dt>Crane / Reefer</dt><dd>12 crane-hrs &middot; 100 plug-hrs</dd></div>
+                <div><dt>Billed</dt><dd class="num">SGD 136,080.00</dd></div>
+                <div><dt>Expected</dt><dd class="num">SGD 132,180.00</dd></div>
+              </dl>
+              <div class="exception-actions">
+                <button type="button" class="btn-secondary inspect-btn" data-invoice-id="INV-2026-8807">
+                  Inspect Formula Breakdown
+                </button>
+              </div>
+            </article>
+            <article class="exception-card">
+              <div class="exception-card-head">
+                <span class="rule-pill">Rule 3</span>
+                <p class="variance-figure">+SGD 12,240.00</p>
+              </div>
+              <p class="exception-meta">2026-12-09 &middot; West Finger 1 &middot; Berth T02</p>
+              <h3 class="exception-title">INV-2026-8809 &mdash; MV STRAITS VOYAGER</h3>
+              <p class="exception-subtitle">Omitted Transshipment Volume Rebate (40.08% of total recovery)</p>
+              <p class="exception-detail">Eligible TRANSSHIPMENT call with 6,800 TEUs (&gt; 5,000 TEU threshold) was not credited its 10% base-handling rebate (SGD 12,240.00 on SGD 122,400.00).</p>
+              <dl class="mini-breakdown">
+                <div><dt>Cargo / Volume</dt><dd>TRANSSHIPMENT &middot; 6,800 TEUs</dd></div>
+                <div><dt>Crane / Reefer</dt><dd>14 crane-hrs &middot; 120 plug-hrs</dd></div>
+                <div><dt>Billed</dt><dd class="num">SGD 137,550.00</dd></div>
+                <div><dt>Expected</dt><dd class="num">SGD 125,310.00</dd></div>
+              </dl>
+              <div class="exception-actions">
+                <button type="button" class="btn-secondary inspect-btn" data-invoice-id="INV-2026-8809">
+                  Inspect Formula Breakdown
+                </button>
+              </div>
+            </article>
+        </div>
+      </section>
+
+      <section class="section-block two-col">
+        <div class="panel">
+          <h2>Recovery Breakdown by Tariff Rule</h2>
+          <p class="section-caption">Share of SGD 30,540.00 total variance attributable to each billing policy breach.</p>
+          <ul class="rule-bars" role="list">
+            <li class="rule-bar-item">
+              <div class="rule-bar-row">
+                <span><strong>Rule 1:</strong> Duplicate Reefer Power Surcharge (1 invoice)</span>
+                <span class="num"><strong>SGD 14,400.00</strong> (47.15%)</span>
+              </div>
+              <progress class="rule-progress" max="100" value="47.15" aria-label="Rule 1 share of total overcharge">47.15%</progress>
+            </li>
+            <li class="rule-bar-item">
+              <div class="rule-bar-row">
+                <span><strong>Rule 2:</strong> Quay Crane Overtime Rate on Standard Hours (1 invoice)</span>
+                <span class="num"><strong>SGD 3,900.00</strong> (12.77%)</span>
+              </div>
+              <progress class="rule-progress" max="100" value="12.77" aria-label="Rule 2 share of total overcharge">12.77%</progress>
+            </li>
+            <li class="rule-bar-item">
+              <div class="rule-bar-row">
+                <span><strong>Rule 3:</strong> Omitted Transshipment Volume Rebate (1 invoice)</span>
+                <span class="num"><strong>SGD 12,240.00</strong> (40.08%)</span>
+              </div>
+              <progress class="rule-progress" max="100" value="40.08" aria-label="Rule 3 share of total overcharge">40.08%</progress>
+            </li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>Tariff Schedule Applied (CPT-FIN-2026-04)</h2>
+          <p class="section-caption">Parameters parsed directly from <code>cymbal_port_tariff_policy.pdf</code>.</p>
+          <ul class="policy-list">
+            <li><strong>Base Container Handling Fee:</strong> SGD 18.00 per TEU handled.</li>
+            <li><strong>Rule 1 &mdash; Reefer Power Surcharge:</strong> SGD 45.00 per reefer plug-hour, applied once per vessel stay.</li>
+            <li><strong>Rule 2 &mdash; Quay Crane Tariff:</strong> SGD 650.00/hr for hours 1&ndash;12; SGD 975.00/hr strictly above 12 hours.</li>
+            <li><strong>Rule 3 &mdash; Transshipment Volume Rebate:</strong> 10% off Base Handling Fee when cargo is <code>TRANSSHIPMENT</code> and TEUs strictly exceed 5,000.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-header">
+          <h2>Complete Invoice Reconciliation Ledger</h2>
+          <p class="section-caption" id="visible-count" aria-live="polite">Showing 12 of 12 invoices</p>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter invoices by audit status">
+            <button type="button" class="filter-btn" data-filter="ALL" aria-pressed="true">All Invoices (12)</button>
+            <button type="button" class="filter-btn" data-filter="OVERCHARGE" aria-pressed="false">Overcharges (3)</button>
+            <button type="button" class="filter-btn" data-filter="CLEAN" aria-pressed="false">Verified Clean (9)</button>
+          </div>
+          <div class="search-wrap">
+            <label for="invoice-search">Filter ledger</label>
+            <input id="invoice-search" class="search-input" type="search" placeholder="Invoice, vessel, berth, or rule...">
+          </div>
+        </div>
+
+        <div class="table-shell">
+          <table>
+            <caption>Click any Invoice ID to inspect its line-by-line tariff calculation and audit finding.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Invoice</th>
+                <th scope="col">Vessel / Berth</th>
+                <th scope="col">Cargo</th>
+                <th scope="col" class="num">TEUs</th>
+                <th scope="col" class="num">Crane Hrs</th>
+                <th scope="col" class="num">Reefer Hrs</th>
+                <th scope="col" class="num">Expected</th>
+                <th scope="col" class="num">Billed</th>
+                <th scope="col" class="num">Variance</th>
+                <th scope="col">Audit Status</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body">
+            <tr class="row-overcharge" data-status="OVERCHARGE" data-search="inv-2026-8801 mv merlion star west finger 1 t01 reefer rule 1 duplicate reefer power surcharge">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8801">
+                  INV-2026-8801
+                </button>
+                <span class="cell-sub">2026-12-01</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV MERLION STAR</div>
+                <div class="cell-sub">West Finger 1 &middot; T01</div>
+              </td>
+              <td><span class="cargo-tag cargo-reefer">REEFER</span></td>
+              <td class="num">4,200</td>
+              <td class="num">10<span class="cell-sub">10s / 0ot</span></td>
+              <td class="num">320</td>
+              <td class="num">SGD 96,500.00</td>
+              <td class="num">SGD 110,900.00</td>
+              <td class="num variance-pos">+SGD 14,400.00</td>
+              <td>
+                <span class="status-badge badge-overcharge">
+                  <span aria-hidden="true">&#9888;</span>
+                  <span>OVERCHARGE</span>
+                </span>
+                <div class="cell-sub">Rule 1</div>
+              </td>
+            </tr>
+            <tr class="row-clean" data-status="CLEAN" data-search="inv-2026-8802 mv singa carrier west finger 1 t03 dry pass tariff compliant">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8802">
+                  INV-2026-8802
+                </button>
+                <span class="cell-sub">2026-12-02</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV SINGA CARRIER</div>
+                <div class="cell-sub">West Finger 1 &middot; T03</div>
+              </td>
+              <td><span class="cargo-tag cargo-dry">DRY</span></td>
+              <td class="num">3,100</td>
+              <td class="num">9<span class="cell-sub">9s / 0ot</span></td>
+              <td class="num">0</td>
+              <td class="num">SGD 61,650.00</td>
+              <td class="num">SGD 61,650.00</td>
+              <td class="num variance-zero">SGD 0.00</td>
+              <td>
+                <span class="status-badge badge-clean">
+                  <span aria-hidden="true">&#10003;</span>
+                  <span>CLEAN</span>
+                </span>
+                <div class="cell-sub">Verified</div>
+              </td>
+            </tr>
+            <tr class="row-clean" data-status="CLEAN" data-search="inv-2026-8803 mv pacific crest west finger 2 t04 reefer pass tariff compliant">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8803">
+                  INV-2026-8803
+                </button>
+                <span class="cell-sub">2026-12-03</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV PACIFIC CREST</div>
+                <div class="cell-sub">West Finger 2 &middot; T04</div>
+              </td>
+              <td><span class="cargo-tag cargo-reefer">REEFER</span></td>
+              <td class="num">5,100</td>
+              <td class="num">14<span class="cell-sub">12s / 2ot</span></td>
+              <td class="num">240</td>
+              <td class="num">SGD 112,350.00</td>
+              <td class="num">SGD 112,350.00</td>
+              <td class="num variance-zero">SGD 0.00</td>
+              <td>
+                <span class="status-badge badge-clean">
+                  <span aria-hidden="true">&#10003;</span>
+                  <span>CLEAN</span>
+                </span>
+                <div class="cell-sub">Verified</div>
+              </td>
+            </tr>
+            <tr class="row-clean" data-status="CLEAN" data-search="inv-2026-8804 mv equator line west finger 2 t06 dry pass tariff compliant">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8804">
+                  INV-2026-8804
+                </button>
+                <span class="cell-sub">2026-12-04</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV EQUATOR LINE</div>
+                <div class="cell-sub">West Finger 2 &middot; T06</div>
+              </td>
+              <td><span class="cargo-tag cargo-dry">DRY</span></td>
+              <td class="num">2,900</td>
+              <td class="num">8<span class="cell-sub">8s / 0ot</span></td>
+              <td class="num">0</td>
+              <td class="num">SGD 57,400.00</td>
+              <td class="num">SGD 57,400.00</td>
+              <td class="num variance-zero">SGD 0.00</td>
+              <td>
+                <span class="status-badge badge-clean">
+                  <span aria-hidden="true">&#10003;</span>
+                  <span>CLEAN</span>
+                </span>
+                <div class="cell-sub">Verified</div>
+              </td>
+            </tr>
+            <tr class="row-clean" data-status="CLEAN" data-search="inv-2026-8805 mv asean trader south terminal 3 pp1 reefer pass tariff compliant">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8805">
+                  INV-2026-8805
+                </button>
+                <span class="cell-sub">2026-12-05</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV ASEAN TRADER</div>
+                <div class="cell-sub">South Terminal 3 &middot; PP1</div>
+              </td>
+              <td><span class="cargo-tag cargo-reefer">REEFER</span></td>
+              <td class="num">3,600</td>
+              <td class="num">11<span class="cell-sub">11s / 0ot</span></td>
+              <td class="num">180</td>
+              <td class="num">SGD 80,050.00</td>
+              <td class="num">SGD 80,050.00</td>
+              <td class="num variance-zero">SGD 0.00</td>
+              <td>
+                <span class="status-badge badge-clean">
+                  <span aria-hidden="true">&#10003;</span>
+                  <span>CLEAN</span>
+                </span>
+                <div class="cell-sub">Verified</div>
+              </td>
+            </tr>
+            <tr class="row-clean" data-status="CLEAN" data-search="inv-2026-8806 mv malacca pride south terminal 3 pp2 transshipment pass tariff compliant">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8806">
+                  INV-2026-8806
+                </button>
+                <span class="cell-sub">2026-12-06</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV MALACCA PRIDE</div>
+                <div class="cell-sub">South Terminal 3 &middot; PP2</div>
+              </td>
+              <td><span class="cargo-tag cargo-transshipment">TRANSSHIPMENT</span></td>
+              <td class="num">5,900</td>
+              <td class="num">15<span class="cell-sub">12s / 3ot</span></td>
+              <td class="num">60</td>
+              <td class="num">SGD 109,005.00</td>
+              <td class="num">SGD 109,005.00</td>
+              <td class="num variance-zero">SGD 0.00</td>
+              <td>
+                <span class="status-badge badge-clean">
+                  <span aria-hidden="true">&#10003;</span>
+                  <span>CLEAN</span>
+                </span>
+                <div class="cell-sub">Verified</div>
+              </td>
+            </tr>
+            <tr class="row-overcharge" data-status="OVERCHARGE" data-search="inv-2026-8807 mv harbour express west finger 2 t05 transshipment rule 2 quay crane overtime rate on standard hours">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8807">
+                  INV-2026-8807
+                </button>
+                <span class="cell-sub">2026-12-07</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV HARBOUR EXPRESS</div>
+                <div class="cell-sub">West Finger 2 &middot; T05</div>
+              </td>
+              <td><span class="cargo-tag cargo-transshipment">TRANSSHIPMENT</span></td>
+              <td class="num">7,400</td>
+              <td class="num">12<span class="cell-sub">12s / 0ot</span></td>
+              <td class="num">100</td>
+              <td class="num">SGD 132,180.00</td>
+              <td class="num">SGD 136,080.00</td>
+              <td class="num variance-pos">+SGD 3,900.00</td>
+              <td>
+                <span class="status-badge badge-overcharge">
+                  <span aria-hidden="true">&#9888;</span>
+                  <span>OVERCHARGE</span>
+                </span>
+                <div class="cell-sub">Rule 2</div>
+              </td>
+            </tr>
+            <tr class="row-clean" data-status="CLEAN" data-search="inv-2026-8808 mv coral spirit west finger 1 t03 dry pass tariff compliant">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8808">
+                  INV-2026-8808
+                </button>
+                <span class="cell-sub">2026-12-08</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV CORAL SPIRIT</div>
+                <div class="cell-sub">West Finger 1 &middot; T03</div>
+              </td>
+              <td><span class="cargo-tag cargo-dry">DRY</span></td>
+              <td class="num">2,400</td>
+              <td class="num">7<span class="cell-sub">7s / 0ot</span></td>
+              <td class="num">0</td>
+              <td class="num">SGD 47,750.00</td>
+              <td class="num">SGD 47,750.00</td>
+              <td class="num variance-zero">SGD 0.00</td>
+              <td>
+                <span class="status-badge badge-clean">
+                  <span aria-hidden="true">&#10003;</span>
+                  <span>CLEAN</span>
+                </span>
+                <div class="cell-sub">Verified</div>
+              </td>
+            </tr>
+            <tr class="row-overcharge" data-status="OVERCHARGE" data-search="inv-2026-8809 mv straits voyager west finger 1 t02 transshipment rule 3 omitted transshipment volume rebate">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8809">
+                  INV-2026-8809
+                </button>
+                <span class="cell-sub">2026-12-09</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV STRAITS VOYAGER</div>
+                <div class="cell-sub">West Finger 1 &middot; T02</div>
+              </td>
+              <td><span class="cargo-tag cargo-transshipment">TRANSSHIPMENT</span></td>
+              <td class="num">6,800</td>
+              <td class="num">14<span class="cell-sub">12s / 2ot</span></td>
+              <td class="num">120</td>
+              <td class="num">SGD 125,310.00</td>
+              <td class="num">SGD 137,550.00</td>
+              <td class="num variance-pos">+SGD 12,240.00</td>
+              <td>
+                <span class="status-badge badge-overcharge">
+                  <span aria-hidden="true">&#9888;</span>
+                  <span>OVERCHARGE</span>
+                </span>
+                <div class="cell-sub">Rule 3</div>
+              </td>
+            </tr>
+            <tr class="row-clean" data-status="CLEAN" data-search="inv-2026-8810 mv oriental pearl south terminal 3 pp1 transshipment pass tariff compliant">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8810">
+                  INV-2026-8810
+                </button>
+                <span class="cell-sub">2026-12-10</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV ORIENTAL PEARL</div>
+                <div class="cell-sub">South Terminal 3 &middot; PP1</div>
+              </td>
+              <td><span class="cargo-tag cargo-transshipment">TRANSSHIPMENT</span></td>
+              <td class="num">4,800</td>
+              <td class="num">10<span class="cell-sub">10s / 0ot</span></td>
+              <td class="num">40</td>
+              <td class="num">SGD 94,700.00</td>
+              <td class="num">SGD 94,700.00</td>
+              <td class="num variance-zero">SGD 0.00</td>
+              <td>
+                <span class="status-badge badge-clean">
+                  <span aria-hidden="true">&#10003;</span>
+                  <span>CLEAN</span>
+                </span>
+                <div class="cell-sub">Verified</div>
+              </td>
+            </tr>
+            <tr class="row-clean" data-status="CLEAN" data-search="inv-2026-8811 mv horizon wave west finger 2 t06 dry pass tariff compliant">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8811">
+                  INV-2026-8811
+                </button>
+                <span class="cell-sub">2026-12-11</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV HORIZON WAVE</div>
+                <div class="cell-sub">West Finger 2 &middot; T06</div>
+              </td>
+              <td><span class="cargo-tag cargo-dry">DRY</span></td>
+              <td class="num">3,300</td>
+              <td class="num">13<span class="cell-sub">12s / 1ot</span></td>
+              <td class="num">0</td>
+              <td class="num">SGD 68,175.00</td>
+              <td class="num">SGD 68,175.00</td>
+              <td class="num variance-zero">SGD 0.00</td>
+              <td>
+                <span class="status-badge badge-clean">
+                  <span aria-hidden="true">&#10003;</span>
+                  <span>CLEAN</span>
+                </span>
+                <div class="cell-sub">Verified</div>
+              </td>
+            </tr>
+            <tr class="row-clean" data-status="CLEAN" data-search="inv-2026-8812 mv emerald tide south terminal 3 pp2 reefer pass tariff compliant">
+              <th scope="row" class="cell-id">
+                <button type="button" class="link-btn inspect-btn" data-invoice-id="INV-2026-8812">
+                  INV-2026-8812
+                </button>
+                <span class="cell-sub">2026-12-12</span>
+              </th>
+              <td>
+                <div class="vessel-name">MV EMERALD TIDE</div>
+                <div class="cell-sub">South Terminal 3 &middot; PP2</div>
+              </td>
+              <td><span class="cargo-tag cargo-reefer">REEFER</span></td>
+              <td class="num">4,500</td>
+              <td class="num">11<span class="cell-sub">11s / 0ot</span></td>
+              <td class="num">210</td>
+              <td class="num">SGD 97,600.00</td>
+              <td class="num">SGD 97,600.00</td>
+              <td class="num variance-zero">SGD 0.00</td>
+              <td>
+                <span class="status-badge badge-clean">
+                  <span aria-hidden="true">&#10003;</span>
+                  <span>CLEAN</span>
+                </span>
+                <div class="cell-sub">Verified</div>
+              </td>
+            </tr>
+              <tr id="empty-filter-row" hidden>
+                <td colspan="10" class="empty-state">No invoices match the current filter criteria.</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="3">Batch Totals (12 Vessel Calls)</th>
+                <td class="num">54,000</td>
+                <td class="num">134</td>
+                <td class="num">1,270</td>
+                <td class="num">SGD 1,082,670.00</td>
+                <td class="num">SGD 1,113,210.00</td>
+                <td class="num variance-pos">+SGD 30,540.00</td>
+                <td>3 Flagged</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Generated by <code>templates/render_exception_report.py</code> using exact Decimal arithmetic against
+      <code>cymbal_port_tariff_policy.pdf</code> (CPT-FIN-2026-04) and <code>cymbal_port_invoices.csv</code>.
+    </div>
+  </footer>
+
+  <dialog id="detail-dialog" aria-labelledby="dlg-title">
+    <div class="dialog-head">
+      <div>
+        <h3 id="dlg-title">Invoice Formula Breakdown</h3>
+        <div id="dlg-meta" class="cell-sub"></div>
+      </div>
+      <button type="button" class="btn-secondary" id="close-dialog-btn">Close</button>
+    </div>
+    <div class="dialog-body">
+      <dl class="formula-list">
+        <div class="formula-row"><dt>Base Handling Fee</dt><dd id="dlg-base"></dd></div>
+        <div class="formula-row"><dt>Transshipment Volume Rebate</dt><dd id="dlg-rebate"></dd></div>
+        <div class="formula-row"><dt>Quay Crane Usage Tariff</dt><dd id="dlg-crane"></dd></div>
+        <div class="formula-row"><dt>Reefer Power Surcharge</dt><dd id="dlg-reefer"></dd></div>
+        <div class="formula-row"><dt>Expected Tariff Total</dt><dd id="dlg-expected"></dd></div>
+        <div class="formula-row"><dt>Billed Invoice Total</dt><dd id="dlg-billed"></dd></div>
+        <div class="formula-row"><dt>Net Variance (Billed &minus; Expected)</dt><dd id="dlg-variance"></dd></div>
+      </dl>
+      <div id="dlg-verdict" class="dialog-verdict"></div>
+    </div>
+  </dialog>
+
+  <script id="audit-data" type="application/json">{"INV-2026-8801":{"invoice_id":"INV-2026-8801","vessel_name":"MV MERLION STAR","terminal":"West Finger 1 (Berth T01)","invoice_date":"2026-12-01","cargo_type":"REEFER","teu_count":"4,200 TEUs","crane_hours":"10 hrs (10 standard, 0 overtime)","reefer_plug_hours":"320 plug-hrs","base_formula":"4,200 TEUs \u00d7 SGD 18.00 = SGD 75,600.00","rebate_formula":"Not eligible (requires TRANSSHIPMENT and \u003e 5,000 TEUs) = SGD 0.00","crane_formula":"10 \u00d7 SGD 650.00 + 0 \u00d7 SGD 975.00 = SGD 6,500.00","reefer_formula":"320 \u00d7 SGD 45.00 = SGD 14,400.00","expected_sgd":"SGD 96,500.00","billed_sgd":"SGD 110,900.00","variance_sgd":"+SGD 14,400.00","status":"OVERCHARGE","rule_code":"Rule 1","rule_title":"Duplicate Reefer Power Surcharge","finding_detail":"Reefer power surcharge (320 plug-hrs \u00d7 SGD 45.00 = SGD 14,400.00) was billed twice. Policy allows this surcharge once per vessel stay."},"INV-2026-8802":{"invoice_id":"INV-2026-8802","vessel_name":"MV SINGA CARRIER","terminal":"West Finger 1 (Berth T03)","invoice_date":"2026-12-02","cargo_type":"DRY","teu_count":"3,100 TEUs","crane_hours":"9 hrs (9 standard, 0 overtime)","reefer_plug_hours":"0 plug-hrs","base_formula":"3,100 TEUs \u00d7 SGD 18.00 = SGD 55,800.00","rebate_formula":"Not eligible (requires TRANSSHIPMENT and \u003e 5,000 TEUs) = SGD 0.00","crane_formula":"9 \u00d7 SGD 650.00 + 0 \u00d7 SGD 975.00 = SGD 5,850.00","reefer_formula":"0 \u00d7 SGD 45.00 = SGD 0.00","expected_sgd":"SGD 61,650.00","billed_sgd":"SGD 61,650.00","variance_sgd":"SGD 0.00","status":"CLEAN","rule_code":"PASS","rule_title":"Tariff Compliant","finding_detail":"Billed total matches Policy Schedule CPT-FIN-2026-04 exactly."},"INV-2026-8803":{"invoice_id":"INV-2026-8803","vessel_name":"MV PACIFIC CREST","terminal":"West Finger 2 (Berth T04)","invoice_date":"2026-12-03","cargo_type":"REEFER","teu_count":"5,100 TEUs","crane_hours":"14 hrs (12 standard, 2 overtime)","reefer_plug_hours":"240 plug-hrs","base_formula":"5,100 TEUs \u00d7 SGD 18.00 = SGD 91,800.00","rebate_formula":"Not eligible (requires TRANSSHIPMENT and \u003e 5,000 TEUs) = SGD 0.00","crane_formula":"12 \u00d7 SGD 650.00 + 2 \u00d7 SGD 975.00 = SGD 9,750.00","reefer_formula":"240 \u00d7 SGD 45.00 = SGD 10,800.00","expected_sgd":"SGD 112,350.00","billed_sgd":"SGD 112,350.00","variance_sgd":"SGD 0.00","status":"CLEAN","rule_code":"PASS","rule_title":"Tariff Compliant","finding_detail":"Billed total matches Policy Schedule CPT-FIN-2026-04 exactly."},"INV-2026-8804":{"invoice_id":"INV-2026-8804","vessel_name":"MV EQUATOR LINE","terminal":"West Finger 2 (Berth T06)","invoice_date":"2026-12-04","cargo_type":"DRY","teu_count":"2,900 TEUs","crane_hours":"8 hrs (8 standard, 0 overtime)","reefer_plug_hours":"0 plug-hrs","base_formula":"2,900 TEUs \u00d7 SGD 18.00 = SGD 52,200.00","rebate_formula":"Not eligible (requires TRANSSHIPMENT and \u003e 5,000 TEUs) = SGD 0.00","crane_formula":"8 \u00d7 SGD 650.00 + 0 \u00d7 SGD 975.00 = SGD 5,200.00","reefer_formula":"0 \u00d7 SGD 45.00 = SGD 0.00","expected_sgd":"SGD 57,400.00","billed_sgd":"SGD 57,400.00","variance_sgd":"SGD 0.00","status":"CLEAN","rule_code":"PASS","rule_title":"Tariff Compliant","finding_detail":"Billed total matches Policy Schedule CPT-FIN-2026-04 exactly."},"INV-2026-8805":{"invoice_id":"INV-2026-8805","vessel_name":"MV ASEAN TRADER","terminal":"South Terminal 3 (Berth PP1)","invoice_date":"2026-12-05","cargo_type":"REEFER","teu_count":"3,600 TEUs","crane_hours":"11 hrs (11 standard, 0 overtime)","reefer_plug_hours":"180 plug-hrs","base_formula":"3,600 TEUs \u00d7 SGD 18.00 = SGD 64,800.00","rebate_formula":"Not eligible (requires TRANSSHIPMENT and \u003e 5,000 TEUs) = SGD 0.00","crane_formula":"11 \u00d7 SGD 650.00 + 0 \u00d7 SGD 975.00 = SGD 7,150.00","reefer_formula":"180 \u00d7 SGD 45.00 = SGD 8,100.00","expected_sgd":"SGD 80,050.00","billed_sgd":"SGD 80,050.00","variance_sgd":"SGD 0.00","status":"CLEAN","rule_code":"PASS","rule_title":"Tariff Compliant","finding_detail":"Billed total matches Policy Schedule CPT-FIN-2026-04 exactly."},"INV-2026-8806":{"invoice_id":"INV-2026-8806","vessel_name":"MV MALACCA PRIDE","terminal":"South Terminal 3 (Berth PP2)","invoice_date":"2026-12-06","cargo_type":"TRANSSHIPMENT","teu_count":"5,900 TEUs","crane_hours":"15 hrs (12 standard, 3 overtime)","reefer_plug_hours":"60 plug-hrs","base_formula":"5,900 TEUs \u00d7 SGD 18.00 = SGD 106,200.00","rebate_formula":"10% \u00d7 SGD 106,200.00 = -SGD 10,620.00","crane_formula":"12 \u00d7 SGD 650.00 + 3 \u00d7 SGD 975.00 = SGD 10,725.00","reefer_formula":"60 \u00d7 SGD 45.00 = SGD 2,700.00","expected_sgd":"SGD 109,005.00","billed_sgd":"SGD 109,005.00","variance_sgd":"SGD 0.00","status":"CLEAN","rule_code":"PASS","rule_title":"Tariff Compliant","finding_detail":"Billed total matches Policy Schedule CPT-FIN-2026-04 exactly."},"INV-2026-8807":{"invoice_id":"INV-2026-8807","vessel_name":"MV HARBOUR EXPRESS","terminal":"West Finger 2 (Berth T05)","invoice_date":"2026-12-07","cargo_type":"TRANSSHIPMENT","teu_count":"7,400 TEUs","crane_hours":"12 hrs (12 standard, 0 overtime)","reefer_plug_hours":"100 plug-hrs","base_formula":"7,400 TEUs \u00d7 SGD 18.00 = SGD 133,200.00","rebate_formula":"10% \u00d7 SGD 133,200.00 = -SGD 13,320.00","crane_formula":"12 \u00d7 SGD 650.00 + 0 \u00d7 SGD 975.00 = SGD 7,800.00","reefer_formula":"100 \u00d7 SGD 45.00 = SGD 4,500.00","expected_sgd":"SGD 132,180.00","billed_sgd":"SGD 136,080.00","variance_sgd":"+SGD 3,900.00","status":"OVERCHARGE","rule_code":"Rule 2","rule_title":"Quay Crane Overtime Rate on Standard Hours","finding_detail":"12 of 12 standard crane-hours (hours 1\u201312) were billed at the overtime rate (SGD 975.00/hr) instead of standard rate (SGD 650.00/hr), creating a SGD 325.00/hr invalid overcharge."},"INV-2026-8808":{"invoice_id":"INV-2026-8808","vessel_name":"MV CORAL SPIRIT","terminal":"West Finger 1 (Berth T03)","invoice_date":"2026-12-08","cargo_type":"DRY","teu_count":"2,400 TEUs","crane_hours":"7 hrs (7 standard, 0 overtime)","reefer_plug_hours":"0 plug-hrs","base_formula":"2,400 TEUs \u00d7 SGD 18.00 = SGD 43,200.00","rebate_formula":"Not eligible (requires TRANSSHIPMENT and \u003e 5,000 TEUs) = SGD 0.00","crane_formula":"7 \u00d7 SGD 650.00 + 0 \u00d7 SGD 975.00 = SGD 4,550.00","reefer_formula":"0 \u00d7 SGD 45.00 = SGD 0.00","expected_sgd":"SGD 47,750.00","billed_sgd":"SGD 47,750.00","variance_sgd":"SGD 0.00","status":"CLEAN","rule_code":"PASS","rule_title":"Tariff Compliant","finding_detail":"Billed total matches Policy Schedule CPT-FIN-2026-04 exactly."},"INV-2026-8809":{"invoice_id":"INV-2026-8809","vessel_name":"MV STRAITS VOYAGER","terminal":"West Finger 1 (Berth T02)","invoice_date":"2026-12-09","cargo_type":"TRANSSHIPMENT","teu_count":"6,800 TEUs","crane_hours":"14 hrs (12 standard, 2 overtime)","reefer_plug_hours":"120 plug-hrs","base_formula":"6,800 TEUs \u00d7 SGD 18.00 = SGD 122,400.00","rebate_formula":"10% \u00d7 SGD 122,400.00 = -SGD 12,240.00","crane_formula":"12 \u00d7 SGD 650.00 + 2 \u00d7 SGD 975.00 = SGD 9,750.00","reefer_formula":"120 \u00d7 SGD 45.00 = SGD 5,400.00","expected_sgd":"SGD 125,310.00","billed_sgd":"SGD 137,550.00","variance_sgd":"+SGD 12,240.00","status":"OVERCHARGE","rule_code":"Rule 3","rule_title":"Omitted Transshipment Volume Rebate","finding_detail":"Eligible TRANSSHIPMENT call with 6,800 TEUs (\u003e 5,000 TEU threshold) was not credited its 10% base-handling rebate (SGD 12,240.00 on SGD 122,400.00)."},"INV-2026-8810":{"invoice_id":"INV-2026-8810","vessel_name":"MV ORIENTAL PEARL","terminal":"South Terminal 3 (Berth PP1)","invoice_date":"2026-12-10","cargo_type":"TRANSSHIPMENT","teu_count":"4,800 TEUs","crane_hours":"10 hrs (10 standard, 0 overtime)","reefer_plug_hours":"40 plug-hrs","base_formula":"4,800 TEUs \u00d7 SGD 18.00 = SGD 86,400.00","rebate_formula":"Not eligible (requires TRANSSHIPMENT and \u003e 5,000 TEUs) = SGD 0.00","crane_formula":"10 \u00d7 SGD 650.00 + 0 \u00d7 SGD 975.00 = SGD 6,500.00","reefer_formula":"40 \u00d7 SGD 45.00 = SGD 1,800.00","expected_sgd":"SGD 94,700.00","billed_sgd":"SGD 94,700.00","variance_sgd":"SGD 0.00","status":"CLEAN","rule_code":"PASS","rule_title":"Tariff Compliant","finding_detail":"Billed total matches Policy Schedule CPT-FIN-2026-04 exactly."},"INV-2026-8811":{"invoice_id":"INV-2026-8811","vessel_name":"MV HORIZON WAVE","terminal":"West Finger 2 (Berth T06)","invoice_date":"2026-12-11","cargo_type":"DRY","teu_count":"3,300 TEUs","crane_hours":"13 hrs (12 standard, 1 overtime)","reefer_plug_hours":"0 plug-hrs","base_formula":"3,300 TEUs \u00d7 SGD 18.00 = SGD 59,400.00","rebate_formula":"Not eligible (requires TRANSSHIPMENT and \u003e 5,000 TEUs) = SGD 0.00","crane_formula":"12 \u00d7 SGD 650.00 + 1 \u00d7 SGD 975.00 = SGD 8,775.00","reefer_formula":"0 \u00d7 SGD 45.00 = SGD 0.00","expected_sgd":"SGD 68,175.00","billed_sgd":"SGD 68,175.00","variance_sgd":"SGD 0.00","status":"CLEAN","rule_code":"PASS","rule_title":"Tariff Compliant","finding_detail":"Billed total matches Policy Schedule CPT-FIN-2026-04 exactly."},"INV-2026-8812":{"invoice_id":"INV-2026-8812","vessel_name":"MV EMERALD TIDE","terminal":"South Terminal 3 (Berth PP2)","invoice_date":"2026-12-12","cargo_type":"REEFER","teu_count":"4,500 TEUs","crane_hours":"11 hrs (11 standard, 0 overtime)","reefer_plug_hours":"210 plug-hrs","base_formula":"4,500 TEUs \u00d7 SGD 18.00 = SGD 81,000.00","rebate_formula":"Not eligible (requires TRANSSHIPMENT and \u003e 5,000 TEUs) = SGD 0.00","crane_formula":"11 \u00d7 SGD 650.00 + 0 \u00d7 SGD 975.00 = SGD 7,150.00","reefer_formula":"210 \u00d7 SGD 45.00 = SGD 9,450.00","expected_sgd":"SGD 97,600.00","billed_sgd":"SGD 97,600.00","variance_sgd":"SGD 0.00","status":"CLEAN","rule_code":"PASS","rule_title":"Tariff Compliant","finding_detail":"Billed total matches Policy Schedule CPT-FIN-2026-04 exactly."}}</script>
+  <script>(() => {
+  const dataEl = document.getElementById('audit-data');
+  const invoiceMap = dataEl ? JSON.parse(dataEl.textContent || '{}') : {};
+  const rows = Array.from(document.querySelectorAll('#ledger-body tr[data-status]'));
+  const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+  const searchInput = document.getElementById('invoice-search');
+  const countStatus = document.getElementById('visible-count');
+  const emptyRow = document.getElementById('empty-filter-row');
+  const dialog = document.getElementById('detail-dialog');
+  const closeDialogBtn = document.getElementById('close-dialog-btn');
+  const printBtn = document.getElementById('print-report-btn');
+
+  let activeFilter = 'ALL';
+
+  function applyFilters() {
+    const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    let visible = 0;
+
+    for (const row of rows) {
+      const status = row.dataset.status || '';
+      const haystack = row.dataset.search || '';
+      const matchesStatus = activeFilter === 'ALL' || status === activeFilter;
+      const matchesQuery = query === '' || haystack.includes(query);
+      const show = matchesStatus && matchesQuery;
+      row.hidden = !show;
+      if (show) visible += 1;
+    }
+
+    if (emptyRow) {
+      emptyRow.hidden = visible > 0;
+    }
+    if (countStatus) {
+      countStatus.textContent = `Showing ${visible} of ${rows.length} invoices`;
+    }
+  }
+
+  for (const btn of filterButtons) {
+    btn.addEventListener('click', () => {
+      activeFilter = btn.dataset.filter || 'ALL';
+      for (const other of filterButtons) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      }
+      applyFilters();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
+
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function openInvoiceDialog(invoiceId) {
+    const record = invoiceMap[invoiceId];
+    if (!record || !dialog) return;
+
+    setText('dlg-title', `${record.invoice_id} — ${record.vessel_name}`);
+    setText('dlg-meta', `${record.terminal} • ${record.invoice_date} • ${record.cargo_type}`);
+    setText('dlg-base', record.base_formula);
+    setText('dlg-rebate', record.rebate_formula);
+    setText('dlg-crane', record.crane_formula);
+    setText('dlg-reefer', record.reefer_formula);
+    setText('dlg-expected', record.expected_sgd);
+    setText('dlg-billed', record.billed_sgd);
+    setText('dlg-variance', record.variance_sgd);
+
+    const verdictEl = document.getElementById('dlg-verdict');
+    if (verdictEl) {
+      verdictEl.classList.toggle('verdict-overcharge', record.status === 'OVERCHARGE');
+      verdictEl.textContent = `${record.rule_code} (${record.rule_title}): ${record.finding_detail}`;
+    }
+
+    dialog.showModal();
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target.closest('.inspect-btn') : null;
+    if (!target) return;
+    const invoiceId = target.getAttribute('data-invoice-id');
+    if (invoiceId) openInvoiceDialog(invoiceId);
+  });
+
+  if (closeDialogBtn && dialog) {
+    closeDialogBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
+  applyFilters();
+})();</script>
+</body>
+</html>

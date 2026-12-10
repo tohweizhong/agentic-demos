@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "bot:dev": "tsx scripts/bot-dev.ts",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "bot:dev": "tsx scripts/bot-dev.ts"
+    "lint": "eslint"
   },
   "dependencies": {
     "dotenv": "^17.4.2",

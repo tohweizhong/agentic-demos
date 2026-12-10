@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1729'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <title>Cymbal Port Operations — AGV Yard Route Optimization Map</title>
+  <style>:root {
+  color-scheme: dark;
+  --bg: #070d17;
+  --bg-elev: #0d1626;
+  --bg-card: #111c30;
+  --bg-card-hover: #16243d;
+  --border: #1e2d48;
+  --border-strong: #2d4268;
+  --text: #e6edf8;
+  --text-muted: #93a7c7;
+  --text-dim: #64799b;
+  --accent: #38bdf8;
+  --emerald: #22c55e;
+  --emerald-soft: rgba(34, 197, 94, 0.14);
+  --cyan: #38bdf8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --orange: #f97316;
+  --orange-soft: rgba(249, 115, 22, 0.16);
+  --rose: #f43f5e;
+  --rose-soft: rgba(244, 63, 94, 0.16);
+  --violet: #a78bfa;
+  --amber: #f59e0b;
+  --fleet-a: #38bdf8;
+  --fleet-b: #a78bfa;
+  --fleet-c: #f59e0b;
+  --scrollbar-thumb: #2b3f63;
+  --scrollbar-track: #0b1322;
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 999px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 20px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #0d1729 0%, #0f1d35 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.brand-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.brand-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge-live {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+}
+
+.badge-offline {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fcd34d;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.kpi-card.kpi-highlight::before { background: linear-gradient(90deg, #22c55e, #38bdf8); }
+.kpi-card.kpi-priority::before { background: linear-gradient(90deg, #38bdf8, #f97316); }
+
+.kpi-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
+.kpi-value.kpi-green { color: #4ade80; }
+.kpi-value.kpi-cyan { color: #38bdf8; }
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 0.95fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1160px) {
+  .workspace-grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(9, 15, 27, 0.65);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 19, 34, 0.72);
+}
+
+.control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #08101e;
+  border: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn:hover {
+  color: var(--text);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.btn.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #f0f9ff;
+}
+
+.btn-action {
+  border-color: var(--border-strong);
+  background: #0d1a30;
+  color: var(--text);
+}
+
+.btn-action.is-active {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #bbf7d0;
+}
+
+.fleet-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.swatch-a { background: var(--fleet-a); }
+.swatch-b { background: var(--fleet-b); }
+.swatch-c { background: var(--fleet-c); }
+
+.toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 7px;
+  user-select: none;
+}
+
+.toggle-label:hover { color: var(--text); }
+
+.map-stage {
+  position: relative;
+  background: radial-gradient(circle at 25% 15%, #0e1c34 0%, #070e1b 70%);
+  padding: 10px;
+}
+
+#port-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #16243d;
+  background: #070f1d;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: rgba(9, 15, 27, 0.65);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-line {
+  width: 22px;
+  height: 0;
+  border-top: 2.5px solid var(--cyan);
+}
+
+.legend-line-dashed {
+  border-top-style: dashed;
+  border-top-color: #94a3b8;
+}
+
+.legend-line-base {
+  border-top-style: dashed;
+  border-top-color: #f43f5e;
+}
+
+.legend-chip {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.chip-reefer { background: #38bdf8; }
+.chip-hazmat { background: #f97316; }
+.chip-trans { background: #818cf8; }
+.chip-dry { background: #64748b; }
+
+.inspector-box {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  min-height: 132px;
+  background: rgba(8, 15, 28, 0.55);
+}
+
+.inspector-kicker {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--cyan);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.inspector-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0 0 8px;
+}
+
+.inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  font-size: 12px;
+}
+
+.inspector-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dashed rgba(51, 65, 85, 0.55);
+  padding-bottom: 3px;
+}
+
+.inspector-k { color: var(--text-muted); }
+.inspector-v { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.fleet-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.fleet-card {
+  background: #0b1424;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.fleet-card:hover {
+  background: #101d34;
+  border-color: var(--border-strong);
+}
+
+.fleet-card.is-selected {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.fleet-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.fleet-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #f8fafc;
+}
+
+.fleet-save-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: #4ade80;
+  font-variant-numeric: tabular-nums;
+}
+
+.fleet-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.fleet-metric-label { color: var(--text-dim); display: block; }
+.fleet-metric-val { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.bar-track {
+  margin-top: 9px;
+  height: 6px;
+  border-radius: 999px;
+  background: #1a2842;
+  overflow: hidden;
+  display: flex;
+}
+
+.bar-fill-opt {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table.seq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.seq-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: rgba(9, 15, 27, 0.7);
+  white-space: nowrap;
+}
+
+.seq-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(30, 45, 72, 0.65);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.seq-table tbody tr {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.seq-table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.seq-table tbody tr.is-highlighted {
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.cargo-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.cargo-REEFER { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+.cargo-HAZMAT { background: rgba(249, 115, 22, 0.2); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.42); }
+.cargo-TRANSSHIPMENT { background: rgba(129, 140, 248, 0.16); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.35); }
+.cargo-DRY { background: rgba(100, 116, 139, 0.22); color: #cbd5e1; border: 1px solid rgba(100, 116, 139, 0.4); }
+
+.tier-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.tier-tag-std {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.delta-good { color: #4ade80; font-weight: 600; }
+.delta-warn { color: #fb7185; font-weight: 600; }
+
+.svg-interactive { cursor: pointer; }
+.svg-node-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  min-width: 220px;
+  max-width: 290px;
+  background: rgba(8, 14, 26, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+  color: var(--text);
+  display: none;
+}
+
+.tooltip.is-visible { display: block; }
+.tooltip-title { font-weight: 700; color: #f8fafc; margin-bottom: 5px; font-size: 12.5px; }
+.tooltip-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 2px; }
+.tooltip-k { color: var(--text-muted); }
+.tooltip-v { font-weight: 600; font-variant-numeric: tabular-nums; }</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <span class="brand-eyebrow">Maritime Port Operations • Automated Guided Vehicle Control</span>
+        <h1 class="brand-title">AGV Yard Route Optimization Map</h1>
+        <p class="brand-sub">REEFER &amp; HAZMAT priority-first dispatch with Nearest-Neighbor + Tiered 2-Opt empty deadhead minimization</p>
+      </div>
+      <div class="meta-badges">
+        <span id="source-badge" class="badge"></span>
+        <span id="warehouse-badge" class="badge"></span>
+        <span id="volume-badge" class="badge"></span>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Optimization KPIs">
+      <article class="kpi-card">
+        <span class="kpi-label">Baseline Total Cycle</span>
+        <span id="kpi-baseline" class="kpi-value">--</span>
+        <span id="kpi-baseline-sub" class="kpi-sub">--</span>
+      </article>
+      <article class="kpi-card kpi-highlight">
+        <span class="kpi-label">Optimized Total Cycle</span>
+        <span id="kpi-optimized" class="kpi-value kpi-cyan">--</span>
+        <span id="kpi-optimized-sub" class="kpi-sub">--</span>
+      </article>
+      <article class="kpi-card kpi-highlight">
+        <span class="kpi-label">Net Time Saved</span>
+        <span id="kpi-saved" class="kpi-value kpi-green">--</span>
+        <span id="kpi-saved-sub" class="kpi-sub">--</span>
+      </article>
+      <article class="kpi-card kpi-highlight">
+        <span class="kpi-label">Empty Repositioning Cut</span>
+        <span id="kpi-empty" class="kpi-value kpi-green">--</span>
+        <span id="kpi-empty-sub" class="kpi-sub">--</span>
+      </article>
+      <article class="kpi-card kpi-priority">
+        <span class="kpi-label">REEFER / HAZMAT First Wave</span>
+        <span id="kpi-priority" class="kpi-value">--</span>
+        <span id="kpi-priority-sub" class="kpi-sub">--</span>
+      </article>
+    </section>
+
+    <main class="workspace-grid">
+      <section class="panel" aria-label="Interactive Terminal Map">
+        <div class="panel-header">
+          <h2 class="panel-title">Terminal Quay &amp; Container Yard Topology</h2>
+          <button id="btn-animate" type="button" class="btn btn-action is-active" aria-pressed="true">⏸ Pause AGVs</button>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group" role="group" aria-label="Route Mode">
+            <button type="button" class="btn is-active" data-mode="optimized" aria-pressed="true">Optimized</button>
+            <button type="button" class="btn" data-mode="baseline" aria-pressed="false">Baseline</button>
+            <button type="button" class="btn" data-mode="compare" aria-pressed="false">Before / After</button>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Fleet Filter">
+            <button type="button" class="btn is-active" data-fleet="ALL" aria-pressed="true">All Fleets</button>
+            <button type="button" class="btn" data-fleet="AGV-FLEET-A" aria-pressed="false"><span class="fleet-swatch swatch-a"></span>Fleet A</button>
+            <button type="button" class="btn" data-fleet="AGV-FLEET-B" aria-pressed="false"><span class="fleet-swatch swatch-b"></span>Fleet B</button>
+            <button type="button" class="btn" data-fleet="AGV-FLEET-C" aria-pressed="false"><span class="fleet-swatch swatch-c"></span>Fleet C</button>
+          </div>
+
+          <label class="toggle-label"><input id="chk-loaded" type="checkbox" checked> Loaded Moves</label>
+          <label class="toggle-label"><input id="chk-empty" type="checkbox" checked> Empty Repositioning</label>
+          <label class="toggle-label"><input id="chk-steps" type="checkbox" checked> Step Order</label>
+        </div>
+
+        <div id="map-stage" class="map-stage">
+          <svg id="port-svg" viewBox="0 0 920 535" role="img" aria-label="Interactive port terminal map showing berths, yard blocks, and AGV paths"></svg>
+          <div id="map-tooltip" class="tooltip" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-line"></span>Loaded Move (Berth → Yard)</span>
+          <span class="legend-item"><span class="legend-line legend-line-dashed"></span>Empty Deadhead (Yard → Next Berth)</span>
+          <span class="legend-item"><span class="legend-line legend-line-base"></span>Baseline Path</span>
+          <span class="legend-item"><span class="legend-chip chip-reefer"></span>REEFER (Tier 1)</span>
+          <span class="legend-item"><span class="legend-chip chip-hazmat"></span>HAZMAT (Tier 1)</span>
+          <span class="legend-item"><span class="legend-chip chip-trans"></span>TRANSSHIPMENT</span>
+          <span class="legend-item"><span class="legend-chip chip-dry"></span>DRY</span>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Inspector and Fleet Breakdown">
+        <div class="panel-header">
+          <h2 class="panel-title">Telemetry Inspector &amp; Fleet Savings</h2>
+        </div>
+        <div id="inspector-box" class="inspector-box"></div>
+        <div id="fleet-cards" class="fleet-cards"></div>
+      </aside>
+    </main>
+
+    <section class="panel" aria-label="AGV Dispatch Sequence Table">
+      <div class="panel-header">
+        <h2 id="table-mode-label" class="panel-title">Optimized Dispatch Sequence</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="seq-table">
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Fleet</th>
+              <th>Job ID</th>
+              <th>Cargo</th>
+              <th>Priority Tier</th>
+              <th>Route</th>
+              <th>Order (Base → Opt)</th>
+              <th>Empty Approach</th>
+              <th>Travel + Queue</th>
+            </tr>
+          </thead>
+          <tbody id="seq-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script id="port-data" type="application/json">{"meta":{"source":"LIVE_DATABRICKS","warehouse_id":"e36ebfd59472ba43","schema":"workspace.psa_demo","host_label":"8259562569577551.1.gcp.databricks.com"},"summary":{"vessel_count":8,"total_teus":39000,"total_jobs":20,"priority_jobs":9,"loaded_dist":2834.3,"baseline_empty_dist":6595.3,"optimized_empty_dist":3836.4,"empty_dist_saved":2758.9,"empty_pct_saved":41.8,"baseline_travel_min":476.4,"optimized_travel_min":342.1,"travel_pct_saved":28.2,"queue_delay_min":125.0,"baseline_total_min":601.4,"optimized_total_min":467.1,"minutes_saved":134.3,"pct_saved":22.3},"berths":[{"berth_id":"T01","terminal":"Tuas Finger 1","vessel_name":"MV MERLION STAR","vessel_id":"VSL-101","priority":"REEFER_URGENT","teu_volume":4200,"cranes_assigned":5,"eta_sgt":"2026-12-09 06:00","etd_sgt":"2026-12-09 18:00","berth_x":100.0,"berth_y":120.0,"congestion_index":0.88,"closed":false},{"berth_id":"T02","terminal":"Tuas Finger 1","vessel_name":"MV STRAITS VOYAGER","vessel_id":"VSL-102","priority":"TRANSSHIPMENT","teu_volume":6800,"cranes_assigned":6,"eta_sgt":"2026-12-09 07:30","etd_sgt":"2026-12-09 22:00","berth_x":260.0,"berth_y":120.0,"congestion_index":0.92,"closed":false},{"berth_id":"T03","terminal":"Tuas Finger 1","vessel_name":"MV SINGA CARRIER","vessel_id":"VSL-103","priority":"STANDARD","teu_volume":3100,"cranes_assigned":4,"eta_sgt":"2026-12-09 08:00","etd_sgt":"2026-12-09 19:00","berth_x":420.0,"berth_y":120.0,"congestion_index":0.61,"closed":false},{"berth_id":"T04","terminal":"Tuas Finger 2","vessel_name":"MV PACIFIC CREST","vessel_id":"VSL-104","priority":"REEFER_URGENT","teu_volume":5100,"cranes_assigned":5,"eta_sgt":"2026-12-09 06:30","etd_sgt":"2026-12-09 20:00","berth_x":100.0,"berth_y":380.0,"congestion_index":0.84,"closed":false},{"berth_id":"T05","terminal":"Tuas Finger 2","vessel_name":"MV HARBOUR EXPRESS","vessel_id":"VSL-105","priority":"TRANSSHIPMENT","teu_volume":7400,"cranes_assigned":6,"eta_sgt":"2026-12-09 09:00","etd_sgt":"2026-12-10 01:00","berth_x":260.0,"berth_y":380.0,"congestion_index":0.95,"closed":false},{"berth_id":"T06","terminal":"Tuas Finger 2","vessel_name":"MV EQUATOR LINE","vessel_id":"VSL-106","priority":"STANDARD","teu_volume":2900,"cranes_assigned":3,"eta_sgt":"2026-12-09 10:00","etd_sgt":"2026-12-09 21:00","berth_x":420.0,"berth_y":380.0,"congestion_index":0.54,"closed":false},{"berth_id":"PP1","terminal":"Pasir Panjang T3","vessel_name":"MV ASEAN TRADER","vessel_id":"VSL-107","priority":"REEFER_URGENT","teu_volume":3600,"cranes_assigned":4,"eta_sgt":"2026-12-09 07:00","etd_sgt":"2026-12-09 17:30","berth_x":640.0,"berth_y":120.0,"congestion_index":0.79,"closed":false},{"berth_id":"PP2","terminal":"Pasir Panjang T3","vessel_name":"MV MALACCA PRIDE","vessel_id":"VSL-108","priority":"TRANSSHIPMENT","teu_volume":5900,"cranes_assigned":5,"eta_sgt":"2026-12-09 08:15","etd_sgt":"2026-12-09 23:00","berth_x":800.0,"berth_y":120.0,"congestion_index":0.86,"closed":false}],"yard_blocks":[{"yard_block":"YB-A1","x":140.0,"y":240.0,"job_count":2,"cargo_types":["REEFER"]},{"yard_block":"YB-A2","x":210.0,"y":240.0,"job_count":1,"cargo_types":["REEFER"]},{"yard_block":"YB-B1","x":300.0,"y":240.0,"job_count":2,"cargo_types":["TRANSSHIPMENT"]},{"yard_block":"YB-B2","x":380.0,"y":240.0,"job_count":2,"cargo_types":["DRY","HAZMAT"]},{"yard_block":"YB-B3","x":460.0,"y":240.0,"job_count":1,"cargo_types":["DRY"]},{"yard_block":"YB-C1","x":150.0,"y":470.0,"job_count":2,"cargo_types":["REEFER"]},{"yard_block":"YB-C2","x":250.0,"y":470.0,"job_count":2,"cargo_types":["HAZMAT","TRANSSHIPMENT"]},{"yard_block":"YB-C3","x":340.0,"y":470.0,"job_count":2,"cargo_types":["TRANSSHIPMENT"]},{"yard_block":"YB-C4","x":490.0,"y":470.0,"job_count":1,"cargo_types":["DRY"]},{"yard_block":"YB-D1","x":620.0,"y":240.0,"job_count":1,"cargo_types":["REEFER"]},{"yard_block":"YB-D2","x":720.0,"y":250.0,"job_count":2,"cargo_types":["REEFER","TRANSSHIPMENT"]},{"yard_block":"YB-D3","x":810.0,"y":260.0,"job_count":1,"cargo_types":["TRANSSHIPMENT"]},{"yard_block":"YB-D4","x":760.0,"y":460.0,"job_count":1,"cargo_types":["DRY"]}],"fleets":[{"agv_fleet":"AGV-FLEET-A","job_count":8,"priority_count":4,"standard_count":4,"min_per_unit":0.04416,"loaded_dist":1310.8,"baseline_empty_dist":2880.9,"optimized_empty_dist":1388.1,"empty_dist_saved":1492.7,"empty_pct_saved":51.8,"baseline_travel_min":185.1,"optimized_travel_min":119.2,"travel_pct_saved":35.6,"queue_delay_min":50.8,"baseline_total_min":235.9,"optimized_total_min":170.0,"minutes_saved":65.9,"pct_saved":27.9,"baseline_sequence":[{"job_id":"MV-001","agv_fleet":"AGV-FLEET-A","berth_id":"T01","yard_block":"YB-A1","cargo_type":"REEFER","is_priority":true,"priority_score":98,"from_x":100.0,"from_y":120.0,"to_x":140.0,"to_y":240.0,"baseline_order":1,"baseline_travel_min":14.5,"queue_delay_min":4.2,"step":1,"loaded_dist":126.5,"empty_in_dist":0.0,"prev_xy":null,"prev_yard":null,"est_travel_min":14.5,"est_total_min":18.7},{"job_id":"MV-002","agv_fleet":"AGV-FLEET-A","berth_id":"T06","yard_block":"YB-D4","cargo_type":"DRY","is_priority":false,"priority_score":55,"from_x":420.0,"from_y":380.0,"to_x":760.0,"to_y":460.0,"baseline_order":2,"baseline_travel_min":26.0,"queue_delay_min":7.5,"step":2,"loaded_dist":349.3,"empty_in_dist":313.0,"prev_xy":[140.0,240.0],"prev_yard":"YB-A1","est_travel_min":26.0,"est_total_min":33.5},{"job_id":"MV-003","agv_fleet":"AGV-FLEET-A","berth_id":"T01","yard_block":"YB-A2","cargo_type":"REEFER","is_priority":true,"priority_score":95,"from_x":100.0,"from_y":120.0,"to_x":210.0,"to_y":240.0,"baseline_order":3,"baseline_travel_min":24.8,"queue_delay_min":6.1,"step":3,"loaded_dist":162.8,"empty_in_dist":742.4,"prev_xy":[760.0,460.0],"prev_yard":"YB-D4","est_travel_min":24.8,"est_total_min":30.9},{"job_id":"MV-004","agv_fleet":"AGV-FLEET-A","berth_id":"PP2","yard_block":"YB-D2","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":84,"from_x":800.0,"from_y":120.0,"to_x":720.0,"to_y":250.0,"baseline_order":4,"baseline_travel_min":29.5,"queue_delay_min":8.4,"step":4,"loaded_dist":152.6,"empty_in_dist":602.1,"prev_xy":[210.0,240.0],"prev_yard":"YB-A2","est_travel_min":29.5,"est_total_min":37.9},{"job_id":"MV-005","agv_fleet":"AGV-FLEET-A","berth_id":"T02","yard_block":"YB-B1","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":88,"from_x":260.0,"from_y":120.0,"to_x":300.0,"to_y":240.0,"baseline_order":5,"baseline_travel_min":25.2,"queue_delay_min":6.8,"step":5,"loaded_dist":126.5,"empty_in_dist":478.0,"prev_xy":[720.0,250.0],"prev_yard":"YB-D2","est_travel_min":25.2,"est_total_min":32.0},{"job_id":"MV-006","agv_fleet":"AGV-FLEET-A","berth_id":"T04","yard_block":"YB-C1","cargo_type":"REEFER","is_priority":true,"priority_score":97,"from_x":100.0,"from_y":380.0,"to_x":150.0,"to_y":470.0,"baseline_order":6,"baseline_travel_min":22.4,"queue_delay_min":5.5,"step":6,"loaded_dist":103.0,"empty_in_dist":244.1,"prev_xy":[300.0,240.0],"prev_yard":"YB-B1","est_travel_min":22.4,"est_total_min":27.9},{"job_id":"MV-007","agv_fleet":"AGV-FLEET-A","berth_id":"T05","yard_block":"YB-C3","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":91,"from_x":260.0,"from_y":380.0,"to_x":340.0,"to_y":470.0,"baseline_order":7,"baseline_travel_min":19.6,"queue_delay_min":5.9,"step":7,"loaded_dist":120.4,"empty_in_dist":142.1,"prev_xy":[150.0,470.0],"prev_yard":"YB-C1","est_travel_min":19.6,"est_total_min":25.5},{"job_id":"MV-008","agv_fleet":"AGV-FLEET-A","berth_id":"T02","yard_block":"YB-B2","cargo_type":"HAZMAT","is_priority":true,"priority_score":92,"from_x":260.0,"from_y":120.0,"to_x":380.0,"to_y":240.0,"baseline_order":8,"baseline_travel_min":23.1,"queue_delay_min":6.4,"step":8,"loaded_dist":169.7,"empty_in_dist":359.0,"prev_xy":[340.0,470.0],"prev_yard":"YB-C3","est_travel_min":23.1,"est_total_min":29.5}],"optimized_sequence":[{"job_id":"MV-006","agv_fleet":"AGV-FLEET-A","berth_id":"T04","yard_block":"YB-C1","cargo_type":"REEFER","is_priority":true,"priority_score":97,"from_x":100.0,"from_y":380.0,"to_x":150.0,"to_y":470.0,"baseline_order":6,"baseline_travel_min":22.4,"queue_delay_min":5.5,"step":1,"loaded_dist":103.0,"empty_in_dist":0.0,"prev_xy":null,"prev_yard":null,"est_travel_min":4.55,"est_total_min":10.05},{"job_id":"MV-001","agv_fleet":"AGV-FLEET-A","berth_id":"T01","yard_block":"YB-A1","cargo_type":"REEFER","is_priority":true,"priority_score":98,"from_x":100.0,"from_y":120.0,"to_x":140.0,"to_y":240.0,"baseline_order":1,"baseline_travel_min":14.5,"queue_delay_min":4.2,"step":2,"loaded_dist":126.5,"empty_in_dist":353.6,"prev_xy":[150.0,470.0],"prev_yard":"YB-C1","est_travel_min":21.2,"est_total_min":25.4},{"job_id":"MV-003","agv_fleet":"AGV-FLEET-A","berth_id":"T01","yard_block":"YB-A2","cargo_type":"REEFER","is_priority":true,"priority_score":95,"from_x":100.0,"from_y":120.0,"to_x":210.0,"to_y":240.0,"baseline_order":3,"baseline_travel_min":24.8,"queue_delay_min":6.1,"step":3,"loaded_dist":162.8,"empty_in_dist":126.5,"prev_xy":[140.0,240.0],"prev_yard":"YB-A1","est_travel_min":12.77,"est_total_min":18.87},{"job_id":"MV-008","agv_fleet":"AGV-FLEET-A","berth_id":"T02","yard_block":"YB-B2","cargo_type":"HAZMAT","is_priority":true,"priority_score":92,"from_x":260.0,"from_y":120.0,"to_x":380.0,"to_y":240.0,"baseline_order":8,"baseline_travel_min":23.1,"queue_delay_min":6.4,"step":4,"loaded_dist":169.7,"empty_in_dist":130.0,"prev_xy":[210.0,240.0],"prev_yard":"YB-A2","est_travel_min":13.23,"est_total_min":19.63},{"job_id":"MV-005","agv_fleet":"AGV-FLEET-A","berth_id":"T02","yard_block":"YB-B1","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":88,"from_x":260.0,"from_y":120.0,"to_x":300.0,"to_y":240.0,"baseline_order":5,"baseline_travel_min":25.2,"queue_delay_min":6.8,"step":5,"loaded_dist":126.5,"empty_in_dist":169.7,"prev_xy":[380.0,240.0],"prev_yard":"YB-B2","est_travel_min":13.08,"est_total_min":19.88},{"job_id":"MV-007","agv_fleet":"AGV-FLEET-A","berth_id":"T05","yard_block":"YB-C3","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":91,"from_x":260.0,"from_y":380.0,"to_x":340.0,"to_y":470.0,"baseline_order":7,"baseline_travel_min":19.6,"queue_delay_min":5.9,"step":6,"loaded_dist":120.4,"empty_in_dist":145.6,"prev_xy":[300.0,240.0],"prev_yard":"YB-B1","est_travel_min":11.75,"est_total_min":17.65},{"job_id":"MV-002","agv_fleet":"AGV-FLEET-A","berth_id":"T06","yard_block":"YB-D4","cargo_type":"DRY","is_priority":false,"priority_score":55,"from_x":420.0,"from_y":380.0,"to_x":760.0,"to_y":460.0,"baseline_order":2,"baseline_travel_min":26.0,"queue_delay_min":7.5,"step":7,"loaded_dist":349.3,"empty_in_dist":120.4,"prev_xy":[340.0,470.0],"prev_yard":"YB-C3","est_travel_min":20.74,"est_total_min":28.24},{"job_id":"MV-004","agv_fleet":"AGV-FLEET-A","berth_id":"PP2","yard_block":"YB-D2","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":84,"from_x":800.0,"from_y":120.0,"to_x":720.0,"to_y":250.0,"baseline_order":4,"baseline_travel_min":29.5,"queue_delay_min":8.4,"step":8,"loaded_dist":152.6,"empty_in_dist":342.3,"prev_xy":[760.0,460.0],"prev_yard":"YB-D4","est_travel_min":21.86,"est_total_min":30.26}]},{"agv_fleet":"AGV-FLEET-B","job_count":8,"priority_count":4,"standard_count":4,"min_per_unit":0.05152,"loaded_dist":975.2,"baseline_empty_dist":2896.8,"optimized_empty_dist":1829.0,"empty_dist_saved":1067.7,"empty_pct_saved":36.9,"baseline_travel_min":199.5,"optimized_travel_min":144.5,"travel_pct_saved":27.6,"queue_delay_min":51.0,"baseline_total_min":250.5,"optimized_total_min":195.5,"minutes_saved":55.0,"pct_saved":22.0,"baseline_sequence":[{"job_id":"MV-009","agv_fleet":"AGV-FLEET-B","berth_id":"PP1","yard_block":"YB-D1","cargo_type":"REEFER","is_priority":true,"priority_score":96,"from_x":640.0,"from_y":120.0,"to_x":620.0,"to_y":240.0,"baseline_order":9,"baseline_travel_min":27.0,"queue_delay_min":7.1,"step":1,"loaded_dist":121.7,"empty_in_dist":0.0,"prev_xy":null,"prev_yard":null,"est_travel_min":27.0,"est_total_min":34.1},{"job_id":"MV-010","agv_fleet":"AGV-FLEET-B","berth_id":"T03","yard_block":"YB-B3","cargo_type":"DRY","is_priority":false,"priority_score":60,"from_x":420.0,"from_y":120.0,"to_x":460.0,"to_y":240.0,"baseline_order":10,"baseline_travel_min":21.8,"queue_delay_min":4.8,"step":2,"loaded_dist":126.5,"empty_in_dist":233.2,"prev_xy":[620.0,240.0],"prev_yard":"YB-D1","est_travel_min":21.8,"est_total_min":26.6},{"job_id":"MV-011","agv_fleet":"AGV-FLEET-B","berth_id":"T05","yard_block":"YB-C2","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":89,"from_x":260.0,"from_y":380.0,"to_x":250.0,"to_y":470.0,"baseline_order":11,"baseline_travel_min":24.0,"queue_delay_min":6.2,"step":3,"loaded_dist":90.6,"empty_in_dist":244.1,"prev_xy":[460.0,240.0],"prev_yard":"YB-B3","est_travel_min":24.0,"est_total_min":30.2},{"job_id":"MV-012","agv_fleet":"AGV-FLEET-B","berth_id":"PP2","yard_block":"YB-D3","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":85,"from_x":800.0,"from_y":120.0,"to_x":810.0,"to_y":260.0,"baseline_order":12,"baseline_travel_min":28.4,"queue_delay_min":7.9,"step":4,"loaded_dist":140.4,"empty_in_dist":651.9,"prev_xy":[250.0,470.0],"prev_yard":"YB-C2","est_travel_min":28.4,"est_total_min":36.3},{"job_id":"MV-013","agv_fleet":"AGV-FLEET-B","berth_id":"T04","yard_block":"YB-C1","cargo_type":"REEFER","is_priority":true,"priority_score":94,"from_x":100.0,"from_y":380.0,"to_x":150.0,"to_y":470.0,"baseline_order":13,"baseline_travel_min":30.2,"queue_delay_min":8.1,"step":5,"loaded_dist":103.0,"empty_in_dist":720.1,"prev_xy":[810.0,260.0],"prev_yard":"YB-D3","est_travel_min":30.2,"est_total_min":38.3},{"job_id":"MV-014","agv_fleet":"AGV-FLEET-B","berth_id":"T01","yard_block":"YB-A1","cargo_type":"REEFER","is_priority":true,"priority_score":99,"from_x":100.0,"from_y":120.0,"to_x":140.0,"to_y":240.0,"baseline_order":14,"baseline_travel_min":18.9,"queue_delay_min":4.9,"step":6,"loaded_dist":126.5,"empty_in_dist":353.6,"prev_xy":[150.0,470.0],"prev_yard":"YB-C1","est_travel_min":18.9,"est_total_min":23.8},{"job_id":"MV-015","agv_fleet":"AGV-FLEET-B","berth_id":"T06","yard_block":"YB-C4","cargo_type":"DRY","is_priority":false,"priority_score":52,"from_x":420.0,"from_y":380.0,"to_x":490.0,"to_y":470.0,"baseline_order":15,"baseline_travel_min":22.7,"queue_delay_min":5.3,"step":7,"loaded_dist":114.0,"empty_in_dist":313.0,"prev_xy":[140.0,240.0],"prev_yard":"YB-A1","est_travel_min":22.7,"est_total_min":28.0},{"job_id":"MV-016","agv_fleet":"AGV-FLEET-B","berth_id":"PP1","yard_block":"YB-D2","cargo_type":"REEFER","is_priority":true,"priority_score":93,"from_x":640.0,"from_y":120.0,"to_x":720.0,"to_y":250.0,"baseline_order":16,"baseline_travel_min":26.5,"queue_delay_min":6.7,"step":8,"loaded_dist":152.6,"empty_in_dist":380.8,"prev_xy":[490.0,470.0],"prev_yard":"YB-C4","est_travel_min":26.5,"est_total_min":33.2}],"optimized_sequence":[{"job_id":"MV-014","agv_fleet":"AGV-FLEET-B","berth_id":"T01","yard_block":"YB-A1","cargo_type":"REEFER","is_priority":true,"priority_score":99,"from_x":100.0,"from_y":120.0,"to_x":140.0,"to_y":240.0,"baseline_order":14,"baseline_travel_min":18.9,"queue_delay_min":4.9,"step":1,"loaded_dist":126.5,"empty_in_dist":0.0,"prev_xy":null,"prev_yard":null,"est_travel_min":6.52,"est_total_min":11.42},{"job_id":"MV-013","agv_fleet":"AGV-FLEET-B","berth_id":"T04","yard_block":"YB-C1","cargo_type":"REEFER","is_priority":true,"priority_score":94,"from_x":100.0,"from_y":380.0,"to_x":150.0,"to_y":470.0,"baseline_order":13,"baseline_travel_min":30.2,"queue_delay_min":8.1,"step":2,"loaded_dist":103.0,"empty_in_dist":145.6,"prev_xy":[140.0,240.0],"prev_yard":"YB-A1","est_travel_min":12.81,"est_total_min":20.91},{"job_id":"MV-009","agv_fleet":"AGV-FLEET-B","berth_id":"PP1","yard_block":"YB-D1","cargo_type":"REEFER","is_priority":true,"priority_score":96,"from_x":640.0,"from_y":120.0,"to_x":620.0,"to_y":240.0,"baseline_order":9,"baseline_travel_min":27.0,"queue_delay_min":7.1,"step":3,"loaded_dist":121.7,"empty_in_dist":602.2,"prev_xy":[150.0,470.0],"prev_yard":"YB-C1","est_travel_min":37.29,"est_total_min":44.39},{"job_id":"MV-016","agv_fleet":"AGV-FLEET-B","berth_id":"PP1","yard_block":"YB-D2","cargo_type":"REEFER","is_priority":true,"priority_score":93,"from_x":640.0,"from_y":120.0,"to_x":720.0,"to_y":250.0,"baseline_order":16,"baseline_travel_min":26.5,"queue_delay_min":6.7,"step":4,"loaded_dist":152.6,"empty_in_dist":121.7,"prev_xy":[620.0,240.0],"prev_yard":"YB-D1","est_travel_min":14.13,"est_total_min":20.83},{"job_id":"MV-012","agv_fleet":"AGV-FLEET-B","berth_id":"PP2","yard_block":"YB-D3","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":85,"from_x":800.0,"from_y":120.0,"to_x":810.0,"to_y":260.0,"baseline_order":12,"baseline_travel_min":28.4,"queue_delay_min":7.9,"step":5,"loaded_dist":140.4,"empty_in_dist":152.6,"prev_xy":[720.0,250.0],"prev_yard":"YB-D2","est_travel_min":15.1,"est_total_min":23.0},{"job_id":"MV-010","agv_fleet":"AGV-FLEET-B","berth_id":"T03","yard_block":"YB-B3","cargo_type":"DRY","is_priority":false,"priority_score":60,"from_x":420.0,"from_y":120.0,"to_x":460.0,"to_y":240.0,"baseline_order":10,"baseline_travel_min":21.8,"queue_delay_min":4.8,"step":6,"loaded_dist":126.5,"empty_in_dist":414.4,"prev_xy":[810.0,260.0],"prev_yard":"YB-D3","est_travel_min":27.87,"est_total_min":32.67},{"job_id":"MV-015","agv_fleet":"AGV-FLEET-B","berth_id":"T06","yard_block":"YB-C4","cargo_type":"DRY","is_priority":false,"priority_score":52,"from_x":420.0,"from_y":380.0,"to_x":490.0,"to_y":470.0,"baseline_order":15,"baseline_travel_min":22.7,"queue_delay_min":5.3,"step":7,"loaded_dist":114.0,"empty_in_dist":145.6,"prev_xy":[460.0,240.0],"prev_yard":"YB-B3","est_travel_min":13.38,"est_total_min":18.68},{"job_id":"MV-011","agv_fleet":"AGV-FLEET-B","berth_id":"T05","yard_block":"YB-C2","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":89,"from_x":260.0,"from_y":380.0,"to_x":250.0,"to_y":470.0,"baseline_order":11,"baseline_travel_min":24.0,"queue_delay_min":6.2,"step":8,"loaded_dist":90.6,"empty_in_dist":247.0,"prev_xy":[490.0,470.0],"prev_yard":"YB-C4","est_travel_min":17.39,"est_total_min":23.59}]},{"agv_fleet":"AGV-FLEET-C","job_count":4,"priority_count":1,"standard_count":3,"min_per_unit":0.0672,"loaded_dist":548.3,"baseline_empty_dist":817.7,"optimized_empty_dist":619.3,"empty_dist_saved":198.4,"empty_pct_saved":24.3,"baseline_travel_min":91.8,"optimized_travel_min":78.5,"travel_pct_saved":14.5,"queue_delay_min":23.2,"baseline_total_min":115.0,"optimized_total_min":101.7,"minutes_saved":13.3,"pct_saved":11.6,"baseline_sequence":[{"job_id":"MV-017","agv_fleet":"AGV-FLEET-C","berth_id":"T02","yard_block":"YB-B1","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":87,"from_x":260.0,"from_y":120.0,"to_x":300.0,"to_y":240.0,"baseline_order":17,"baseline_travel_min":24.4,"queue_delay_min":5.8,"step":1,"loaded_dist":126.5,"empty_in_dist":0.0,"prev_xy":null,"prev_yard":null,"est_travel_min":24.4,"est_total_min":30.2},{"job_id":"MV-018","agv_fleet":"AGV-FLEET-C","berth_id":"T05","yard_block":"YB-C3","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":90,"from_x":260.0,"from_y":380.0,"to_x":340.0,"to_y":470.0,"baseline_order":18,"baseline_travel_min":21.5,"queue_delay_min":6.0,"step":2,"loaded_dist":120.4,"empty_in_dist":145.6,"prev_xy":[300.0,240.0],"prev_yard":"YB-B1","est_travel_min":21.5,"est_total_min":27.5},{"job_id":"MV-019","agv_fleet":"AGV-FLEET-C","berth_id":"T03","yard_block":"YB-B2","cargo_type":"DRY","is_priority":false,"priority_score":58,"from_x":420.0,"from_y":120.0,"to_x":380.0,"to_y":240.0,"baseline_order":19,"baseline_travel_min":20.1,"queue_delay_min":4.4,"step":3,"loaded_dist":126.5,"empty_in_dist":359.0,"prev_xy":[340.0,470.0],"prev_yard":"YB-C3","est_travel_min":20.1,"est_total_min":24.5},{"job_id":"MV-020","agv_fleet":"AGV-FLEET-C","berth_id":"T04","yard_block":"YB-C2","cargo_type":"HAZMAT","is_priority":true,"priority_score":95,"from_x":100.0,"from_y":380.0,"to_x":250.0,"to_y":470.0,"baseline_order":20,"baseline_travel_min":25.8,"queue_delay_min":7.0,"step":4,"loaded_dist":174.9,"empty_in_dist":313.0,"prev_xy":[380.0,240.0],"prev_yard":"YB-B2","est_travel_min":25.8,"est_total_min":32.8}],"optimized_sequence":[{"job_id":"MV-020","agv_fleet":"AGV-FLEET-C","berth_id":"T04","yard_block":"YB-C2","cargo_type":"HAZMAT","is_priority":true,"priority_score":95,"from_x":100.0,"from_y":380.0,"to_x":250.0,"to_y":470.0,"baseline_order":20,"baseline_travel_min":25.8,"queue_delay_min":7.0,"step":1,"loaded_dist":174.9,"empty_in_dist":0.0,"prev_xy":null,"prev_yard":null,"est_travel_min":11.76,"est_total_min":18.76},{"job_id":"MV-018","agv_fleet":"AGV-FLEET-C","berth_id":"T05","yard_block":"YB-C3","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":90,"from_x":260.0,"from_y":380.0,"to_x":340.0,"to_y":470.0,"baseline_order":18,"baseline_travel_min":21.5,"queue_delay_min":6.0,"step":2,"loaded_dist":120.4,"empty_in_dist":90.6,"prev_xy":[250.0,470.0],"prev_yard":"YB-C2","est_travel_min":14.18,"est_total_min":20.18},{"job_id":"MV-017","agv_fleet":"AGV-FLEET-C","berth_id":"T02","yard_block":"YB-B1","cargo_type":"TRANSSHIPMENT","is_priority":false,"priority_score":87,"from_x":260.0,"from_y":120.0,"to_x":300.0,"to_y":240.0,"baseline_order":17,"baseline_travel_min":24.4,"queue_delay_min":5.8,"step":3,"loaded_dist":126.5,"empty_in_dist":359.0,"prev_xy":[340.0,470.0],"prev_yard":"YB-C3","est_travel_min":32.63,"est_total_min":38.43},{"job_id":"MV-019","agv_fleet":"AGV-FLEET-C","berth_id":"T03","yard_block":"YB-B2","cargo_type":"DRY","is_priority":false,"priority_score":58,"from_x":420.0,"from_y":120.0,"to_x":380.0,"to_y":240.0,"baseline_order":19,"baseline_travel_min":20.1,"queue_delay_min":4.4,"step":4,"loaded_dist":126.5,"empty_in_dist":169.7,"prev_xy":[300.0,240.0],"prev_yard":"YB-B1","est_travel_min":19.91,"est_total_min":24.31}]}]}</script>
+  <script>(() => {
+  'use strict';
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const dataEl = document.getElementById('port-data');
+  if (!dataEl) return;
+  const DATA = JSON.parse(dataEl.textContent || '{}');
+
+  const FLEET_COLORS = {
+    'AGV-FLEET-A': '#38bdf8',
+    'AGV-FLEET-B': '#a78bfa',
+    'AGV-FLEET-C': '#f59e0b',
+  };
+
+  const CARGO_COLORS = {
+    REEFER: '#38bdf8',
+    HAZMAT: '#f97316',
+    TRANSSHIPMENT: '#818cf8',
+    DRY: '#94a3b8',
+  };
+
+  const state = {
+    mode: 'optimized', // 'optimized' | 'baseline' | 'compare'
+    fleet: 'ALL',
+    showEmpty: true,
+    showLoaded: true,
+    showSteps: true,
+    animating: true,
+    selectedJobId: null,
+  };
+
+  const svg = document.getElementById('port-svg');
+  const tooltip = document.getElementById('map-tooltip');
+  const mapStage = document.getElementById('map-stage');
+  const inspectorBox = document.getElementById('inspector-box');
+  const fleetCardsEl = document.getElementById('fleet-cards');
+  const tableBody = document.getElementById('seq-table-body');
+  const tableTitle = document.getElementById('table-mode-label');
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function svgEl(tag, attrs, text) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        node.setAttribute(k, String(v));
+      }
+    }
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function fmt(num, digits = 1) {
+    return Number(num).toFixed(digits);
+  }
+
+  function getVisibleFleets() {
+    if (state.fleet === 'ALL') return DATA.fleets;
+    return DATA.fleets.filter((f) => f.agv_fleet === state.fleet);
+  }
+
+  function buildCurvedPath(x1, y1, x2, y2, bend) {
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+    const cx = mx + nx * bend;
+    const cy = my + ny * bend;
+    return `M ${x1} ${y1} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`;
+  }
+
+  function pointOnQuad(x1, y1, cx, cy, x2, y2, t) {
+    const u = 1 - t;
+    return {
+      x: u * u * x1 + 2 * u * t * cx + t * t * x2,
+      y: u * u * y1 + 2 * u * t * cy + t * t * y2,
+    };
+  }
+
+  function quadControl(x1, y1, x2, y2, bend) {
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    return { cx: mx + (-dy / len) * bend, cy: my + (dx / len) * bend };
+  }
+
+  function showTooltip(evt, title, rows) {
+    tooltip.replaceChildren();
+    tooltip.appendChild(el('div', 'tooltip-title', title));
+    for (const [k, v] of rows) {
+      const r = el('div', 'tooltip-row');
+      r.appendChild(el('span', 'tooltip-k', k));
+      r.appendChild(el('span', 'tooltip-v', v));
+      tooltip.appendChild(r);
+    }
+    tooltip.classList.add('is-visible');
+    moveTooltip(evt);
+  }
+
+  function moveTooltip(evt) {
+    if (!tooltip.classList.contains('is-visible')) return;
+    const rect = mapStage.getBoundingClientRect();
+    let left = evt.clientX - rect.left + 14;
+    let top = evt.clientY - rect.top + 14;
+    const tw = tooltip.offsetWidth || 240;
+    const th = tooltip.offsetHeight || 120;
+    if (left + tw > rect.width - 10) left = Math.max(10, evt.clientX - rect.left - tw - 14);
+    if (top + th > rect.height - 10) top = Math.max(10, evt.clientY - rect.top - th - 14);
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  }
+
+  function hideTooltip() {
+    tooltip.classList.remove('is-visible');
+  }
+
+  function renderInspector(kicker, heading, pairs) {
+    inspectorBox.replaceChildren();
+    inspectorBox.appendChild(el('div', 'inspector-kicker', kicker));
+    inspectorBox.appendChild(el('h3', 'inspector-heading', heading));
+    const grid = el('div', 'inspector-grid');
+    for (const [k, v] of pairs) {
+      const kv = el('div', 'inspector-kv');
+      kv.appendChild(el('span', 'inspector-k', k));
+      kv.appendChild(el('span', 'inspector-v', v));
+      grid.appendChild(kv);
+    }
+    inspectorBox.appendChild(grid);
+  }
+
+  function renderDefaultInspector() {
+    const s = DATA.summary;
+    renderInspector('Optimization Summary', 'Priority-First NN + 2-Opt Routing', [
+      ['Baseline Total', `${fmt(s.baseline_total_min)} min`],
+      ['Optimized Total', `${fmt(s.optimized_total_min)} min`],
+      ['Minutes Saved', `${fmt(s.minutes_saved)} min (${fmt(s.pct_saved)}%)`],
+      ['Travel Saved', `${fmt(s.travel_pct_saved)}%`],
+      ['Empty Deadhead', `${fmt(s.baseline_empty_dist, 0)} → ${fmt(s.optimized_empty_dist, 0)}`],
+      ['Priority First', `${s.priority_jobs}/${s.priority_jobs} REEFER/HAZMAT`],
+    ]);
+  }
+
+  function renderHeaderAndKpis() {
+    const s = DATA.summary;
+    const m = DATA.meta;
+
+    const srcBadge = document.getElementById('source-badge');
+    srcBadge.replaceChildren();
+    srcBadge.className = m.source === 'LIVE_DATABRICKS' ? 'badge badge-live' : 'badge badge-offline';
+    srcBadge.appendChild(el('span', 'status-dot'));
+    srcBadge.appendChild(
+      document.createTextNode(
+        m.source === 'LIVE_DATABRICKS'
+          ? `Live Databricks • ${m.schema}`
+          : 'Offline CSV Fallback'
+      )
+    );
+
+    const whBadge = document.getElementById('warehouse-badge');
+    whBadge.textContent = `Warehouse: ${m.warehouse_id}`;
+
+    const volBadge = document.getElementById('volume-badge');
+    const closedTag = (m.closed_berths && m.closed_berths.length)
+      ? ` • Closed: ${m.closed_berths.join(', ')}${m.closure_hours ? ` (${m.closure_hours}h)` : ''}`
+      : '';
+    volBadge.textContent = `${s.vessel_count} Vessels • ${s.total_teus.toLocaleString()} TEUs • ${s.total_jobs} Moves${closedTag}`;
+
+    document.getElementById('kpi-baseline').textContent = `${fmt(s.baseline_total_min)} min`;
+    document.getElementById('kpi-baseline-sub').textContent =
+      `${fmt(s.baseline_travel_min)}m travel + ${fmt(s.queue_delay_min)}m queue`;
+
+    document.getElementById('kpi-optimized').textContent = `${fmt(s.optimized_total_min)} min`;
+    document.getElementById('kpi-optimized-sub').textContent =
+      `${fmt(s.optimized_travel_min)}m travel + ${fmt(s.queue_delay_min)}m queue`;
+
+    document.getElementById('kpi-saved').textContent = `-${fmt(s.minutes_saved)} min`;
+    document.getElementById('kpi-saved-sub').textContent =
+      `${fmt(s.pct_saved)}% all-in saved (${fmt(s.travel_pct_saved)}% travel)`;
+
+    document.getElementById('kpi-empty').textContent = `-${fmt(s.empty_pct_saved)}%`;
+    document.getElementById('kpi-empty-sub').textContent =
+      `${fmt(s.baseline_empty_dist, 0)} → ${fmt(s.optimized_empty_dist, 0)} empty units`;
+
+    document.getElementById('kpi-priority').textContent = `${s.priority_jobs} / ${s.priority_jobs}`;
+    document.getElementById('kpi-priority-sub').textContent =
+      '100% REEFER & HAZMAT dispatched first wave';
+  }
+
+  function renderFleetCards() {
+    fleetCardsEl.replaceChildren();
+    for (const f of DATA.fleets) {
+      const card = el('div', `fleet-card${state.fleet === f.agv_fleet ? ' is-selected' : ''}`);
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+
+      const top = el('div', 'fleet-card-top');
+      const name = el('span', 'fleet-name');
+      const sw = el('span', 'fleet-swatch');
+      sw.style.backgroundColor = FLEET_COLORS[f.agv_fleet] || '#38bdf8';
+      name.appendChild(sw);
+      name.appendChild(document.createTextNode(`${f.agv_fleet} (${f.job_count} moves)`));
+      top.appendChild(name);
+      top.appendChild(el('span', 'fleet-save-pill', `-${fmt(f.minutes_saved)}m (${fmt(f.pct_saved)}%)`));
+      card.appendChild(top);
+
+      const metrics = el('div', 'fleet-metrics');
+      const items = [
+        ['Total Min', `${fmt(f.baseline_total_min)} → ${fmt(f.optimized_total_min)}`],
+        ['Empty Cut', `-${fmt(f.empty_pct_saved)}%`],
+        ['Priority Tier', `${f.priority_count} REEFER/HAZ`],
+      ];
+      for (const [lbl, val] of items) {
+        const box = el('div');
+        box.appendChild(el('span', 'fleet-metric-label', lbl));
+        box.appendChild(el('span', 'fleet-metric-val', val));
+        metrics.appendChild(box);
+      }
+      card.appendChild(metrics);
+
+      const track = el('div', 'bar-track');
+      const fill = el('div', 'bar-fill-opt');
+      const ratio = f.baseline_total_min > 0 ? (f.optimized_total_min / f.baseline_total_min) * 100 : 100;
+      fill.style.width = `${Math.max(10, Math.min(100, ratio)).toFixed(1)}%`;
+      track.appendChild(fill);
+      card.appendChild(track);
+
+      const toggleFleet = () => {
+        state.fleet = state.fleet === f.agv_fleet ? 'ALL' : f.agv_fleet;
+        syncControls();
+        renderAll();
+      };
+      card.addEventListener('click', toggleFleet);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFleet();
+        }
+      });
+
+      fleetCardsEl.appendChild(card);
+    }
+  }
+
+  function renderTable() {
+    tableBody.replaceChildren();
+    const useBaseline = state.mode === 'baseline';
+    tableTitle.textContent = useBaseline
+      ? 'Baseline Dispatch Sequence (Unoptimized)'
+      : 'Optimized Dispatch Sequence (REEFER/HAZMAT First + NN + 2-Opt)';
+
+    const visibleFleets = getVisibleFleets();
+    for (const f of visibleFleets) {
+      const seq = useBaseline ? f.baseline_sequence : f.optimized_sequence;
+      const baseIndex = new Map(f.baseline_sequence.map((j) => [j.job_id, j]));
+
+      for (const job of seq) {
+        const baseJob = baseIndex.get(job.job_id);
+        const tr = el('tr', state.selectedJobId === job.job_id ? 'is-highlighted' : '');
+
+        const tdStep = el('td', '', `#${job.step}`);
+        const tdFleet = el('td');
+        const sw = el('span', 'fleet-swatch');
+        sw.style.backgroundColor = FLEET_COLORS[f.agv_fleet] || '#38bdf8';
+        sw.style.marginRight = '7px';
+        tdFleet.appendChild(sw);
+        tdFleet.appendChild(document.createTextNode(f.agv_fleet.replace('AGV-', '')));
+
+        const tdJob = el('td', '', job.job_id);
+
+        const tdCargo = el('td');
+        tdCargo.appendChild(el('span', `cargo-pill cargo-${job.cargo_type}`, job.cargo_type));
+
+        const tdTier = el('td');
+        tdTier.appendChild(
+          el('span', job.is_priority ? 'tier-tag' : 'tier-tag-std', job.is_priority ? 'Tier 1 • Priority' : 'Tier 2 • Standard')
+        );
+
+        const tdRoute = el('td', '', `${job.berth_id} → ${job.yard_block}`);
+        const tdOrd = el('td', '', `${baseJob ? baseJob.step : job.step} → ${job.step}`);
+
+        const emptyDelta = baseJob ? job.empty_in_dist - baseJob.empty_in_dist : 0;
+        const tdEmpty = el('td', '', `${fmt(job.empty_in_dist, 0)} u`);
+        if (!useBaseline && Math.abs(emptyDelta) > 1) {
+          const sp = el('span', emptyDelta < 0 ? ' delta-good' : ' delta-warn',
+            ` (${emptyDelta > 0 ? '+' : ''}${fmt(emptyDelta, 0)})`);
+          tdEmpty.appendChild(sp);
+        }
+
+        const tdTime = el('td', '', `${fmt(job.est_travel_min)}m + ${fmt(job.queue_delay_min)}m`);
+
+        for (const td of [tdStep, tdFleet, tdJob, tdCargo, tdTier, tdRoute, tdOrd, tdEmpty, tdTime]) {
+          tr.appendChild(td);
+        }
+
+        tr.addEventListener('click', () => {
+          state.selectedJobId = state.selectedJobId === job.job_id ? null : job.job_id;
+          inspectJob(job, f);
+          renderMap();
+          renderTable();
+        });
+
+        tableBody.appendChild(tr);
+      }
+    }
+  }
+
+  function inspectJob(job, fleet) {
+    renderInspector(`${fleet.agv_fleet} • ${job.job_id}`, `${job.cargo_type} Move: ${job.berth_id} → ${job.yard_block}`, [
+      ['Priority Tier', job.is_priority ? `Tier 1 (Score ${job.priority_score})` : `Tier 2 (Score ${job.priority_score})`],
+      ['Sequence Step', `Step #${job.step} (Baseline #${job.baseline_order})`],
+      ['Loaded Leg', `${fmt(job.loaded_dist, 1)} units`],
+      ['Empty Approach', job.prev_yard ? `${fmt(job.empty_in_dist, 1)} u (from ${job.prev_yard})` : '0.0 u (First move)'],
+      ['Est. Travel', `${fmt(job.est_travel_min)} min`],
+      ['Queue Delay', `${fmt(job.queue_delay_min)} min`],
+    ]);
+  }
+
+  // Animation tracks stored on each map render
+  let animTracks = [];
+  let animNodes = [];
+  let rafId = null;
+  let animPhase = 0;
+  let lastTs = 0;
+
+  function renderMap() {
+    svg.replaceChildren();
+    animTracks = [];
+    animNodes = [];
+
+    const defs = svgEl('defs');
+
+    // Arrow markers for loaded legs & baseline comparison
+    const markerSpecs = [
+      ['arrow-AGV-FLEET-A', FLEET_COLORS['AGV-FLEET-A']],
+      ['arrow-AGV-FLEET-B', FLEET_COLORS['AGV-FLEET-B']],
+      ['arrow-AGV-FLEET-C', FLEET_COLORS['AGV-FLEET-C']],
+      ['arrow-baseline', '#f43f5e'],
+      ['arrow-empty', '#94a3b8'],
+    ];
+    for (const [id, color] of markerSpecs) {
+      const m = svgEl('marker', {
+        id,
+        viewBox: '0 0 10 10',
+        refX: '8.2',
+        refY: '5',
+        markerWidth: '5.5',
+        markerHeight: '5.5',
+        orient: 'auto-start-reverse',
+      });
+      m.appendChild(svgEl('path', { d: 'M 1 1.5 L 9 5 L 1 8.5 z', fill: color }));
+      defs.appendChild(m);
+    }
+
+    // Subtle terminal water gradient
+    const waterGrad = svgEl('linearGradient', { id: 'water-grad', x1: '0', y1: '0', x2: '0', y2: '1' });
+    waterGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#0b223e', 'stop-opacity': '0.92' }));
+    waterGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#071426', 'stop-opacity': '0.88' }));
+    defs.appendChild(waterGrad);
+
+    svg.appendChild(defs);
+
+    // 1. Background coordinate grid
+    const gridGroup = svgEl('g', { opacity: '0.28' });
+    for (let x = 60; x <= 900; x += 60) {
+      gridGroup.appendChild(svgEl('line', { x1: x, y1: 20, x2: x, y2: 530, stroke: '#1e2f4d', 'stroke-width': '1' }));
+    }
+    for (let y = 40; y <= 520; y += 60) {
+      gridGroup.appendChild(svgEl('line', { x1: 20, y1: y, x2: 900, y2: y, stroke: '#1e2f4d', 'stroke-width': '1' }));
+    }
+    svg.appendChild(gridGroup);
+
+    // 2. Maritime terminal basins & finger piers
+    const zonesGroup = svgEl('g');
+    const berthById = new Map(DATA.berths.map((b) => [b.berth_id, b]));
+    const t1Name = berthById.get('T01')?.terminal || 'West Finger 1';
+    const t2Name = berthById.get('T04')?.terminal || 'West Finger 2';
+    const ppName = berthById.get('PP1')?.terminal || 'South Terminal 3';
+
+    // Top sea channel (West Finger 1 + South Terminal 3)
+    zonesGroup.appendChild(svgEl('rect', {
+      x: 24, y: 24, width: 472, height: 112, rx: 12,
+      fill: 'url(#water-grad)', stroke: '#1c3b63', 'stroke-width': '1.2',
+    }));
+    zonesGroup.appendChild(svgEl('text', {
+      x: 38, y: 46, fill: '#7dd3fc', 'font-size': '11', 'font-weight': '700', 'letter-spacing': '0.09em',
+      class: 'svg-node-label',
+    }, `${t1Name.toUpperCase()} QUAYLINE`));
+
+    zonesGroup.appendChild(svgEl('rect', {
+      x: 548, y: 24, width: 344, height: 112, rx: 12,
+      fill: 'url(#water-grad)', stroke: '#1c3b63', 'stroke-width': '1.2',
+    }));
+    zonesGroup.appendChild(svgEl('text', {
+      x: 562, y: 46, fill: '#7dd3fc', 'font-size': '11', 'font-weight': '700', 'letter-spacing': '0.09em',
+      class: 'svg-node-label',
+    }, `${ppName.toUpperCase()} QUAYLINE`));
+
+    // Mid quayline (West Finger 2)
+    zonesGroup.appendChild(svgEl('rect', {
+      x: 24, y: 294, width: 472, height: 110, rx: 12,
+      fill: 'url(#water-grad)', stroke: '#1c3b63', 'stroke-width': '1.2',
+    }));
+    zonesGroup.appendChild(svgEl('text', {
+      x: 38, y: 312, fill: '#7dd3fc', 'font-size': '11', 'font-weight': '700', 'letter-spacing': '0.09em',
+      class: 'svg-node-label',
+    }, `${t2Name.toUpperCase()} QUAYLINE`));
+
+    // Yard block apron zones (labels placed cleanly along bottom edge)
+    const yardZones = [
+      { x: 96, y: 214, w: 410, h: 66, label: 'NORTH CONTAINER YARD (YB-A / YB-B)' },
+      { x: 576, y: 214, w: 288, h: 80, label: 'EAST CONTAINER YARD (YB-D1..D3)' },
+      { x: 106, y: 444, w: 706, h: 68, label: 'SOUTH CONTAINER YARD (YB-C1..C4 & YB-D4)' },
+    ];
+    for (const z of yardZones) {
+      zonesGroup.appendChild(svgEl('rect', {
+        x: z.x, y: z.y, width: z.w, height: z.h, rx: 10,
+        fill: 'rgba(15, 27, 48, 0.72)', stroke: '#223659', 'stroke-width': '1', 'stroke-dasharray': '4 4',
+      }));
+      zonesGroup.appendChild(svgEl('text', {
+        x: z.x + 10, y: z.y + z.h - 7, fill: '#64799b', 'font-size': '9.5', 'font-weight': '700', 'letter-spacing': '0.08em',
+        class: 'svg-node-label',
+      }, z.label));
+    }
+    svg.appendChild(zonesGroup);
+
+    // 3. AGV Route Layers
+    const routesGroup = svgEl('g');
+    const visibleFleets = getVisibleFleets();
+
+    function drawFleetSequence(fleet, seq, styleKind) {
+      const color = styleKind === 'baseline-ghost' || styleKind === 'baseline'
+        ? '#f43f5e'
+        : (FLEET_COLORS[fleet.agv_fleet] || '#38bdf8');
+      const isGhost = styleKind === 'baseline-ghost';
+      const fleetOffset = fleet.agv_fleet === 'AGV-FLEET-A' ? -16 : (fleet.agv_fleet === 'AGV-FLEET-B' ? 16 : 0);
+      const trackSegments = [];
+
+      for (let i = 0; i < seq.length; i++) {
+        const job = seq[i];
+        const isSelected = state.selectedJobId === job.job_id;
+
+        // Empty repositioning leg from previous drop-off -> current pickup
+        if (i > 0 && state.showEmpty) {
+          const prev = seq[i - 1];
+          const bend = (isGhost ? -28 : 26) + fleetOffset * 0.7;
+          const d = buildCurvedPath(prev.to_x, prev.to_y, job.from_x, job.from_y, bend);
+          const ctrl = quadControl(prev.to_x, prev.to_y, job.from_x, job.from_y, bend);
+          const emptyPath = svgEl('path', {
+            d,
+            fill: 'none',
+            stroke: isGhost ? '#f43f5e' : (styleKind === 'baseline' ? '#fb7185' : color),
+            'stroke-width': isSelected ? '3.2' : (isGhost ? '1.6' : '2.0'),
+            'stroke-dasharray': isGhost ? '3 5' : '6 5',
+            opacity: isGhost ? '0.28' : (isSelected ? '1' : '0.68'),
+            class: isGhost ? '' : 'svg-interactive',
+          });
+          if (!isGhost) {
+            emptyPath.addEventListener('mouseenter', (evt) => {
+              showTooltip(evt, `Empty Repositioning • ${fleet.agv_fleet}`, [
+                ['From Yard', prev.yard_block],
+                ['To Berth', `${job.berth_id} (${job.job_id})`],
+                ['Deadhead Dist', `${fmt(job.empty_in_dist, 1)} units`],
+                ['Mode', styleKind === 'baseline' ? 'Baseline' : 'Optimized'],
+              ]);
+            });
+            emptyPath.addEventListener('mousemove', moveTooltip);
+            emptyPath.addEventListener('mouseleave', hideTooltip);
+            emptyPath.addEventListener('click', () => {
+              state.selectedJobId = job.job_id;
+              inspectJob(job, fleet);
+              renderMap();
+              renderTable();
+            });
+          }
+          routesGroup.appendChild(emptyPath);
+          if (!isGhost) {
+            trackSegments.push({ x1: prev.to_x, y1: prev.to_y, cx: ctrl.cx, cy: ctrl.cy, x2: job.from_x, y2: job.from_y, loaded: false });
+          }
+        }
+
+        // Loaded berth -> yard block leg
+        if (state.showLoaded && !isGhost) {
+          const bend = fleetOffset * 0.85;
+          const d = buildCurvedPath(job.from_x, job.from_y, job.to_x, job.to_y, bend);
+          const ctrl = quadControl(job.from_x, job.from_y, job.to_x, job.to_y, bend);
+          const markerId = styleKind === 'baseline' ? 'url(#arrow-baseline)' : `url(#arrow-${fleet.agv_fleet})`;
+          const loadedPath = svgEl('path', {
+            d,
+            fill: 'none',
+            stroke: color,
+            'stroke-width': isSelected ? '4.2' : (job.is_priority ? '3.0' : '2.3'),
+            opacity: isSelected ? '1' : (job.is_priority ? '0.96' : '0.78'),
+            'marker-end': markerId,
+            class: 'svg-interactive',
+          });
+          loadedPath.addEventListener('mouseenter', (evt) => {
+            showTooltip(evt, `${job.job_id} • ${job.cargo_type}`, [
+              ['Fleet', fleet.agv_fleet],
+              ['Route', `${job.berth_id} → ${job.yard_block}`],
+              ['Step', `#${job.step} (Baseline #${job.baseline_order})`],
+              ['Loaded / Empty', `${fmt(job.loaded_dist, 0)} / ${fmt(job.empty_in_dist, 0)} u`],
+              ['Est. Time', `${fmt(job.est_travel_min)}m + ${fmt(job.queue_delay_min)}m q`],
+            ]);
+          });
+          loadedPath.addEventListener('mousemove', moveTooltip);
+          loadedPath.addEventListener('mouseleave', hideTooltip);
+          loadedPath.addEventListener('click', () => {
+            state.selectedJobId = job.job_id;
+            inspectJob(job, fleet);
+            renderMap();
+            renderTable();
+          });
+          routesGroup.appendChild(loadedPath);
+          trackSegments.push({ x1: job.from_x, y1: job.from_y, cx: ctrl.cx, cy: ctrl.cy, x2: job.to_x, y2: job.to_y, loaded: true });
+
+          // Step number pill at midpoint of loaded leg
+          if (state.showSteps) {
+            const pt = pointOnQuad(job.from_x, job.from_y, ctrl.cx, ctrl.cy, job.to_x, job.to_y, 0.52);
+            const gBadge = svgEl('g', { class: 'svg-interactive' });
+            gBadge.appendChild(svgEl('circle', {
+              cx: pt.x.toFixed(1),
+              cy: pt.y.toFixed(1),
+              r: job.is_priority ? '9.5' : '8.5',
+              fill: '#08101f',
+              stroke: job.is_priority ? CARGO_COLORS[job.cargo_type] : color,
+              'stroke-width': job.is_priority ? '2.2' : '1.5',
+            }));
+            gBadge.appendChild(svgEl('text', {
+              x: pt.x.toFixed(1),
+              y: (pt.y + 3.3).toFixed(1),
+              'text-anchor': 'middle',
+              fill: '#f8fafc',
+              'font-size': '9.5',
+              'font-weight': '750',
+              class: 'svg-node-label',
+            }, String(job.step)));
+            gBadge.addEventListener('click', () => {
+              state.selectedJobId = job.job_id;
+              inspectJob(job, fleet);
+              renderMap();
+              renderTable();
+            });
+            routesGroup.appendChild(gBadge);
+          }
+        }
+      }
+
+      if (!isGhost && trackSegments.length > 0) {
+        animTracks.push({ fleet: fleet.agv_fleet, color, segments: trackSegments });
+      }
+    }
+
+    if (state.mode === 'compare') {
+      for (const f of visibleFleets) drawFleetSequence(f, f.baseline_sequence, 'baseline-ghost');
+      for (const f of visibleFleets) drawFleetSequence(f, f.optimized_sequence, 'optimized');
+    } else if (state.mode === 'baseline') {
+      for (const f of visibleFleets) drawFleetSequence(f, f.baseline_sequence, 'baseline');
+    } else {
+      for (const f of visibleFleets) drawFleetSequence(f, f.optimized_sequence, 'optimized');
+    }
+
+    svg.appendChild(routesGroup);
+
+    // 4. Yard Block Nodes
+    const yardGroup = svgEl('g');
+    for (const yb of DATA.yard_blocks) {
+      const g = svgEl('g', { class: 'svg-interactive' });
+      const hasPriority = yb.cargo_types.includes('REEFER') || yb.cargo_types.includes('HAZMAT');
+      g.appendChild(svgEl('rect', {
+        x: yb.x - 28,
+        y: yb.y - 13,
+        width: 56,
+        height: 26,
+        rx: 6,
+        fill: '#111f36',
+        stroke: hasPriority ? '#38bdf8' : '#334a70',
+        'stroke-width': hasPriority ? '1.6' : '1.2',
+      }));
+      g.appendChild(svgEl('text', {
+        x: yb.x,
+        y: yb.y + 4,
+        'text-anchor': 'middle',
+        fill: '#e2e8f0',
+        'font-size': '10.5',
+        'font-weight': '700',
+        class: 'svg-node-label',
+      }, yb.yard_block));
+
+      g.addEventListener('mouseenter', (evt) => {
+        showTooltip(evt, `Yard Block ${yb.yard_block}`, [
+          ['Coordinates', `(${yb.x}, ${yb.y})`],
+          ['Assigned Moves', String(yb.job_count)],
+          ['Cargo Types', yb.cargo_types.join(', ')],
+        ]);
+      });
+      g.addEventListener('mousemove', moveTooltip);
+      g.addEventListener('mouseleave', hideTooltip);
+      g.addEventListener('click', () => {
+        renderInspector('Container Yard Block', yb.yard_block, [
+          ['Grid Coords', `(${yb.x}, ${yb.y})`],
+          ['Inbound Moves', `${yb.job_count} AGV jobs`],
+          ['Cargo Mix', yb.cargo_types.join(', ')],
+          ['Reefer/Hazmat', hasPriority ? 'Yes — Priority Slot' : 'Standard Stack'],
+        ]);
+      });
+      yardGroup.appendChild(g);
+    }
+    svg.appendChild(yardGroup);
+
+    // 5. Berth & Vessel Nodes
+    const berthGroup = svgEl('g');
+    for (const b of DATA.berths) {
+      const g = svgEl('g', { class: 'svg-interactive' });
+      const isClosed = Boolean(b.closed);
+      const prioColor = isClosed
+        ? '#f43f5e'
+        : (b.priority === 'REEFER_URGENT'
+          ? '#38bdf8'
+          : (b.priority === 'TRANSSHIPMENT' ? '#818cf8' : '#94a3b8'));
+      const congColor = isClosed
+        ? '#fda4af'
+        : (b.congestion_index >= 0.9 ? '#f43f5e' : (b.congestion_index >= 0.8 ? '#f59e0b' : '#22c55e'));
+
+      // Vessel hull card positioned directly above/around berth coordinates
+      const bx = b.berth_x;
+      const by = b.berth_y;
+      g.appendChild(svgEl('rect', {
+        x: bx - 64,
+        y: by - 58,
+        width: 128,
+        height: 46,
+        rx: 8,
+        fill: isClosed ? '#2b0d17' : '#0b1629',
+        stroke: prioColor,
+        'stroke-width': isClosed ? '2.2' : '1.6',
+        ...(isClosed ? { 'stroke-dasharray': '5 3' } : {}),
+      }));
+      // Top priority accent bar
+      g.appendChild(svgEl('rect', {
+        x: bx - 64,
+        y: by - 58,
+        width: 128,
+        height: 4,
+        rx: 2,
+        fill: prioColor,
+      }));
+      // Berth ID + vessel name
+      g.appendChild(svgEl('text', {
+        x: bx - 55,
+        y: by - 39,
+        fill: isClosed ? '#fecdd3' : '#f8fafc',
+        'font-size': '11',
+        'font-weight': '800',
+        class: 'svg-node-label',
+      }, `${b.berth_id}`));
+      g.appendChild(svgEl('text', {
+        x: bx + 55,
+        y: by - 39,
+        'text-anchor': 'end',
+        fill: congColor,
+        'font-size': '9.5',
+        'font-weight': '700',
+        class: 'svg-node-label',
+      }, isClosed ? 'CLOSED' : `${(b.teu_volume / 1000).toFixed(1)}k TEU`));
+
+      const shortVessel = b.vessel_name.replace(/^MV\s+/, '');
+      g.appendChild(svgEl('text', {
+        x: bx - 55,
+        y: by - 23,
+        fill: '#93a7c7',
+        'font-size': '9.2',
+        'font-weight': '600',
+        class: 'svg-node-label',
+      }, shortVessel.length > 16 ? `${shortVessel.slice(0, 15)}…` : shortVessel));
+
+      // Quay crane anchor node at exact (berth_x, berth_y)
+      g.appendChild(svgEl('circle', {
+        cx: bx,
+        cy: by,
+        r: 7.5,
+        fill: prioColor,
+        stroke: '#070f1d',
+        'stroke-width': '2.2',
+      }));
+
+      g.addEventListener('mouseenter', (evt) => {
+        showTooltip(evt, `${b.berth_id} • ${b.vessel_name}`, [
+          ['Terminal', b.terminal],
+          ['Priority', b.priority],
+          ['TEU Volume', `${b.teu_volume.toLocaleString()} TEUs`],
+          ['Quay Cranes', String(b.cranes_assigned)],
+          ['Congestion', `${Math.round(b.congestion_index * 100)}%`],
+          ['Window (SGT)', `${b.eta_sgt.slice(11)} – ${b.etd_sgt.slice(11)}`],
+        ]);
+      });
+      g.addEventListener('mousemove', moveTooltip);
+      g.addEventListener('mouseleave', hideTooltip);
+      g.addEventListener('click', () => {
+        renderInspector(`${b.terminal} • Berth ${b.berth_id}`, `${b.vessel_name} (${b.vessel_id})`, [
+          ['Priority Class', b.priority],
+          ['TEU Volume', `${b.teu_volume.toLocaleString()} TEUs`],
+          ['Cranes Assigned', `${b.cranes_assigned} QC`],
+          ['Congestion Index', `${Math.round(b.congestion_index * 100)}%`],
+          ['ETA (SGT)', b.eta_sgt],
+          ['ETD (SGT)', b.etd_sgt],
+        ]);
+      });
+      berthGroup.appendChild(g);
+    }
+    svg.appendChild(berthGroup);
+
+    // 6. Animated AGV markers layer
+    const agvGroup = svgEl('g');
+    for (const track of animTracks) {
+      const marker = svgEl('g');
+      const halo = svgEl('circle', { cx: 0, cy: 0, r: 9, fill: track.color, opacity: '0.26' });
+      const core = svgEl('circle', { cx: 0, cy: 0, r: 4.8, fill: '#ffffff', stroke: track.color, 'stroke-width': '2.4' });
+      marker.appendChild(halo);
+      marker.appendChild(core);
+      agvGroup.appendChild(marker);
+      animNodes.push({ track, marker });
+    }
+    svg.appendChild(agvGroup);
+    updateAgvPositions(animPhase);
+  }
+
+  function updateAgvPositions(phase) {
+    for (let idx = 0; idx < animNodes.length; idx++) {
+      const { track, marker } = animNodes[idx];
+      const segs = track.segments;
+      if (!segs.length) continue;
+      const p = ((phase + idx * 0.27) % 1) * segs.length;
+      const segIdx = Math.min(segs.length - 1, Math.floor(p));
+      const localT = p - segIdx;
+      const seg = segs[segIdx];
+      const pt = pointOnQuad(seg.x1, seg.y1, seg.cx, seg.cy, seg.x2, seg.y2, localT);
+      marker.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+      marker.setAttribute('opacity', state.animating ? '1' : '0');
+    }
+  }
+
+  function animLoop(ts) {
+    if (lastTs) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      if (state.animating) {
+        animPhase = (animPhase + dt * 0.075) % 1;
+        updateAgvPositions(animPhase);
+      }
+    }
+    lastTs = ts;
+    rafId = window.requestAnimationFrame(animLoop);
+  }
+
+  function syncControls() {
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.mode === state.mode);
+      btn.setAttribute('aria-pressed', String(btn.dataset.mode === state.mode));
+    });
+    document.querySelectorAll('[data-fleet]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.fleet === state.fleet);
+      btn.setAttribute('aria-pressed', String(btn.dataset.fleet === state.fleet));
+    });
+    const animBtn = document.getElementById('btn-animate');
+    animBtn.classList.toggle('is-active', state.animating);
+    animBtn.setAttribute('aria-pressed', String(state.animating));
+    animBtn.textContent = state.animating ? '⏸ Pause AGVs' : '▶ Animate AGVs';
+  }
+
+  function bindControls() {
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        syncControls();
+        renderMap();
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll('[data-fleet]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.fleet = btn.dataset.fleet;
+        syncControls();
+        renderAll();
+      });
+    });
+
+    document.getElementById('chk-empty').addEventListener('change', (e) => {
+      state.showEmpty = e.target.checked;
+      renderMap();
+    });
+    document.getElementById('chk-loaded').addEventListener('change', (e) => {
+      state.showLoaded = e.target.checked;
+      renderMap();
+    });
+    document.getElementById('chk-steps').addEventListener('change', (e) => {
+      state.showSteps = e.target.checked;
+      renderMap();
+    });
+
+    document.getElementById('btn-animate').addEventListener('click', () => {
+      state.animating = !state.animating;
+      syncControls();
+      updateAgvPositions(animPhase);
+    });
+  }
+
+  function renderAll() {
+    renderFleetCards();
+    renderMap();
+    renderTable();
+  }
+
+  renderHeaderAndKpis();
+  renderDefaultInspector();
+  bindControls();
+  syncControls();
+  renderAll();
+  rafId = window.requestAnimationFrame(animLoop);
+})();</script>
+</body>
+</html>

@@ -6,775 +6,684 @@ import {
   Clock,
   AlertTriangle,
   Search,
-  RefreshCw,
   MapPin,
-  Calendar,
+  RotateCw,
+  GraduationCap,
   Sparkles,
-  ChevronRight,
-  ShieldAlert,
   ArrowRight,
-  Users,
-  Compass,
+  Send,
+  Zap,
+  Activity,
+  Radio,
+  ChevronRight,
+  Calendar,
+  Layers,
 } from "lucide-react";
-import { ClassCommuteInfo, ShuttleArrival, TransitDisruption } from "@/lib/types";
+import {
+  TransitDashboardData,
+  ProcessedShuttle,
+  SmartCommuteResult,
+} from "../lib/types";
 
 const POPULAR_STOPS = [
-  { code: "UTOWN", label: "University Town", subtitle: "Education Hub", icon: "🎓" },
-  { code: "COM3", label: "COM 3", subtitle: "Computing", icon: "💻" },
-  { code: "KR-MRT", label: "Kent Ridge MRT", subtitle: "Circle Line", icon: "🚇" },
-  { code: "CLB", label: "Central Library", subtitle: "Arts & Social Sci", icon: "📚" },
-  { code: "LT27", label: "LT 27 / Science", subtitle: "Science & Medicine", icon: "🔬" },
-  { code: "BIZ2", label: "BIZ 2", subtitle: "Business School", icon: "📈" },
+  { code: "UTOWN", name: "UTown", tag: "Residential & Hub", zone: "Zone A" },
+  { code: "COM3", name: "COM 3", tag: "School of Computing", zone: "Zone B" },
+  { code: "KR-MRT", name: "Kent Ridge MRT", tag: "Circle Line Transit", zone: "Zone C" },
+  { code: "CLB", name: "Central Library", tag: "Library & FASS", zone: "Zone A" },
+  { code: "LT27", name: "LT 27", tag: "Science / Medicine", zone: "Zone C" },
+  { code: "BIZ2", name: "BIZ 2", tag: "NUS Business School", zone: "Zone B" },
 ];
 
-const REFRESH_INTERVAL_SECONDS = 20;
+const SUGGESTED_MODULES = ["CS2030S", "CS1101S", "MA1521", "CS2103T", "IS1108"];
 
-export default function ModernTransitDashboard() {
+export default function TransitDashboard() {
   const [selectedStop, setSelectedStop] = useState<string>("UTOWN");
-  const [stopCaption, setStopCaption] = useState<string>("University Town");
-  const [shuttles, setShuttles] = useState<ShuttleArrival[]>([]);
-  const [disruptions, setDisruptions] = useState<TransitDisruption[]>([]);
-  const [loadingShuttles, setLoadingShuttles] = useState<boolean>(true);
-  const [countdown, setCountdown] = useState<number>(REFRESH_INTERVAL_SECONDS);
-  const [currentTime, setCurrentTime] = useState<string>("");
+  const [data, setData] = useState<TransitDashboardData | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [refreshCountdown, setRefreshCountdown] = useState<number>(20);
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
 
-  // Commute search state
-  const [searchModule, setSearchModule] = useState<string>("");
-  const [searchingCommute, setSearchingCommute] = useState<boolean>(false);
-  const [commuteResult, setCommuteResult] = useState<ClassCommuteInfo | null>(null);
-  const [commuteError, setCommuteError] = useState<string | null>(null);
+  // Smart Commute Search State
+  const [moduleInput, setModuleInput] = useState<string>("");
+  const [searchingModule, setSearchingModule] = useState<boolean>(false);
+  const [commuteResult, setCommuteResult] = useState<SmartCommuteResult | null>(null);
+  const [searchError, setSearchError] = useState<string | null>(null);
 
-  // Live Singapore Standard Time clock
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      setCurrentTime(
-        now.toLocaleTimeString("en-SG", {
-          timeZone: "Asia/Singapore",
-          hour12: false,
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        })
-      );
-    };
-    updateClock();
-    const interval = setInterval(updateClock, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Fetch Shuttle Timings
-  const fetchShuttleData = useCallback(async (stopCode: string) => {
-    try {
-      const res = await fetch(`/api/transit?type=shuttle&stop=${encodeURIComponent(stopCode)}`);
-      const data = await res.json();
-      if (data.success) {
-        setShuttles(data.shuttles || []);
-        setStopCaption(data.caption || stopCode);
-      } else {
-        setShuttles([]);
-      }
-    } catch (err) {
-      console.error("Failed to load shuttle data:", err);
-      setShuttles([]);
-    } finally {
-      setLoadingShuttles(false);
-      setCountdown(REFRESH_INTERVAL_SECONDS);
-    }
-  }, []);
-
-  // Fetch Disruptions
-  const fetchDisruptions = useCallback(async () => {
-    try {
-      const res = await fetch(`/api/transit?type=disruptions`);
-      const data = await res.json();
-      if (data.success) {
-        setDisruptions(data.disruptions || []);
-      }
-    } catch (err) {
-      console.error("Failed to load disruptions:", err);
-    }
-  }, []);
-
-  // Initial and reactive load on selected stop change
-  useEffect(() => {
-    let ignore = false;
-    async function load() {
+  // Fetch transit dashboard data
+  const fetchData = useCallback(
+    async (stopCode: string, showIndicator = false) => {
+      if (showIndicator) setIsRefreshing(true);
       try {
-        const [shuttleRes, disruptionRes] = await Promise.all([
-          fetch(`/api/transit?type=shuttle&stop=${encodeURIComponent(selectedStop)}`),
-          fetch(`/api/transit?type=disruptions`),
-        ]);
-        const shuttleData = await shuttleRes.json();
-        const disruptionData = await disruptionRes.json();
-
-        if (!ignore) {
-          if (shuttleData.success) {
-            setShuttles(shuttleData.shuttles || []);
-            setStopCaption(shuttleData.caption || selectedStop);
-          } else {
-            setShuttles([]);
-          }
-          if (disruptionData.success) {
-            setDisruptions(disruptionData.disruptions || []);
-          }
-          setLoadingShuttles(false);
-        }
+        const res = await fetch(`/api/transit?stop=${encodeURIComponent(stopCode)}`);
+        if (!res.ok) throw new Error("Failed to fetch data");
+        const json: TransitDashboardData = await res.json();
+        setData(json);
       } catch (err) {
-        if (!ignore) {
-          console.error("Failed to load transit data:", err);
-          setLoadingShuttles(false);
-        }
+        console.error("Dashboard fetch error:", err);
+      } finally {
+        setLoading(false);
+        if (showIndicator) setIsRefreshing(false);
+        setRefreshCountdown(20);
       }
-    }
+    },
+    []
+  );
 
-    load();
-    return () => {
-      ignore = true;
-    };
-  }, [selectedStop]);
-
-  // Countdown timer & auto-refresh
+  // Countdown timer for 20s auto-refresh
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown((prev) => {
+    fetchData(selectedStop);
+
+    const interval = setInterval(() => {
+      setRefreshCountdown((prev) => {
         if (prev <= 1) {
-          fetchShuttleData(selectedStop);
-          return REFRESH_INTERVAL_SECONDS;
+          fetchData(selectedStop, true);
+          return 20;
         }
         return prev - 1;
       });
     }, 1000);
 
-    return () => clearInterval(timer);
-  }, [selectedStop, fetchShuttleData]);
+    return () => clearInterval(interval);
+  }, [selectedStop, fetchData]);
 
-  // Handle Smart Commute Search
-  const handleCommuteSearch = async (e?: React.FormEvent, customCode?: string) => {
+  // Handle module commute search
+  const handleModuleSearch = async (e?: React.FormEvent, customQuery?: string) => {
     if (e) e.preventDefault();
-    const code = (customCode || searchModule).trim().toUpperCase();
-    if (!code) return;
+    const query = (customQuery || moduleInput).trim().toUpperCase();
+    if (!query) return;
 
-    setSearchingCommute(true);
-    setCommuteError(null);
-    setCommuteResult(null);
+    if (customQuery) {
+      setModuleInput(customQuery);
+    }
+
+    setSearchingModule(true);
+    setSearchError(null);
 
     try {
-      const res = await fetch(`/api/transit?type=class&module=${encodeURIComponent(code)}`);
-      const data = await res.json();
-
-      if (data.success && data.commute) {
-        setCommuteResult(data.commute);
+      const res = await fetch(
+        `/api/transit?stop=${encodeURIComponent(selectedStop)}&module=${encodeURIComponent(
+          query
+        )}`
+      );
+      if (!res.ok) throw new Error("Search failed");
+      const json: TransitDashboardData = await res.json();
+      if (json.smartCommute) {
+        setCommuteResult(json.smartCommute);
       } else {
-        setCommuteError(
-          data.error || `Could not find lesson timetable or venue for module ${code}.`
-        );
+        setSearchError(`No timetable found for module ${query} in AY25/26.`);
+        setCommuteResult(null);
       }
-    } catch (err) {
-      console.error("Commute search error:", err);
-      setCommuteError("Unable to retrieve module commute data. Please try again.");
+    } catch {
+      setSearchError("Failed to lookup module timetable. Please verify the code.");
+      setCommuteResult(null);
     } finally {
-      setSearchingCommute(false);
+      setSearchingModule(false);
     }
   };
 
-  // SVG Circular progress values
-  const radius = 14;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (countdown / REFRESH_INTERVAL_SECONDS) * circumference;
+  // Find next arriving bus for the Hero Spotlight
+  const nextHeroShuttle = useMemo(() => {
+    if (!data?.shuttles) return null;
+    const operating = data.shuttles.filter(
+      (s) => s.isOperating && s.etaMinutes !== null
+    );
+    if (operating.length === 0) return null;
+    return [...operating].sort((a, b) => (a.etaMinutes ?? 999) - (b.etaMinutes ?? 999))[0];
+  }, [data]);
 
-  // Active shuttles summary
-  const activeRoutesCount = useMemo(() => {
-    return shuttles.filter((s) => s.urgency !== "off-service").length;
-  }, [shuttles]);
+  const hasOperatingBuses = data?.shuttles.some((s) => s.isOperating);
 
-  const nearestArrivalText = useMemo(() => {
-    const active = shuttles
-      .filter((s) => s.arrivalMinutes !== null)
-      .sort((a, b) => (a.arrivalMinutes || 0) - (b.arrivalMinutes || 0));
-    if (active.length > 0) {
-      return `${active[0].serviceName} in ${active[0].arrivalTime}`;
-    }
-    return "All routes off-service";
-  }, [shuttles]);
+  // SVG Progress Ring calculations (radius 14, circumference 87.96)
+  const ringRadius = 14;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringProgress = (refreshCountdown / 20) * ringCircumference;
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-zinc-100 antialiased selection:bg-orange-500 selection:text-white font-sans relative overflow-x-hidden">
-      {/* Background ambient lighting effects */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-orange-600/10 rounded-full blur-[128px]" />
-        <div className="absolute top-1/3 right-1/4 w-[32rem] h-[32rem] bg-blue-600/10 rounded-full blur-[140px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(#181926_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
-      </div>
+    <div className="min-h-screen bg-[#070a11] text-slate-100 flex flex-col font-sans selection:bg-[#ff5500] selection:text-white relative overflow-x-hidden">
+      {/* Background Cyber Grid Accent */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ff5500]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-96 left-1/4 w-96 h-96 bg-blue-600/5 rounded-full blur-[120px] pointer-events-none" />
 
-      {/* Main Container */}
-      <div className="relative z-10 flex flex-col min-h-screen">
-        {/* Terminal Header */}
-        <header className="sticky top-0 z-40 bg-[#090a0f]/85 backdrop-blur-xl border-b border-zinc-800/80 shadow-2xl">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              {/* Brand and Status */}
-              <div className="flex items-center gap-3.5">
-                <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-orange-500 via-orange-600 to-amber-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/25 ring-1 ring-orange-400/40">
-                  <Bus className="h-6 w-6 stroke-[2.2]" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-lg font-black tracking-tight text-white flex items-center gap-1.5">
-                      NUS TRANSIT <span className="text-orange-500">HUB</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 shadow-sm shadow-emerald-900/30">
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                      </span>
-                      LIVE SGT
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-zinc-400 mt-0.5 font-mono">
-                    <span>NEXTBUS TELEMETRY</span>
-                    <span>•</span>
-                    <span className="text-zinc-300">{currentTime || "00:00:00 SGT"}</span>
-                  </div>
-                </div>
+      {/* Airport HUD Header */}
+      <header className="border-b border-slate-800/80 bg-[#090e1a]/85 backdrop-blur-xl sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#ff5500] to-[#ff8800] p-0.5 shadow-[0_0_20px_rgba(255,85,0,0.35)] flex items-center justify-center">
+              <div className="w-full h-full bg-[#090e1a]/40 rounded-[10px] flex items-center justify-center backdrop-blur-sm">
+                <Bus className="w-6 h-6 text-white" />
               </div>
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="font-extrabold text-lg sm:text-xl text-white tracking-tight flex items-center gap-2">
+                  <span>NUS NEXTBUS HUD</span>
+                  <span className="text-[#ff5500] text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#ff5500]/10 border border-[#ff5500]/30">
+                    TRANSIT OPS
+                  </span>
+                </h1>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                  ONLINE
+                </span>
+              </div>
+              <p className="text-xs text-slate-400 hidden sm:flex items-center gap-2 font-mono">
+                <span>TELEMETRY FEED</span>
+                <span>&bull;</span>
+                <span>AUTHENTICATED NEXTBUS API</span>
+                <span>&bull;</span>
+                <span>AY25/26 NUSMODS</span>
+              </p>
+            </div>
+          </div>
 
-              {/* Station Ribbon & Refresh Ring */}
-              <div className="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t border-zinc-800/60 md:border-none">
-                {/* Station quick telemetry */}
-                <div className="hidden sm:flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-zinc-900/80 border border-zinc-800 text-xs">
-                  <div className="flex items-center gap-1.5 text-zinc-400">
-                    <Compass className="h-3.5 w-3.5 text-orange-400" />
-                    <span>Active Routes:</span>
-                    <span className="font-mono font-bold text-zinc-200">
-                      {activeRoutesCount}/{shuttles.length}
-                    </span>
-                  </div>
-                  <div className="h-3 w-px bg-zinc-700" />
-                  <div className="text-zinc-400">
-                    Next: <span className="font-semibold text-emerald-400">{nearestArrivalText}</span>
-                  </div>
+          {/* Micro-Interaction: Radial SVG Countdown & Refresh Button */}
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 shadow-inner">
+              <div className="relative w-8 h-8 flex items-center justify-center">
+                <svg className="w-8 h-8 -rotate-90">
+                  <circle
+                    cx="16"
+                    cy="16"
+                    r={ringRadius}
+                    className="stroke-slate-800"
+                    strokeWidth="2.5"
+                    fill="transparent"
+                  />
+                  <circle
+                    cx="16"
+                    cy="16"
+                    r={ringRadius}
+                    className="stroke-[#ff5500] transition-all duration-1000 ease-linear"
+                    strokeWidth="2.5"
+                    strokeDasharray={ringCircumference}
+                    strokeDashoffset={ringCircumference - ringProgress}
+                    strokeLinecap="round"
+                    fill="transparent"
+                  />
+                </svg>
+                <span className="absolute text-[10px] font-mono font-bold text-slate-200">
+                  {refreshCountdown}
+                </span>
+              </div>
+              <div className="hidden sm:block text-left">
+                <div className="text-[10px] uppercase tracking-wider text-slate-500 font-mono">
+                  AUTO-SYNC
                 </div>
-
-                {/* SVG Radial Countdown & Refresh Button */}
-                <div className="flex items-center gap-2">
-                  <div className="relative flex items-center justify-center h-9 w-9 bg-zinc-900 rounded-xl border border-zinc-800">
-                    <svg className="h-8 w-8 -rotate-90">
-                      <circle
-                        cx="16"
-                        cy="16"
-                        r={radius}
-                        className="stroke-zinc-800 fill-none"
-                        strokeWidth="2.5"
-                      />
-                      <circle
-                        cx="16"
-                        cy="16"
-                        r={radius}
-                        className="stroke-orange-500 fill-none transition-all duration-1000 ease-linear"
-                        strokeWidth="2.5"
-                        strokeDasharray={circumference}
-                        strokeDashoffset={strokeDashoffset}
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <span className="absolute font-mono text-[11px] font-bold text-zinc-300">
-                      {countdown}
-                    </span>
-                  </div>
-
-                  <button
-                    onClick={() => {
-                      setLoadingShuttles(true);
-                      fetchShuttleData(selectedStop);
-                      fetchDisruptions();
-                    }}
-                    disabled={loadingShuttles}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 transition-all active:scale-95 disabled:opacity-50 cursor-pointer shadow-sm hover:border-orange-500/50"
-                  >
-                    <RefreshCw className={`h-3.5 w-3.5 text-orange-400 ${loadingShuttles ? "animate-spin" : ""}`} />
-                    <span>Sync</span>
-                  </button>
+                <div className="text-xs font-mono font-semibold text-[#ff5500]">
+                  {refreshCountdown}s cycle
                 </div>
               </div>
             </div>
-          </div>
-        </header>
 
-        {/* Main Body */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-          {/* Active Disruption Ticker Banner */}
-          {disruptions.length > 0 && (
-            <div className="rounded-2xl border border-amber-500/40 bg-gradient-to-r from-amber-950/40 via-amber-900/20 to-zinc-900/60 p-4 shadow-xl backdrop-blur-md relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-amber-400 to-orange-500" />
-              <div className="flex items-start gap-3.5 pl-1">
-                <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 shrink-0 mt-0.5">
-                  <AlertTriangle className="h-5 w-5 animate-pulse" />
+            <button
+              onClick={() => fetchData(selectedStop, true)}
+              disabled={isRefreshing}
+              className="p-2.5 rounded-xl bg-gradient-to-r from-slate-900 to-slate-800 hover:from-slate-800 hover:to-slate-700 text-slate-200 hover:text-white border border-slate-700/80 active:scale-95 transition-all shadow-md disabled:opacity-50"
+              title="Force Refresh Data"
+            >
+              <RotateCw className={`w-4 h-4 ${isRefreshing ? "animate-spin text-[#ff5500]" : ""}`} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Container */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1 w-full relative z-10">
+        {/* Airport Ticker-Tape Alert Banner */}
+        {data?.announcements && data.announcements.length > 0 && (
+          <div className="rounded-2xl border border-rose-500/40 bg-gradient-to-r from-rose-950/60 via-slate-900/90 to-rose-950/40 p-4 shadow-[0_0_30px_rgba(244,63,94,0.15)] backdrop-blur-md">
+            <div className="flex items-center gap-2 mb-2">
+              <span className="flex h-2.5 w-2.5 relative">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" />
+              </span>
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-rose-400">
+                CAMPUS TRANSIT ADVISORY BROADCAST
+              </span>
+            </div>
+            <div className="space-y-2">
+              {data.announcements.map((a) => (
+                <div key={a.ID} className="flex items-start gap-3 text-sm text-rose-200">
+                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-mono text-xs font-bold text-rose-300">
+                        NOTICE #{a.ID}
+                      </span>
+                      {a.Affected_Service_Ids && (
+                        <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                          AFFECTED: {a.Affected_Service_Ids}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-slate-300 text-xs sm:text-sm leading-relaxed font-sans">
+                      {a.Text}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex-1 space-y-2">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-mono uppercase tracking-wider font-bold text-amber-400">
-                      TRANSIT SERVICE ADVISORY
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Sticky Stop Selector Dock */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400">
+              <Radio className="w-4 h-4 text-[#ff5500]" />
+              <span>TERMINAL GATE SELECTOR</span>
+            </div>
+            <div className="text-xs font-mono text-slate-400">
+              CURRENT TERMINAL:{" "}
+              <span className="text-[#ff5500] font-bold">
+                {data?.stopName || selectedStop} ({selectedStop})
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            {POPULAR_STOPS.map((stop) => {
+              const isSelected = selectedStop === stop.code;
+              return (
+                <button
+                  key={stop.code}
+                  onClick={() => setSelectedStop(stop.code)}
+                  className={`group p-3 rounded-2xl border text-left transition-all duration-200 relative overflow-hidden backdrop-blur-md ${
+                    isSelected
+                      ? "bg-gradient-to-b from-[#ff5500]/20 to-slate-900 border-[#ff5500] shadow-[0_0_20px_rgba(255,85,0,0.25)] scale-[1.02]"
+                      : "bg-slate-900/60 border-slate-800/80 hover:border-slate-700 hover:bg-slate-800/60 text-slate-300"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                        isSelected
+                          ? "bg-[#ff5500] text-black font-extrabold"
+                          : "bg-slate-800 text-slate-400 font-medium"
+                      }`}
+                    >
+                      {stop.zone}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                      {disruptions.length} ACTIVE
-                    </span>
+                    {isSelected && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#ff5500] animate-ping" />
+                    )}
                   </div>
 
-                  <div className="space-y-2">
-                    {disruptions.map((d) => (
-                      <div
-                        key={d.id}
-                        className="bg-black/30 rounded-xl p-3 border border-amber-500/20 text-xs sm:text-sm text-zinc-200 leading-relaxed"
-                      >
-                        <p className="font-medium text-amber-100">{d.cleanText}</p>
-                        {d.affectedServices.length > 0 && (
-                          <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[11px] font-semibold text-amber-400/90 font-mono">
-                              AFFECTED SERVICES:
-                            </span>
-                            {d.affectedServices.map((svc) => (
-                              <span
-                                key={svc}
-                                className="px-2 py-0.5 rounded-md text-xs font-mono font-black bg-amber-500/30 text-amber-200 border border-amber-400/30"
-                              >
-                                {svc}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ))}
+                  <div className="mt-2">
+                    <div
+                      className={`font-bold text-sm tracking-tight ${
+                        isSelected ? "text-white" : "text-slate-200 group-hover:text-white"
+                      }`}
+                    >
+                      {stop.name}
+                    </div>
+                    <div className="text-[11px] font-mono text-slate-400 truncate mt-0.5">
+                      {stop.tag}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Featured "Next Arriving" Hero Banner (if bus active) */}
+        {nextHeroShuttle && nextHeroShuttle.isOperating && (
+          <section className="rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-950/40 via-slate-900/80 to-slate-900/90 p-5 sm:p-6 shadow-[0_0_35px_rgba(16,185,129,0.2)] backdrop-blur-xl relative overflow-hidden">
+            <div className="absolute right-0 top-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 uppercase tracking-wider flex items-center gap-1.5">
+                    <Zap className="w-3 h-3 text-emerald-400 fill-emerald-400" />
+                    IMMINENT DEPARTURE AT {selectedStop}
+                  </span>
+                </div>
+                <div className="flex items-baseline gap-3">
+                  <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tracking-tight flex items-center gap-3">
+                    <span className="w-12 h-10 rounded-xl bg-emerald-500 text-black font-mono font-extrabold flex items-center justify-center text-xl shadow-lg">
+                      {nextHeroShuttle.route}
+                    </span>
+                    <span>{nextHeroShuttle.eta}</span>
+                  </div>
+                </div>
+                <p className="text-xs text-slate-400 font-mono">
+                  {nextHeroShuttle.plate
+                    ? `Registered Plate: ${nextHeroShuttle.plate}`
+                    : "Live GPS Vehicle Tracking Enabled"}
+                  {nextHeroShuttle.nextEta !== "-" && (
+                    <span className="ml-2 text-slate-300">
+                      &bull; Following bus ETA:{" "}
+                      <strong className="text-slate-100">{nextHeroShuttle.nextEta}</strong>
+                    </span>
+                  )}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 self-start md:self-auto">
+                <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center min-w-[120px]">
+                  <div className="text-[10px] font-mono uppercase text-slate-500">GATE STATUS</div>
+                  <div className="text-sm font-mono font-bold text-emerald-400 mt-0.5">BOARDING SOON</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Airport Departure Board Grid */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
+            <div className="flex items-center gap-2.5">
+              <Activity className="w-5 h-5 text-[#ff5500]" />
+              <h2 className="text-base sm:text-lg font-bold text-white tracking-tight font-mono">
+                DEPARTURE TIMETABLE &bull; {data?.stopName || selectedStop}
+              </h2>
+            </div>
+            <span className="text-xs font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">
+              TERMINAL REF: {selectedStop}
+            </span>
+          </div>
+
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div
+                  key={i}
+                  className="h-40 rounded-2xl bg-slate-900/40 border border-slate-800 animate-pulse"
+                />
+              ))}
+            </div>
+          ) : data?.shuttles && data.shuttles.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {data.shuttles.map((shuttle) => (
+                <AirportDepartureCard key={shuttle.route} shuttle={shuttle} />
+              ))}
+            </div>
+          ) : (
+            <div className="p-10 rounded-2xl bg-slate-900/40 border border-slate-800 text-center space-y-2">
+              <p className="text-slate-300 font-mono text-sm">
+                No active routes registered for this stop code.
+              </p>
+            </div>
+          )}
+
+          {!hasOperatingBuses && !loading && (
+            <div className="p-6 rounded-2xl border border-slate-800 bg-[#090d16] text-center space-y-2 backdrop-blur-md">
+              <div className="w-10 h-10 rounded-full bg-slate-800/80 mx-auto flex items-center justify-center text-slate-400">
+                <Clock className="w-5 h-5" />
+              </div>
+              <h3 className="text-sm font-mono font-bold text-slate-300 uppercase">
+                Night Off-Service Operations Window
+              </h3>
+              <p className="text-xs text-slate-400 max-w-lg mx-auto">
+                NUS internal shuttle buses conclude operations around 23:00 daily. Regular campus shuttle schedule resumes at 07:00 AM on weekdays and Saturdays.
+              </p>
+            </div>
+          )}
+        </section>
+
+        {/* Smart Commute Cockpit (NUSMods Integration) */}
+        <section className="bg-[#090e1a]/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2 text-[#ff5500]">
+              <Sparkles className="w-4 h-4" />
+              <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-[#ff5500]">
+                SMART CLASS COMMUTE RADAR
+              </h2>
+            </div>
+            <span className="text-[11px] font-mono text-slate-400">
+              NUSMODS AY25/26 SYNC
+            </span>
+          </div>
+
+          <form onSubmit={(e) => handleModuleSearch(e)} className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Enter module code (e.g. CS2030S, CS1101S, MA1521)..."
+                value={moduleInput}
+                onChange={(e) => setModuleInput(e.target.value)}
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder:text-slate-600 text-sm focus:outline-none focus:border-[#ff5500] focus:ring-1 focus:ring-[#ff5500] font-mono uppercase tracking-wider transition-colors"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={searchingModule || !moduleInput.trim()}
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5500] to-[#ff8800] hover:from-[#ff6611] hover:to-[#ffa022] text-white font-mono font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,85,0,0.3)] transition-all disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
+            >
+              {searchingModule ? (
+                <RotateCw className="w-4 h-4 animate-spin" />
+              ) : (
+                <GraduationCap className="w-4 h-4" />
+              )}
+              <span>Calculate Route</span>
+            </button>
+          </form>
+
+          {/* Quick Module Chips */}
+          <div className="flex items-center gap-2 mt-3 flex-wrap">
+            <span className="text-[11px] font-mono text-slate-500">QUICK QUERY:</span>
+            {SUGGESTED_MODULES.map((mod) => (
+              <button
+                key={mod}
+                onClick={() => handleModuleSearch(undefined, mod)}
+                className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:border-slate-700 font-mono text-xs transition-colors"
+              >
+                {mod}
+              </button>
+            ))}
+          </div>
+
+          {searchError && (
+            <div className="mt-4 p-3 rounded-xl bg-rose-950/40 border border-rose-500/30 text-rose-300 text-xs font-mono">
+              {searchError}
+            </div>
+          )}
+
+          {/* Commute Result Card */}
+          {commuteResult && (
+            <div className="mt-5 p-5 rounded-2xl bg-slate-950/90 border border-[#ff5500]/40 space-y-4 shadow-xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-extrabold text-[#ff5500] text-base px-2 py-0.5 rounded bg-[#ff5500]/10 border border-[#ff5500]/30">
+                      {commuteResult.moduleCode}
+                    </span>
+                    <span className="text-slate-200 font-bold text-sm">
+                      {commuteResult.title}
+                    </span>
+                  </div>
+                  {commuteResult.lesson && (
+                    <p className="text-xs font-mono text-slate-400 mt-1 flex items-center gap-2">
+                      <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                      <span>
+                        {commuteResult.lesson.lessonType} ({commuteResult.lesson.classNo}) &bull;{" "}
+                        {commuteResult.lesson.day}, {commuteResult.lesson.startTime} -{" "}
+                        {commuteResult.lesson.endTime}
+                      </span>
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  onClick={() => setSelectedStop(commuteResult.nearestStop.code)}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#ff5500]/15 hover:bg-[#ff5500]/25 text-[#ff5500] border border-[#ff5500]/40 text-xs font-mono font-bold transition-all"
+                >
+                  <span>SWITCH TO {commuteResult.nearestStop.name} DEPARTURES</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+                <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="text-slate-500 mb-1 flex items-center gap-1.5 uppercase text-[10px]">
+                    <MapPin className="w-3.5 h-3.5 text-[#ff5500]" />
+                    <span>TIMETABLE VENUE</span>
+                  </div>
+                  <div className="font-bold text-slate-100 text-sm">
+                    {commuteResult.venue}
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800">
+                  <div className="text-slate-500 mb-1 flex items-center gap-1.5 uppercase text-[10px]">
+                    <Bus className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>OPTIMAL BUS STOP</span>
+                  </div>
+                  <div className="font-bold text-emerald-300 text-sm">
+                    {commuteResult.nearestStop.name}{" "}
+                    <span className="text-xs text-slate-400">
+                      ({commuteResult.nearestStop.code})
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
           )}
+        </section>
 
-          {/* Departure Terminal Section */}
-          <section className="space-y-4">
-            {/* Terminal Stop Selector Bar */}
-            <div className="bg-zinc-900/70 border border-zinc-800 rounded-2xl p-3 backdrop-blur-md shadow-lg">
-              <div className="flex items-center justify-between mb-2.5 px-1.5">
-                <div className="flex items-center gap-2">
-                  <div className="h-2 w-2 rounded-full bg-orange-500" />
-                  <span className="text-xs font-mono uppercase tracking-wider font-bold text-zinc-400">
-                    DEPARTURE TERMINAL SELECTOR
-                  </span>
-                </div>
-                <span className="text-xs font-mono text-zinc-500">
-                  CODE: <span className="text-orange-400 font-bold">{selectedStop}</span>
+        {/* Telegram Companion Banner */}
+        <section className="rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-950 via-slate-900 to-[#0c1427] p-6 shadow-xl relative overflow-hidden">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/30">
+                <Send className="w-3 h-3" />
+                TELEGRAM BOT INTERFACE ACTIVE
+              </div>
+              <h3 className="text-base font-bold text-white font-mono">
+                Live Bus Alerts In Your Telegram Chats
+              </h3>
+              <p className="text-xs text-slate-400 leading-relaxed font-sans">
+                Get real-time ETA alerts, vehicle breakdowns, and campus route suggestions with inline keyboard buttons directly in Telegram.
+              </p>
+
+              <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                <span className="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                  /start
+                </span>
+                <span className="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                  /bus &lt;stop&gt;
+                </span>
+                <span className="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                  /disruptions
+                </span>
+                <span className="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">
+                  /class &lt;module&gt;
                 </span>
               </div>
-
-              {/* Station Tabs */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-                {POPULAR_STOPS.map((stop) => {
-                  const isSelected = selectedStop === stop.code;
-                  return (
-                    <button
-                      key={stop.code}
-                      onClick={() => {
-                        setSelectedStop(stop.code);
-                        setLoadingShuttles(true);
-                      }}
-                      className={`group relative flex flex-col items-start p-3 rounded-xl border text-left transition-all cursor-pointer overflow-hidden ${
-                        isSelected
-                          ? "bg-gradient-to-b from-orange-500/20 to-orange-950/40 border-orange-500/80 shadow-md shadow-orange-950/40"
-                          : "bg-zinc-950/60 border-zinc-800/80 hover:border-zinc-700 hover:bg-zinc-800/50"
-                      }`}
-                    >
-                      {/* Active indicator bar */}
-                      {isSelected && (
-                        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 to-amber-500" />
-                      )}
-
-                      <div className="flex items-center justify-between w-full mb-1">
-                        <span className="text-base">{stop.icon}</span>
-                        <span
-                          className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded ${
-                            isSelected
-                              ? "bg-orange-500 text-black font-extrabold"
-                              : "bg-zinc-800 text-zinc-400 group-hover:text-zinc-200"
-                          }`}
-                        >
-                          {stop.code}
-                        </span>
-                      </div>
-
-                      <div className="font-semibold text-xs text-zinc-100 line-clamp-1">
-                        {stop.label}
-                      </div>
-                      <div className="text-[10px] text-zinc-400 font-mono mt-0.5">
-                        {stop.subtitle}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
             </div>
 
-            {/* Departure Board Cards */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between px-1">
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-orange-400" />
-                  <h2 className="text-sm font-mono uppercase tracking-wider font-bold text-zinc-300">
-                    LIVE SHUTTLE DEPARTURES • {stopCaption.toUpperCase()}
-                  </h2>
-                </div>
-                <span className="text-xs text-zinc-500 font-mono">
-                  {shuttles.length} SERVICES MONITORED
-                </span>
-              </div>
-
-              {loadingShuttles ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                  {[1, 2, 3, 4, 5, 6].map((i) => (
-                    <div
-                      key={i}
-                      className="h-40 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 p-5 animate-pulse"
-                    />
-                  ))}
-                </div>
-              ) : shuttles.length === 0 ? (
-                <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-10 text-center space-y-3 backdrop-blur-md">
-                  <div className="h-14 w-14 rounded-2xl bg-zinc-800/80 flex items-center justify-center mx-auto text-zinc-400 border border-zinc-700/60">
-                    <ShieldAlert className="h-7 w-7 text-orange-400" />
-                  </div>
-                  <h3 className="text-base font-bold text-zinc-200">Terminal Inactive / Off-Service</h3>
-                  <p className="text-xs text-zinc-400 max-w-md mx-auto leading-relaxed">
-                    No active shuttle buses detected for <span className="text-zinc-200 font-semibold">{stopCaption}</span>. Regular internal shuttle hours operate approximately 07:00 – 23:00.
-                  </p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                  {shuttles.map((shuttle) => {
-                    const isImminent = shuttle.urgency === "imminent";
-                    const isModerate = shuttle.urgency === "moderate";
-                    const isOff = shuttle.urgency === "off-service";
-
-                    return (
-                      <div
-                        key={shuttle.serviceName}
-                        className={`group relative rounded-2xl border bg-gradient-to-b from-zinc-900/90 to-zinc-950/90 p-4.5 backdrop-blur-md transition-all duration-200 hover:scale-[1.01] hover:shadow-xl hover:border-zinc-700 ${
-                          isImminent
-                            ? "border-emerald-500/40 hover:border-emerald-500/60 shadow-emerald-950/20"
-                            : isModerate
-                            ? "border-amber-500/40 hover:border-amber-500/60 shadow-amber-950/20"
-                            : "border-zinc-800 hover:border-zinc-700"
-                        }`}
-                      >
-                        {/* Glow accent */}
-                        <div
-                          className={`absolute top-0 right-0 w-24 h-24 rounded-full blur-2xl pointer-events-none -mr-8 -mt-8 ${
-                            isImminent
-                              ? "bg-emerald-500/15"
-                              : isModerate
-                              ? "bg-amber-500/15"
-                              : "bg-transparent"
-                          }`}
-                        />
-
-                        {/* Card Header: Route & Primary Status */}
-                        <div className="flex items-center justify-between mb-3.5">
-                          <div className="flex items-center gap-3">
-                            <span className="font-mono font-black text-2xl tracking-tight px-3 py-1 rounded-xl bg-zinc-950 text-white border border-zinc-700/80 shadow-inner">
-                              {shuttle.serviceName}
-                            </span>
-                            <div>
-                              <div className="text-[11px] font-mono text-zinc-400 uppercase font-semibold">
-                                NUS INTERNAL
-                              </div>
-                              <div className="text-[10px] text-zinc-500">Scheduled Loop</div>
-                            </div>
-                          </div>
-
-                          {/* Urgency Badge */}
-                          <div
-                            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border font-mono text-xs font-bold ${
-                              isImminent
-                                ? "bg-emerald-950/90 text-emerald-300 border-emerald-500/50 shadow-sm shadow-emerald-900/40"
-                                : isModerate
-                                ? "bg-amber-950/90 text-amber-300 border-amber-500/50 shadow-sm shadow-amber-900/40"
-                                : "bg-zinc-800/80 text-zinc-400 border-zinc-700/60"
-                            }`}
-                          >
-                            <span className="text-sm">{shuttle.urgencyBadge}</span>
-                            <span className="tracking-wide">
-                              {isImminent ? "IMMINENT" : isModerate ? "APPROACHING" : isOff ? "OFF-SERVICE" : "DELAYED"}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Primary ETA Display */}
-                        <div className="bg-black/40 rounded-xl p-3 border border-zinc-800/80 flex items-center justify-between mb-3">
-                          <div>
-                            <span className="text-[10px] font-mono text-zinc-500 uppercase font-bold block">
-                              NEXT ARRIVAL
-                            </span>
-                            <div className="flex items-baseline gap-1.5 mt-0.5">
-                              <span
-                                className={`text-2xl font-black font-mono tracking-tight ${
-                                  isImminent
-                                    ? "text-emerald-400 drop-shadow-[0_0_12px_rgba(52,211,153,0.3)]"
-                                    : isModerate
-                                    ? "text-amber-400 drop-shadow-[0_0_12px_rgba(251,191,36,0.3)]"
-                                    : "text-zinc-400"
-                                }`}
-                              >
-                                {shuttle.arrivalTime}
-                              </span>
-                            </div>
-                          </div>
-
-                          {shuttle.vehiclePlate !== "-" && (
-                            <div className="text-right">
-                              <span className="text-[10px] font-mono text-zinc-500 uppercase font-bold block">
-                                BUS PLATE
-                              </span>
-                              <span className="inline-block mt-0.5 px-2 py-0.5 rounded-md bg-zinc-800/90 border border-zinc-700 font-mono text-xs font-bold text-zinc-200">
-                                {shuttle.vehiclePlate}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Subsequent Departure & Telemetry Footer */}
-                        <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400 font-mono">
-                          <div className="flex items-center gap-1.5">
-                            <Clock className="h-3 w-3 text-zinc-500" />
-                            <span>Following:</span>
-                            <span className="font-semibold text-zinc-300">
-                              {shuttle.nextArrivalTime}
-                            </span>
-                            {shuttle.nextVehiclePlate !== "-" && (
-                              <span className="text-[10px] text-zinc-500">
-                                ({shuttle.nextVehiclePlate})
-                              </span>
-                            )}
-                          </div>
-
-                          {shuttle.passengers !== "-" && (
-                            <div className="flex items-center gap-1 text-[11px] text-zinc-400">
-                              <Users className="h-3 w-3 text-zinc-500" />
-                              <span>{shuttle.passengers}</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
+            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono space-y-1.5 min-w-[240px]">
+              <div className="text-slate-500 text-[10px] uppercase">DEVELOPMENT POLLER:</div>
+              <div className="text-[#ff5500] font-bold">$ npm run bot:dev</div>
+              <div className="text-slate-500 text-[10px] uppercase pt-1">PRODUCTION WEBHOOK:</div>
+              <div className="text-emerald-400 font-bold">POST /api/telegram</div>
             </div>
-          </section>
-
-          {/* Section 2: Integrated Terminal Console (Smart Commute Finder) */}
-          <section className="rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900/80 via-zinc-900/50 to-zinc-950 p-5 sm:p-7 shadow-2xl backdrop-blur-md space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/30">
-                    <Sparkles className="h-4 w-4" />
-                  </div>
-                  <h2 className="text-base font-bold font-mono tracking-tight text-white uppercase">
-                    SMART COMMUTE CONSOLE • NUSMODS TIMETABLE RESOLVER
-                  </h2>
-                </div>
-                <p className="text-xs text-zinc-400">
-                  Enter any module code to map lesson venue to closest shuttle stop and inspect live arrival connections.
-                </p>
-              </div>
-
-              {/* Quick Module Tags */}
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[10px] font-mono text-zinc-500 uppercase">Quick query:</span>
-                {["CS2030S", "CS1101S", "MA1521", "IS1108"].map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => {
-                      setSearchModule(code);
-                      handleCommuteSearch(undefined, code);
-                    }}
-                    className="px-2 py-0.5 rounded-md bg-zinc-800 hover:bg-orange-500/20 hover:text-orange-300 hover:border-orange-500/40 border border-zinc-700/80 font-mono text-[11px] text-zinc-300 transition-colors cursor-pointer"
-                  >
-                    {code}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Terminal Input Form */}
-            <form onSubmit={handleCommuteSearch} className="flex flex-col sm:flex-row gap-2.5">
-              <div className="relative flex-1">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
-                <input
-                  type="text"
-                  value={searchModule}
-                  onChange={(e) => setSearchModule(e.target.value)}
-                  placeholder="QUERY MODULE (e.g. CS2030S, CS1101S, MA1521)..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-zinc-700 bg-zinc-950/80 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all font-mono tracking-wide"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={searchingCommute || !searchModule.trim()}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-semibold text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50 cursor-pointer shadow-lg shadow-orange-500/20"
-              >
-                {searchingCommute ? (
-                  <>
-                    <RefreshCw className="h-4 w-4 animate-spin" />
-                    Resolving...
-                  </>
-                ) : (
-                  <>
-                    <span>Execute Lookup</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </>
-                )}
-              </button>
-            </form>
-
-            {/* Commute Error */}
-            {commuteError && (
-              <div className="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/40 text-xs font-mono text-rose-300 flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 shrink-0" />
-                <span>{commuteError}</span>
-              </div>
-            )}
-
-            {/* Commute Boarding Pass / Ticket Result */}
-            {commuteResult && (
-              <div className="rounded-2xl border border-orange-500/40 bg-zinc-950/90 p-5 sm:p-6 shadow-2xl relative overflow-hidden space-y-5">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
-
-                {/* Ticket Header */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-zinc-800 pb-4">
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono font-black text-lg px-2.5 py-0.5 rounded-lg bg-orange-500 text-black">
-                        {commuteResult.moduleCode}
-                      </span>
-                      <h3 className="font-bold text-white text-base">
-                        {commuteResult.moduleTitle}
-                      </h3>
-                    </div>
-                    <div className="flex items-center gap-4 mt-2 text-xs text-zinc-400 font-mono">
-                      <span className="flex items-center gap-1.5 text-zinc-300">
-                        <Calendar className="h-3.5 w-3.5 text-orange-400" />
-                        {commuteResult.day}, {commuteResult.startTime} – {commuteResult.endTime}
-                      </span>
-                      <span>•</span>
-                      <span>
-                        {commuteResult.lessonType} ({commuteResult.classNo})
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="sm:text-right">
-                    <span className="text-[10px] font-mono text-zinc-500 uppercase font-bold block">
-                      ASSIGNED VENUE
-                    </span>
-                    <span className="font-mono text-base font-black text-orange-400 mt-0.5 block">
-                      {commuteResult.venue}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Transit Route Connector Pathway */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center bg-zinc-900/90 p-4 rounded-xl border border-zinc-800">
-                  {/* Origin Step */}
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-zinc-500 uppercase font-bold block">
-                      DESTINATION CLASSROOM
-                    </span>
-                    <div className="text-sm font-bold text-white flex items-center gap-1.5">
-                      <span>{commuteResult.venue}</span>
-                    </div>
-                  </div>
-
-                  {/* Transit Arrow */}
-                  <div className="flex items-center justify-center gap-2 text-orange-400 font-mono text-xs py-1 md:py-0">
-                    <div className="h-px flex-1 bg-zinc-700 hidden md:block" />
-                    <span className="px-2 py-0.5 rounded bg-orange-500/20 border border-orange-500/30 text-[10px] font-bold">
-                      TRANSIT LINK
-                    </span>
-                    <ArrowRight className="h-4 w-4" />
-                    <div className="h-px flex-1 bg-zinc-700 hidden md:block" />
-                  </div>
-
-                  {/* Destination Stop */}
-                  <div className="md:text-right space-y-1">
-                    <span className="text-[10px] font-mono text-zinc-500 uppercase font-bold block">
-                      RECOMMENDED BUS STOP
-                    </span>
-                    <div className="text-sm font-bold text-emerald-400 flex items-center md:justify-end gap-1.5">
-                      <MapPin className="h-4 w-4" />
-                      <span>{commuteResult.busStopCaption}</span>
-                      <span className="text-xs font-mono text-zinc-400">
-                        ({commuteResult.busStopCode})
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Live Shuttles Heading to Nearest Stop */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-zinc-400 uppercase font-bold">
-                      LIVE SHUTTLES AT {commuteResult.busStopCaption.toUpperCase()}:
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedStop(commuteResult.busStopCode);
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                      }}
-                      className="text-orange-400 hover:text-orange-300 font-semibold flex items-center gap-1 cursor-pointer"
-                    >
-                      <span>Jump to terminal board</span>
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-
-                  {commuteResult.arrivals.length === 0 ? (
-                    <div className="p-3 bg-zinc-900/60 rounded-xl border border-zinc-800 text-xs text-zinc-500 italic text-center">
-                      No live shuttles currently broadcasting for this stop.
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                      {commuteResult.arrivals.map((s) => (
-                        <div
-                          key={s.serviceName}
-                          className="bg-zinc-900/90 p-3 rounded-xl border border-zinc-800 flex items-center justify-between font-mono"
-                        >
-                          <span className="font-black text-sm text-white px-2 py-0.5 rounded bg-black border border-zinc-700">
-                            {s.serviceName}
-                          </span>
-                          <div className="flex items-center gap-1.5 text-xs">
-                            <span>{s.urgencyBadge}</span>
-                            <span className="font-bold text-zinc-200">{s.arrivalTime}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-          </section>
-        </main>
-
-        {/* Terminal Footer */}
-        <footer className="border-t border-zinc-800/80 py-6 px-4 bg-[#090a0f]/90 text-center text-xs text-zinc-500 font-mono">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div>NUS CAMPUS TRANSIT HUB • ENGINE V2.0</div>
-            <div>NEXTBUS API + NUSMODS API INTEGRATION</div>
-            <div className="text-zinc-400">TELEGRAM BOT: @nus_transit_wz_bot</div>
           </div>
-        </footer>
+        </section>
+      </main>
+
+      {/* Cyber Footer */}
+      <footer className="border-t border-slate-800/80 py-6 text-center text-xs font-mono text-slate-500 relative z-10">
+        <p>
+          NUS CAMPUS TRANSIT HUD &bull; POWERED BY NEXTBUS &amp; NUSMODS APIS &bull; BUILT WITH NEXT.JS 16 &amp; GRAMMY
+        </p>
+      </footer>
+    </div>
+  );
+}
+
+// Airport Departure Card Component
+function AirportDepartureCard({ shuttle }: { shuttle: ProcessedShuttle }) {
+  const isUrgent = shuttle.isOperating && shuttle.urgency === "green";
+
+  const getStatusDisplay = () => {
+    if (!shuttle.isOperating) {
+      return {
+        badgeBg: "bg-slate-800/60 text-slate-400 border-slate-700/50",
+        label: "OFF-SERVICE",
+        glow: "",
+      };
+    }
+    switch (shuttle.urgency) {
+      case "green":
+        return {
+          badgeBg: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+          label: "ARRIVING SOON",
+          glow: "shadow-[0_0_20px_rgba(16,185,129,0.2)] border-emerald-500/40",
+        };
+      case "yellow":
+        return {
+          badgeBg: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+          label: "4 - 8 MINS",
+          glow: "border-amber-500/30",
+        };
+      case "red":
+      default:
+        return {
+          badgeBg: "bg-rose-500/20 text-rose-300 border-rose-500/30",
+          label: "> 8 MINS",
+          glow: "border-slate-800",
+        };
+    }
+  };
+
+  const status = getStatusDisplay();
+
+  return (
+    <div
+      className={`p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-[#0d1322]/80 to-slate-950 border transition-all duration-200 flex flex-col justify-between backdrop-blur-md relative overflow-hidden group hover:scale-[1.01] ${
+        status.glow || "border-slate-800/80"
+      }`}
+    >
+      {isUrgent && (
+        <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
+      )}
+
+      <div>
+        {/* Header with Route Badge & Urgency Pill */}
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2.5">
+            <span className="w-12 h-9 rounded-xl bg-gradient-to-br from-[#ff5500] to-[#ff7700] text-black font-extrabold font-mono text-base flex items-center justify-center shadow-md">
+              {shuttle.route}
+            </span>
+            <div>
+              <div className="text-[10px] font-mono text-slate-500 uppercase">SERVICE</div>
+              <div className="text-xs font-mono font-bold text-slate-300">CAMPUS SHUTTLE</div>
+            </div>
+          </div>
+
+          <span
+            className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded-full border ${status.badgeBg}`}
+          >
+            {status.label}
+          </span>
+        </div>
+
+        {/* Airport Flip-Board Digital Display */}
+        <div className="my-3 p-3 rounded-xl bg-[#060911] border border-slate-800/80 font-mono">
+          <div className="text-[10px] uppercase text-slate-500 tracking-wider">NEXT ESTIMATED ARRIVAL</div>
+          <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-0.5 flex items-baseline justify-between">
+            <span>{shuttle.eta}</span>
+            {shuttle.plate && (
+              <span className="text-xs text-slate-400 font-mono font-normal">
+                {shuttle.plate}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Subsequent Bus Telemetry */}
+      <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-400">
+        <span className="text-slate-500 text-[11px]">FOLLOWING VEHICLE:</span>
+        <span className="text-slate-300 font-medium">
+          {shuttle.nextEta !== "-" ? shuttle.nextEta : "NO PREDICTION"}
+          {shuttle.nextPlate ? ` (${shuttle.nextPlate})` : ""}
+        </span>
       </div>
     </div>
   );

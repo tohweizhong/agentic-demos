@@ -1,146 +1,231 @@
-import { ClassCommuteInfo, NUSModsLesson, NUSModsModule } from "./types";
-import { getNextBusShuttleService } from "./nextbus";
+import {
+  ModuleData,
+  TimetableLesson,
+  SmartCommuteResult,
+  VenueStopMapping,
+  PopularStop,
+} from "./types";
+import { getShuttleService } from "./nextbus";
 
 const NUSMODS_BASE_URL = "https://api.nusmods.com/v2/2025-2026";
 
-/**
- * Venue to Bus Stop Mapping Dictionary based on project rules.
- */
-interface BusStopMapping {
-  keywords: string[];
-  code: string;
-  caption: string;
-}
-
-const VENUE_MAPPINGS: BusStopMapping[] = [
-  {
-    keywords: ["COM1", "COM2", "COM3"],
-    code: "COM3",
-    caption: "COM 3",
-  },
-  {
-    keywords: ["LT27", "S17", "SCIENCE"],
-    code: "LT27",
-    caption: "LT 27 / Science",
-  },
-  {
-    keywords: ["UT", "UTOWN", "ERC"],
-    code: "UTOWN",
-    caption: "University Town",
-  },
-  {
-    keywords: ["CLB", "LIBRARY", "AS"],
-    code: "CLB",
-    caption: "Central Library / FASS",
-  },
-  {
-    keywords: ["BIZ1", "BIZ2", "HSSML"],
-    code: "BIZ2",
-    caption: "BIZ 2",
-  },
-  {
-    keywords: ["EA", "E1", "E2", "ENG"],
-    code: "EA",
-    caption: "Engineering",
-  },
-  {
-    keywords: ["KR-MRT", "KRMRT", "NUH"],
-    code: "KR-MRT",
-    caption: "Kent Ridge MRT",
-  },
+export const POPULAR_STOPS: PopularStop[] = [
+  { code: "UTOWN", name: "UTown", description: "University Town" },
+  { code: "COM3", name: "COM 3", description: "School of Computing" },
+  { code: "KR-MRT", name: "Kent Ridge MRT", description: "Circle Line Transit" },
+  { code: "CLB", name: "Central Library", description: "Central Library / FASS" },
+  { code: "LT27", name: "LT 27", description: "Science / Medicine" },
+  { code: "BIZ2", name: "BIZ 2", description: "NUS Business School" },
 ];
 
-const FALLBACK_STOP = {
-  code: "UTOWN",
-  caption: "University Town",
-};
+export function resolveVenueToStop(venueRaw: string): VenueStopMapping {
+  const venue = (venueRaw || "").trim().toUpperCase();
 
-/**
- * Maps a classroom venue code (e.g. 'COM3-01-23', 'LT27', 'E1-06-03') to its nearest bus stop.
- */
-export function mapVenueToBusStop(venue: string): { code: string; caption: string } {
-  if (!venue) return FALLBACK_STOP;
-  const upper = venue.toUpperCase().replace(/[\s\-_]/g, "");
-
-  for (const mapping of VENUE_MAPPINGS) {
-    for (const kw of mapping.keywords) {
-      const cleanKw = kw.replace(/[\s\-_]/g, "");
-      // Check prefix or inclusion (e.g., COM3 in COM30123)
-      if (upper.startsWith(cleanKw) || upper.includes(cleanKw)) {
-        return {
-          code: mapping.code,
-          caption: mapping.caption,
-        };
-      }
-    }
+  if (!venue) {
+    return {
+      venue: "Unknown Venue",
+      stopCode: "UTOWN",
+      stopName: "University Town",
+      isFallback: true,
+    };
   }
 
-  return FALLBACK_STOP;
+  // School of Computing
+  if (
+    venue.startsWith("COM1") ||
+    venue.startsWith("COM2") ||
+    venue.startsWith("COM3") ||
+    venue.startsWith("COM4") ||
+    venue.includes("COMPUTING")
+  ) {
+    return {
+      venue: venueRaw,
+      stopCode: "COM3",
+      stopName: "COM 3",
+      isFallback: false,
+    };
+  }
+
+  // Science / Medicine
+  if (
+    venue.startsWith("LT27") ||
+    venue.startsWith("S17") ||
+    venue.startsWith("S16") ||
+    venue.startsWith("S15") ||
+    venue.startsWith("S14") ||
+    venue.startsWith("S13") ||
+    venue.startsWith("S12") ||
+    venue.startsWith("S11") ||
+    venue.startsWith("S10") ||
+    venue.includes("SCIENCE")
+  ) {
+    return {
+      venue: venueRaw,
+      stopCode: "LT27",
+      stopName: "LT 27 / Science",
+      isFallback: false,
+    };
+  }
+
+  // University Town
+  if (
+    venue.startsWith("UT") ||
+    venue.startsWith("UTOWN") ||
+    venue.startsWith("ERC") ||
+    venue.includes("STEPHEN RIADY") ||
+    venue.includes("TOWN PLAZA") ||
+    venue.includes("TEMBUSU") ||
+    venue.includes("CAPT") ||
+    venue.includes("RC4")
+  ) {
+    return {
+      venue: venueRaw,
+      stopCode: "UTOWN",
+      stopName: "University Town",
+      isFallback: false,
+    };
+  }
+
+  // Central Library / FASS
+  if (
+    venue.startsWith("CLB") ||
+    venue.startsWith("LIBRARY") ||
+    venue.startsWith("AS") ||
+    venue.startsWith("VENTUS") ||
+    venue.startsWith("LT13")
+  ) {
+    return {
+      venue: venueRaw,
+      stopCode: "CLB",
+      stopName: "Central Library / FASS",
+      isFallback: false,
+    };
+  }
+
+  // Business School
+  if (
+    venue.startsWith("BIZ1") ||
+    venue.startsWith("BIZ2") ||
+    venue.startsWith("BIZ") ||
+    venue.startsWith("HSSML") ||
+    venue.startsWith("MOCHTAR")
+  ) {
+    return {
+      venue: venueRaw,
+      stopCode: "BIZ2",
+      stopName: "BIZ 2",
+      isFallback: false,
+    };
+  }
+
+  // Engineering
+  if (
+    venue.startsWith("EA") ||
+    venue.startsWith("E1") ||
+    venue.startsWith("E2") ||
+    venue.startsWith("E3") ||
+    venue.startsWith("E4") ||
+    venue.startsWith("E5") ||
+    venue.startsWith("ENG") ||
+    venue.includes("TECHNO")
+  ) {
+    return {
+      venue: venueRaw,
+      stopCode: "EA",
+      stopName: "Engineering",
+      isFallback: false,
+    };
+  }
+
+  // Kent Ridge MRT / NUH
+  if (
+    venue.startsWith("KR-MRT") ||
+    venue.startsWith("NUH") ||
+    venue.startsWith("NUHS") ||
+    venue.startsWith("MD1") ||
+    venue.startsWith("MD6")
+  ) {
+    return {
+      venue: venueRaw,
+      stopCode: "KR-MRT",
+      stopName: "Kent Ridge MRT",
+      isFallback: false,
+    };
+  }
+
+  // Fallback to UTown
+  return {
+    venue: venueRaw,
+    stopCode: "UTOWN",
+    stopName: "University Town",
+    isFallback: true,
+  };
 }
 
-/**
- * Fetch module details and timetable from NUSMods API.
- */
-export async function getModuleData(moduleCode: string): Promise<NUSModsModule | null> {
-  const cleanCode = (moduleCode || "").trim().toUpperCase();
+export async function fetchModuleData(moduleCode: string): Promise<ModuleData | null> {
+  const cleanCode = moduleCode.trim().toUpperCase();
   if (!cleanCode) return null;
 
   try {
     const res = await fetch(`${NUSMODS_BASE_URL}/modules/${encodeURIComponent(cleanCode)}.json`, {
-      next: { revalidate: 86400 }, // Cache timetable for 24 hours
+      next: { revalidate: 86400 },
     });
 
     if (!res.ok) {
-      // If 404 or error, return null
       return null;
     }
 
-    return (await res.json()) as NUSModsModule;
-  } catch (error) {
-    console.error(`Failed to fetch NUSMods data for ${cleanCode}:`, error);
+    return (await res.json()) as ModuleData;
+  } catch (err) {
+    console.error(`Error fetching module data for ${cleanCode}:`, err);
     return null;
   }
 }
 
-/**
- * Resolves the 1st lesson for a module, maps to the nearest bus stop, and queries live shuttle arrivals.
- */
-export async function getFirstLessonCommute(
+export async function getSmartCommuteForModule(
   moduleCode: string
-): Promise<ClassCommuteInfo | null> {
-  const modData = await getModuleData(moduleCode);
-  if (!modData || !modData.semesterData || modData.semesterData.length === 0) {
-    return null;
-  }
+): Promise<SmartCommuteResult | null> {
+  const moduleData = await fetchModuleData(moduleCode);
+  if (!moduleData) return null;
 
-  // Find semester with non-empty timetable
-  let targetLesson: NUSModsLesson | null = null;
-  for (const sem of modData.semesterData) {
-    if (sem.timetable && sem.timetable.length > 0) {
-      targetLesson = sem.timetable[0];
+  // Find semester with timetable (prefer Semester 2 then 1)
+  const semester =
+    moduleData.semesterData.find((s) => s.semester === 2 && s.timetable?.length > 0) ||
+    moduleData.semesterData.find((s) => s.semester === 1 && s.timetable?.length > 0) ||
+    moduleData.semesterData[0];
+
+  const timetable = semester?.timetable || [];
+
+  // Pick first physical lesson (skip virtual / e-learning if physical venue exists)
+  let chosenLesson: TimetableLesson | null = null;
+  for (const lesson of timetable) {
+    const v = (lesson.venue || "").toUpperCase();
+    if (v && !v.includes("E-LEARN") && !v.includes("VIRTUAL") && !v.includes("ONLINE")) {
+      chosenLesson = lesson;
       break;
     }
   }
 
-  if (!targetLesson) {
-    return null;
+  if (!chosenLesson && timetable.length > 0) {
+    chosenLesson = timetable[0];
   }
 
-  const busStop = mapVenueToBusStop(targetLesson.venue);
-  const liveShuttle = await getNextBusShuttleService(busStop.code);
+  const venue = chosenLesson?.venue || "University Town";
+  const mapping = resolveVenueToStop(venue);
+
+  // Fetch shuttle timings at the mapped bus stop
+  const { shuttles } = await getShuttleService(mapping.stopCode);
 
   return {
-    moduleCode: modData.moduleCode,
-    moduleTitle: modData.title,
-    lessonType: targetLesson.lessonType,
-    classNo: targetLesson.classNo,
-    day: targetLesson.day,
-    startTime: targetLesson.startTime,
-    endTime: targetLesson.endTime,
-    venue: targetLesson.venue || "TBA",
-    busStopCode: busStop.code,
-    busStopCaption: busStop.caption,
-    arrivals: liveShuttle.shuttles,
+    moduleCode: moduleData.moduleCode,
+    title: moduleData.title,
+    lesson: chosenLesson,
+    venue,
+    nearestStop: {
+      code: mapping.stopCode,
+      name: mapping.stopName,
+    },
+    shuttles,
   };
 }
 

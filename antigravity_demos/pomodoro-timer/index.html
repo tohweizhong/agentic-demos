@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura — Calm & Aesthetic Pomodoro</title>
+  <meta name="description" content="A tranquil and highly polished Pomodoro timer productivity application with native soundscapes and ambient styling.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  
+  <div class="app-container">
+    <!-- Ambient glowing orbs background -->
+    <div class="glow-orbs-container" aria-hidden="true">
+      <div class="glow-orb orb-1"></div>
+      <div class="glow-orb orb-2"></div>
+      <div class="glow-orb orb-3"></div>
+    </div>
+
+    <!-- Application Header -->
+    <header class="app-header">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <h1>Aura</h1>
+      </div>
+      
+      <div class="header-controls">
+        <button id="theme-toggle-btn" class="btn-glass btn-icon-only" aria-label="Toggle light or dark theme" title="Switch Theme">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <button id="settings-open-btn" class="btn-glass btn-icon-only" aria-label="Open settings panel" title="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="app-main">
+      
+      <!-- Left side: Core Timer section -->
+      <section class="timer-container" aria-label="Timer panel">
+        
+        <!-- Timer Card -->
+        <div class="timer-card glass-panel">
+          
+          <!-- Mode Tabs Selector -->
+          <div class="state-tabs" role="tablist">
+            <button id="tab-focus" class="state-tab active" role="tab" aria-selected="true" aria-controls="timer-panel">Focus</button>
+            <button id="tab-short" class="state-tab" role="tab" aria-selected="false" aria-controls="timer-panel">Short Break</button>
+            <button id="tab-long" class="state-tab" role="tab" aria-selected="false" aria-controls="timer-panel">Long Break</button>
+          </div>
+
+          <!-- SVG Circular Progress Count -->
+          <div class="timer-visual-wrapper" id="timer-panel">
+            <svg class="timer-visual-svg" viewBox="0 0 100 100">
+              <circle class="progress-bg" cx="50" cy="50" r="45" />
+              <!-- stroke-dasharray is 2 * PI * r = 2 * 3.14159 * 45 = 282.74 -->
+              <circle id="timer-svg-progress" class="progress-bar" cx="50" cy="50" r="45" stroke-dasharray="282.74" stroke-dashoffset="0" />
+            </svg>
+            
+            <div class="timer-display">
+              <span id="timer-clock-digits" class="timer-digits" aria-live="polite">25:00</span>
+              <span id="timer-phase-title" class="timer-phase">Focus State</span>
+            </div>
+          </div>
+
+          <!-- Rhythmic breathing prompt -->
+          <div id="mindful-breathe" class="mindful-breathe-indicator" aria-live="polite">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+            </svg>
+            <span id="breathe-prompt-text">Inhale gently...</span>
+          </div>
+
+          <!-- Focused Active Task -->
+          <div id="active-task-banner" class="active-task-banner" style="display: none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span id="active-task-text">No active task selected</span>
+          </div>
+
+          <!-- Playback Controls -->
+          <div class="timer-controls">
+            <button id="timer-reset-btn" class="btn-ctrl" aria-label="Reset timer" title="Reset">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <polyline points="3 3 3 8 7 8"/>
+              </svg>
+            </button>
+            <button id="timer-play-btn" class="btn-ctrl btn-ctrl-play" aria-label="Start session" title="Play">
+              <svg id="ctrl-play-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <svg id="ctrl-pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+            </button>
+            <button id="timer-skip-btn" class="btn-ctrl" aria-label="Skip session" title="Skip">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 4 15 12 5 20 5 4"/>
+                <line x1="19" y1="5" x2="19" y2="19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ambient Soundscapes Panel -->
+        <div class="soundscape-panel glass-panel">
+          <div class="soundscape-info">
+            <div class="soundscape-title">Focus Soundscapes</div>
+            <div id="soundscape-status-desc" class="soundscape-desc">Ambient binaural waves and simulated rain</div>
+          </div>
+          <div class="soundscape-actions">
+            <button id="ambient-toggle-btn" class="btn-glass" aria-label="Toggle focus soundscape" title="Play ambient sounds">
+              <svg id="ambient-play-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              </svg>
+              <svg id="ambient-pause-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <line x1="18" y1="2" x2="18" y2="22"/>
+                <line x1="6" y1="2" x2="6" y2="22"/>
+              </svg>
+              <span id="ambient-btn-text">Listen</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right side: Task manager & Stats panel -->
+      <aside class="dashboard-aside" aria-label="Productivity Panel">
+        
+        <!-- Tasks Card -->
+        <div class="task-card glass-panel">
+          <div class="task-card-header">
+            <h2>Tasks</h2>
+            <button id="clear-completed-tasks-btn" class="btn-glass" style="padding: 4px 10px; font-size: 0.75rem;">Clear Done</button>
+          </div>
+          
+          <form id="task-form" class="task-input-wrapper">
+            <input type="text" id="task-input" class="task-input" placeholder="What are we focusing on today?" required max-length="120">
+            <button type="submit" class="btn-glass btn-accent" style="border-radius: 12px; width: 44px; padding: 0; justify-content: center;" aria-label="Add task" title="Add Task">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+            </button>
+          </form>
+
+          <ul id="task-list" class="task-list">
+            <!-- Dynamic task items created inside app.js securely -->
+          </ul>
+        </div>
+
+        <!-- Stats Card -->
+        <div class="stats-card glass-panel">
+          <h2>Stats Overview</h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div id="stat-focus-time" class="stat-val">0</div>
+              <div class="stat-label">Focus Mins</div>
+            </div>
+            <div class="stat-box">
+              <div id="stat-sessions" class="stat-val">0</div>
+              <div class="stat-label">Sessions</div>
+            </div>
+            <div class="stat-box">
+              <div id="stat-completed-tasks" class="stat-val">0</div>
+              <div class="stat-label">Tasks Done</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Modal Settings Dialog (Native Dialog element with discrete animations) -->
+    <dialog id="settings-dialog" class="settings-dialog">
+      <form method="dialog" id="settings-form" class="dialog-form">
+        <header class="dialog-header">
+          <h3>Session Settings</h3>
+          <button type="button" id="settings-close-btn" class="btn-close" aria-label="Close settings dialog">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </header>
+        
+        <div class="dialog-body">
+          
+          <!-- Timer Durations Section -->
+          <div class="settings-section">
+            <h4>Timer Durations (Minutes)</h4>
+            <div class="form-group-grid">
+              <div class="form-field">
+                <label for="input-focus-duration">Focus</label>
+                <input type="number" id="input-focus-duration" min="1" max="180" value="25" required>
+              </div>
+              <div class="form-field">
+                <label for="input-short-duration">Short Break</label>
+                <input type="number" id="input-short-duration" min="1" max="60" value="5" required>
+              </div>
+              <div class="form-field">
+                <label for="input-long-duration">Long Break</label>
+                <input type="number" id="input-long-duration" min="1" max="120" value="15" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sound Options Section -->
+          <div class="settings-section">
+            <h4>Sound Settings</h4>
+            
+            <div class="sound-option-card">
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-label">Ambient Soundscape</span>
+                  <span class="toggle-description">Choose background generator synthesis sound</span>
+                </div>
+              </div>
+              <div class="sound-select-wrapper">
+                <select id="ambient-sound-select" class="sound-select">
+                  <option value="binaural">Binaural Waves & Rain (Focus)</option>
+                  <option value="ocean">Tidal Deep Space Drone</option>
+                  <option value="whitenoise">Filtered White Static</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toggle-row" style="margin-top: 10px;">
+              <div class="toggle-info">
+                <span class="toggle-label">Wooden Clock Tick</span>
+                <span class="toggle-description">Enable a subtle ticking effect during focus</span>
+              </div>
+              <label class="checkbox-container">
+                <input type="checkbox" id="settings-toggle-tick">
+                <span class="checkmark"></span>
+              </label>
+            </div>
+
+            <div class="settings-section" style="margin-top: 10px;">
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-label">Chime Alarm Volume</span>
+                </div>
+              </div>
+              <div class="slider-wrapper">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-secondary">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                </svg>
+                <input type="range" id="settings-volume-slider" class="aesthetic-slider" min="0" max="100" value="50">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-secondary">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color Customizations & Aesthetics -->
+          <div class="settings-section">
+            <h4>Visual Customization</h4>
+            <div class="sound-option-card">
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <span class="toggle-label">Aesthetic Palette Hue</span>
+                  <span class="toggle-description">Adjust current primary visual color accent</span>
+                </div>
+              </div>
+              <div class="slider-wrapper">
+                <input type="range" id="settings-hue-slider" class="aesthetic-slider" min="0" max="360" value="15" style="background: linear-gradient(to right, #ff0000, #ff8000, #ffff00, #00ff00, #00ffff, #0000ff, #8000ff, #ff00ff, #ff0000);">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="dialog-footer">
+          <button type="submit" class="btn-glass btn-accent">Apply Settings</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <footer class="app-footer">
+      <p>&copy; 2026 Aura Productivity. Crafted with Calmness.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

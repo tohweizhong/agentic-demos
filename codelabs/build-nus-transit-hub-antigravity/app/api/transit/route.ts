@@ -1,69 +1,41 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  getNextBusAnnouncements,
-  getNextBusShuttleService,
-  getNextBusStops,
-} from "@/lib/nextbus";
-import { getFirstLessonCommute } from "@/lib/nusmods";
+import { getShuttleService, getAnnouncements } from "../../../lib/nextbus";
+import { POPULAR_STOPS, getSmartCommuteForModule } from "../../../lib/nusmods";
+import { TransitDashboardData, SmartCommuteResult } from "../../../lib/types";
 
-export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const type = searchParams.get("type");
+export const dynamic = "force-dynamic";
+
+export async function GET(req: NextRequest) {
+  const searchParams = req.nextUrl.searchParams;
+  const stop = (searchParams.get("stop") || "UTOWN").trim().toUpperCase();
+  const moduleParam = searchParams.get("module")?.trim().toUpperCase();
 
   try {
-    switch (type) {
-      case "stops": {
-        const stops = await getNextBusStops();
-        return NextResponse.json({ success: true, stops });
-      }
+    const [shuttleData, announcements] = await Promise.all([
+      getShuttleService(stop),
+      getAnnouncements(),
+    ]);
 
-      case "shuttle": {
-        const stop = searchParams.get("stop") || "UTOWN";
-        const shuttleData = await getNextBusShuttleService(stop);
-        return NextResponse.json({ success: true, ...shuttleData });
-      }
-
-      case "disruptions": {
-        const disruptions = await getNextBusAnnouncements();
-        return NextResponse.json({ success: true, disruptions });
-      }
-
-      case "class": {
-        const moduleCode = searchParams.get("module");
-        if (!moduleCode) {
-          return NextResponse.json(
-            { success: false, error: "Module code is required" },
-            { status: 400 }
-          );
-        }
-        const commute = await getFirstLessonCommute(moduleCode);
-        if (!commute) {
-          return NextResponse.json(
-            {
-              success: false,
-              error: `No timetable or venue found for module ${moduleCode.toUpperCase()}`,
-            },
-            { status: 404 }
-          );
-        }
-        return NextResponse.json({ success: true, commute });
-      }
-
-      default: {
-        return NextResponse.json(
-          {
-            success: false,
-            error:
-              "Invalid query type. Valid types are: stops, shuttle, disruptions, class",
-          },
-          { status: 400 }
-        );
-      }
+    let smartCommute: SmartCommuteResult | null = null;
+    if (moduleParam) {
+      smartCommute = await getSmartCommuteForModule(moduleParam);
     }
-  } catch (error) {
-    console.error("API /api/transit error:", error);
+
+    const responseData: TransitDashboardData = {
+      stop,
+      stopName: shuttleData.caption,
+      shuttles: shuttleData.shuttles,
+      announcements,
+      popularStops: POPULAR_STOPS,
+      smartCommute,
+      timestamp: new Date().toISOString(),
+    };
+
+    return NextResponse.json(responseData);
+  } catch (err) {
+    console.error("Error in /api/transit:", err);
     return NextResponse.json(
-      { success: false, error: "Internal Server Error" },
+      { error: "Failed to load campus transit data" },
       { status: 500 }
     );
   }

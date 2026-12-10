@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DEMO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DEMO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" DEMO_ROOT="$HOME/Documents/antigravity/psa-agy-demos"DEMO_ROOT="$HOME/Documents/antigravity/psa-agy-demos" pwd)"
 
 if [[ ! -d "$DEMO_ROOT" ]]; then
   echo "Error: $DEMO_ROOT does not exist." >&2
   exit 1
 fi
 
-echo "Resetting Cymbal Port Antigravity demos under $DEMO_ROOT ..."
+echo "Resetting PSA Antigravity demos under $DEMO_ROOT ..."
 
 # Act 1: 01-port-ops-route
 # Remove generated top-level *.py, *.html, *.json, AND any nested 01-port-ops-route/backup_outputs/

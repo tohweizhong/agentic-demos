@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-08-05",
+    "vendor": "Grab",
+    "amount": 34.10,
+    "currency": "SGD",
+    "expense_type": "Taxi",
+    "description": "Business trip taxi ride from Blk 11, Austville Residences to MBS Casino/Shoppes/Theater",
+    "receipt_path": "receipts/event Google.com Mail - [Business] Your Grab E-Receipt.pdf"
+  },
+  {
+    "date": "2026-08-05",
+    "vendor": "Grab",
+    "amount": 48.10,
+    "currency": "SGD",
+    "expense_type": "Taxi",
+    "description": "Business trip taxi ride from L1 Driveway, MBS Sands Convention Center to Blk 11, Austville Residences",
+    "receipt_path": "receipts/event 2 Google.com Mail - [Business] Your Grab E-Receipt.pdf"
+  }
+]

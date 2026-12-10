@@ -1,15 +1,39 @@
-export const dynamic = "force-dynamic";
-export const fetchCache = "force-no-store";
-
 import { webhookCallback } from "grammy";
-import { bot } from "@/lib/bot";
+import { bot } from "../../../lib/bot";
 
-// Export POST handler using grammY's standard HTTP adapter for Next.js App Router
-export const POST = webhookCallback(bot, "std/http");
+export const dynamic = "force-dynamic";
 
-// Optional GET handler for webhook health checking
-export async function GET() {
-  return new Response("NUS Transit Hub Telegram Bot Webhook Active", {
-    status: 200,
-  });
+export async function POST(req: Request) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  if (!token || token === "YOUR_TELEGRAM_BOT_TOKEN_HERE") {
+    return new Response(
+      JSON.stringify({
+        error: "TELEGRAM_BOT_TOKEN is not configured in environment.",
+      }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    );
+  }
+
+  try {
+    const handler = webhookCallback(bot, "std/http");
+    return await handler(req);
+  } catch (err) {
+    console.error("Error executing Telegram webhook handler:", err);
+    return new Response("Internal Server Error", { status: 500 });
+  }
 }
+
+export async function GET() {
+  return new Response(
+    JSON.stringify({
+      status: "online",
+      description: "NUS Campus Transit Bot Webhook Handler",
+      timestamp: new Date().toISOString(),
+    }),
+    {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    }
+  );
+}
+
