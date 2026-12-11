@@ -6,6 +6,7 @@ Self-contained demos, starter packs, utilities, and codelabs for Gemini Enterpri
 
 * [agent_governance_starter_pack](./agent_governance_starter_pack/): Governed agent platform on GEAP with Terraform tiers for Agent Identity, Agent Registry, egress and ingress Agent Gateways (IAP policy V2 and Model Armor), audit logs, Day-2 operations scripts, and an ADK reference agent on Agent Runtime.
 * [agent_services_starter_pack](./agent_services_starter_pack/): ADK sample code for Sessions, Memory Bank, and OpenTelemetry observability on Agent Runtime in `asia-southeast1`. Complements [agent_governance_starter_pack](./agent_governance_starter_pack/).
+* [lumber_mill](./lumber_mill/): Read-only GEAP log stitcher and multi-project telemetry auditor (CLI, Cloud Run Web UI, Log Analytics SQL generator, and `/mcp` server) joining Agent Engine, Agent Gateway, Model Armor, and Agent Identity streams.
 * [agent_auth](./agent_auth/): Agent Identity and Auth Manager demos (three-legged OAuth GitHub consent flow with a Cloud Run client behind Identity-Aware Proxy).
 * [managed_agents_api](./managed_agents_api/): Managed Agents API demo on GEAP: agent lifecycle, a data analyst agent in a managed sandbox with a Cloud Storage mount, sessions, tool overrides, the BigQuery MCP server, a Skill Registry skill, evaluation, and a Go and TypeScript web UI.
 * [gemini_decisions_api](./gemini_decisions_api/): Gemini Decisions API demo: typed yes/no, choice, and score decisions in Python, an evaluation command, and an ADK router agent.

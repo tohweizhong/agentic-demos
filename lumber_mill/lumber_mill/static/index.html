@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumber Mill — GEAP Log Stitcher &amp; Telemetry Auditor</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --pass: #22c55e;
+      --warn: #f59e0b;
+      --fail: #ef4444;
+      --info: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #111827;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .brand span { color: var(--muted); font-size: 0.85rem; }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    main { max-width: 1240px; margin: 20px auto; padding: 0 20px 40px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .metric {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      min-width: 130px;
+    }
+    .metric .k { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+    .metric .v { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-PASS { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .badge-WARN { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .badge-FAIL, .badge-ERROR { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .badge-INFO { background: rgba(96, 165, 250, 0.18); color: #93c5fd; }
+    .stream-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
+    .broken-tag {
+      color: #fbbf24;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      margin: 6px 0 0;
+      color: #cbd5e1;
+    }
+    details summary { cursor: pointer; color: var(--accent); font-size: 0.82rem; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Lumber Mill</h1>
+      <span>GEAP Log Stitcher &amp; Telemetry Auditor</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('audit', this)">Telemetry Auditor</button>
+      <button class="tab-btn" onclick="switchTab('stitch', this)">Trace Stitcher</button>
+      <button class="tab-btn" onclick="switchTab('sql', this)">Log Analytics SQL</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel-audit" class="panel active">
+      <div class="card">
+        <div class="grid">
+          <div style="grid-column: span 2;">
+            <label for="audit-projects">Spoke Project IDs (comma-separated)</label>
+            <input id="audit-projects" placeholder="e.g. spoke-dev-project, spoke-prod-project">
+          </div>
+          <div>
+            <label for="audit-regions">Regions</label>
+            <input id="audit-regions" value="asia-southeast1, us-central1">
+          </div>
+          <div>
+            <button class="primary" onclick="runAudit()">Run Telemetry Audit</button>
+          </div>
+        </div>
+      </div>
+      <div id="audit-output" class="muted">Enter one or more Google Cloud project IDs and run the telemetry audit.</div>
+    </section>
+
+    <section id="panel-stitch" class="panel">
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label for="stitch-project">Project ID</label>
+            <input id="stitch-project" placeholder="e.g. spoke-prod-project">
+          </div>
+          <div>
+            <label for="stitch-trace">Trace ID (optional)</label>
+            <input id="stitch-trace" placeholder="32-char hex or full trace path">
+          </div>
+          <div>
+            <label for="stitch-corr">Model Armor Correlation ID (optional)</label>
+            <input id="stitch-corr" placeholder="client_correlation_id">
+          </div>
+          <div>
+            <label for="stitch-window">Window (minutes)</label>
+            <input id="stitch-window" type="number" value="1440" min="1" max="43200">
+          </div>
+          <div>
+            <button class="primary" onclick="runStitch()">Stitch Request Timeline</button>
+          </div>
+        </div>
+      </div>
+      <div id="stitch-output" class="muted">Query a single trace ID or a project time window across all four GEAP streams.</div>
+    </section>
+
+    <section id="panel-sql" class="panel">
+      <div class="card">
+        <div class="grid">
+          <div>
+            <label for="sql-project">Project ID</label>
+            <input id="sql-project" placeholder="e.g. spoke-prod-project">
+          </div>
+          <div>
+            <label for="sql-table">Log Analytics Table</label>
+            <input id="sql-table" value="_Default._AllLogs">
+          </div>
+          <div>
+            <label for="sql-trace">Trace ID (optional)</label>
+            <input id="sql-trace" placeholder="Optional trace ID">
+          </div>
+          <div>
+            <button class="primary" onclick="runSql()">Generate BigQuery SQL</button>
+          </div>
+        </div>
+      </div>
+      <div id="sql-output"></div>
+    </section>
+  </main>
+
+  <script>
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("panel-" + name).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    async function runAudit() {
+      const out = document.getElementById("audit-output");
+      const projects = document.getElementById("audit-projects").value.split(",").map(s => s.trim()).filter(Boolean);
+      const regions = document.getElementById("audit-regions").value.split(",").map(s => s.trim()).filter(Boolean);
+      if (!projects.length) { out.textContent = "Enter at least one project ID."; return; }
+      out.textContent = "Auditing telemetry configuration...";
+      try {
+        const res = await fetch("/api/audit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ project_ids: projects, regions })
+        });
+        const data = await res.json();
+        if (!res.ok) { out.textContent = "Error: " + (data.detail || res.status); return; }
+        renderAudit(data, out);
+      } catch (e) {
+        out.textContent = "Request failed: " + e;
+      }
+    }
+
+    function renderAudit(data, out) {
+      let html = `<div class="muted" style="margin-bottom:10px;">Audited at ${esc(data.audited_at_utc)}</div>`;
+      for (const proj of data.projects || []) {
+        html += `<div class="card">
+          <h3 style="margin:0 0 10px;">${esc(proj.project_id)}</h3>
+          <div class="summary-strip">
+            <div class="metric"><div class="k">Pass</div><div class="v" style="color:var(--pass)">${proj.pass_count}</div></div>
+            <div class="metric"><div class="k">Warn</div><div class="v" style="color:var(--warn)">${proj.warn_count}</div></div>
+            <div class="metric"><div class="k">Fail</div><div class="v" style="color:var(--fail)">${proj.fail_count}</div></div>
+            <div class="metric"><div class="k">Info</div><div class="v" style="color:var(--info)">${proj.info_count}</div></div>
+          </div>
+          <table>
+            <thead><tr><th>Status</th><th>Pillar</th><th>Check</th><th>Observed &amp; Fix</th></tr></thead>
+            <tbody>`;
+        for (const c of proj.checks || []) {
+          let fixes = "";
+          if (c.gcloud_fix || c.terraform_fix) {
+            fixes += `<details style="margin-top:6px;"><summary>View remediation commands</summary>`;
+            if (c.gcloud_fix) fixes += `<pre>${esc(c.gcloud_fix)}</pre>`;
+            if (c.terraform_fix) fixes += `<pre>${esc(c.terraform_fix)}</pre>`;
+            fixes += `</details>`;
+          }
+          html += `<tr>
+            <td><span class="badge badge-${esc(c.status)}">${esc(c.status)}</span></td>
+            <td>${esc(c.pillar)}</td>
+            <td><strong>${esc(c.title)}</strong></td>
+            <td><div>${esc(c.observed)}</div><div class="muted" style="margin-top:3px;">${esc(c.recommendation)}</div>${fixes}</td>
+          </tr>`;
+        }
+        html += `</tbody></table></div>`;
+      }
+      out.innerHTML = html;
+    }
+
+    async function runStitch() {
+      const out = document.getElementById("stitch-output");
+      const project_id = document.getElementById("stitch-project").value.trim();
+      const trace_id = document.getElementById("stitch-trace").value.trim() || null;
+      const correlation_id = document.getElementById("stitch-corr").value.trim() || null;
+      const window_minutes = parseInt(document.getElementById("stitch-window").value || "60", 10);
+      if (!project_id) { out.textContent = "Enter a project ID."; return; }
+      out.textContent = "Querying four Cloud Logging streams and Cloud Trace...";
+      try {
+        const res = await fetch("/api/stitch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ project_id, trace_id, correlation_id, window_minutes })
+        });
+        const data = await res.json();
+        if (!res.ok) { out.textContent = "Error: " + (data.detail || res.status); return; }
+        renderStitch(data, out);
+      } catch (e) {
+        out.textContent = "Request failed: " + e;
+      }
+    }
+
+    function renderStitch(data, out, activeStream = "all") {
+      window._lastStitch = data;
+      const s = data.summary;
+      const allEvents = data.events || [];
+      const shown = activeStream === "all" ? allEvents : allEvents.filter(e => e.stream === activeStream);
+      const streamCounts = {};
+      for (const e of allEvents) streamCounts[e.stream] = (streamCounts[e.stream] || 0) + 1;
+      let pills = `<button class="secondary" style="margin-right:6px;${activeStream==='all'?'border-color:var(--accent);color:var(--accent);':''}" onclick="renderStitch(window._lastStitch, document.getElementById('stitch-output'), 'all')">All (${allEvents.length})</button>`;
+      for (const st of Object.keys(streamCounts).sort()) {
+        const activeStyle = activeStream === st ? 'border-color:var(--accent);color:var(--accent);' : '';
+        pills += `<button class="secondary" style="margin-right:6px;${activeStyle}" onclick="renderStitch(window._lastStitch, document.getElementById('stitch-output'), '${esc(st)}')">${esc(st)} (${streamCounts[st]})</button>`;
+      }
+      let html = `<div class="card">
+        <div class="summary-strip">
+          <div class="metric"><div class="k">Total Events</div><div class="v">${s.total_events}</div></div>
+          <div class="metric"><div class="k">Streams Seen</div><div class="v">${(s.streams_seen || []).length}</div></div>
+          <div class="metric"><div class="k">Broken Trace Links</div><div class="v" style="color:${s.broken_trace_links ? 'var(--warn)' : 'var(--pass)'}">${s.broken_trace_links}</div></div>
+          <div class="metric"><div class="k">Errors</div><div class="v" style="color:${(s.errors || []).length ? 'var(--fail)' : 'var(--pass)'}">${(s.errors || []).length}</div></div>
+        </div>
+        <div class="muted" style="margin-bottom:8px;">Identities: ${esc((s.identity_findings || []).join("; ") || "None observed")}</div>
+        <div>${pills}</div>
+      </div>`;
+      if ((data.warnings || []).length) {
+        html += `<div class="card" style="border-color:var(--warn);"><strong>Warnings:</strong> ${esc(data.warnings.join(" | "))}</div>`;
+      }
+      html += `<div class="card"><table><thead><tr><th>Timestamp</th><th>Stream</th><th>Component</th><th>Summary</th><th>Verdict / Identity</th></tr></thead><tbody>`;
+      for (const ev of shown) {
+        const meta = [ev.verdict, ev.enforcement_mode, ev.effective_identity].filter(Boolean).join(" | ");
+        const broken = ev.broken_trace_link ? `<span class="broken-tag">BROKEN TRACE LINK</span>` : "";
+        const lat = ev.latency_ms !== null && ev.latency_ms !== undefined ? ` <span class="muted">(${ev.latency_ms} ms)</span>` : "";
+        html += `<tr>
+          <td><code>${esc(ev.timestamp)}</code></td>
+          <td><span class="stream-pill">${esc(ev.stream)}</span></td>
+          <td>${esc(ev.component)}</td>
+          <td>${esc(ev.summary)}${lat}${broken}</td>
+          <td>${esc(meta || "-")}</td>
+        </tr>`;
+      }
+      if (!shown.length) {
+        html += `<tr><td colspan="5" class="muted">No matching GEAP events found in this view.</td></tr>`;
+      }
+      html += `</tbody></table>
+        <details style="margin-top:12px;"><summary>Equivalent Cloud Logging Filter &amp; Log Analytics SQL</summary>
+          <pre>${esc(data.log_filter_used)}</pre>
+          <pre>${esc(data.log_analytics_sql)}</pre>
+        </details>
+      </div>`;
+      out.innerHTML = html;
+    }
+
+    async function runSql() {
+      const out = document.getElementById("sql-output");
+      const project_id = document.getElementById("sql-project").value.trim();
+      const dataset_table = document.getElementById("sql-table").value.trim() || "_Default._AllLogs";
+      const trace_id = document.getElementById("sql-trace").value.trim() || null;
+      if (!project_id) { out.innerHTML = `<div class="muted">Enter a project ID.</div>`; return; }
+      const res = await fetch("/api/sql", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ project_id, dataset_table, trace_id })
+      });
+      const data = await res.json();
+      out.innerHTML = `<div class="card"><strong>BigQuery Log Analytics Query</strong><pre>${esc(data.sql)}</pre></div>`;
+    }
+
+    (function initFromQuery() {
+      const q = new URLSearchParams(window.location.search);
+      const tab = q.get("tab");
+      if (tab && document.getElementById("panel-" + tab)) {
+        const btn = Array.from(document.querySelectorAll(".tab-btn")).find(b => b.getAttribute("onclick").includes("'" + tab + "'"));
+        if (btn) switchTab(tab, btn);
+      }
+      if (q.get("projects")) {
+        document.getElementById("audit-projects").value = q.get("projects");
+        if (tab === "audit" || !tab) runAudit();
+      }
+      if (q.get("project")) {
+        document.getElementById("stitch-project").value = q.get("project");
+        document.getElementById("sql-project").value = q.get("project");
+        if (q.get("trace_id")) {
+          document.getElementById("stitch-trace").value = q.get("trace_id");
+          document.getElementById("sql-trace").value = q.get("trace_id");
+        }
+        if (q.get("window")) document.getElementById("stitch-window").value = q.get("window");
+        if (tab === "stitch") runStitch();
+        if (tab === "sql") runSql();
+      }
+    })();
+  </script>
+</body>
+</html>
