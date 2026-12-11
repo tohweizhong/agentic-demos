@@ -1,0 +1,5 @@
+scenario_id,scenario_name,nim_shock_bps,volume_shock_pct,opex_shock_pct,fx_usd_sgd_shock_pct,description
+BASE_2027,FY2027 Base Case,0.0,3.0,2.0,0.0,Approved FY2027 baseline with steady rates and 3 percent earning-asset growth.
+NIM_SHOCK_MINUS_50BPS,Rate Cut Shock (-50 bps NIM),-50.0,0.0,0.0,0.0,Parallel 50 bps compression in net interest margin across all business units.
+VOLUME_UPSIDE_PLUS_8PCT,Loan Growth Upside (+8 pct Volume),0.0,8.0,3.0,0.0,Higher regional loan demand with modest variable opex expansion.
+FX_SHOCK_SGD_PLUS_5PCT,SGD Appreciation Shock (+5 pct),-15.0,-2.0,1.5,5.0,Stronger SGD raises local-currency opex and compresses regional spreads.

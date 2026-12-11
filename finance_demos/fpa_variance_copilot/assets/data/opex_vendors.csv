@@ -1,0 +1,961 @@
+month,quarter,fiscal_year,business_unit,cost_center,account_name,vendor_name,actual_usd,budget_usd,forecast_usd,variance_usd,variance_note
+2025-01-01,Q1 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2672681.36,2651469.6,2664726.95,21211.76,Within budget tolerance
+2025-01-01,Q1 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,741867.6,747850.4,751589.65,-5982.8,Within budget tolerance
+2025-01-01,Q1 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,803719.22,797340.5,801327.2,6378.72,Within budget tolerance
+2025-01-01,Q1 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,359528.08,362427.5,364239.64,-2899.42,Within budget tolerance
+2025-01-01,Q1 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,288782.23,289942.0,291391.71,-1159.77,Within budget tolerance
+2025-01-01,Q1 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,235824.83,233953.2,235122.97,1871.63,Within budget tolerance
+2025-01-01,Q1 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,283655.26,285942.8,287372.51,-2287.54,Within budget tolerance
+2025-01-01,Q1 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,448470.29,444911.0,447135.55,3559.29,Within budget tolerance
+2025-01-01,Q1 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,264811.03,266946.6,268281.33,-2135.57,Within budget tolerance
+2025-01-01,Q1 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,177252.54,177964.4,178854.22,-711.86,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2270593.79,2261547.6,2272855.34,9046.19,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,642975.38,637872.4,641061.76,5102.98,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,745320.91,742351.5,746063.26,2969.41,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,340131.96,337432.5,339119.66,2699.46,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,267786.43,269946.0,271295.73,-2159.57,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,289094.17,287942.4,289382.11,1151.77,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,354745.04,351929.6,353689.25,2815.44,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,461747.63,459908.0,462207.54,1839.63,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,278152.36,275944.8,277324.52,2207.56,Within budget tolerance
+2025-01-01,Q1 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,182491.49,183963.2,184883.02,-1471.71,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2027594.4,2027594.4,2037732.37,0.0,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,574173.14,571885.6,574745.03,2287.54,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,483903.2,483903.2,486322.72,0.0,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,220835.82,219956.0,221055.78,879.82,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,177372.52,175964.8,176844.62,1407.72,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,215956.8,215956.8,217036.58,0.0,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,265002.99,263947.2,265266.94,1055.79,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,304939.0,304939.0,306463.69,0.0,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,183695.25,182963.4,183878.22,731.85,Within budget tolerance
+2025-01-01,Q1 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,122951.4,121975.6,122585.48,975.8,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,978704.22,974805.0,979679.02,3899.22,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,277144.56,274945.0,276319.72,2199.56,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,408546.27,406918.6,408953.19,1627.67,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,186442.7,184963.0,185887.81,1479.7,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,146786.64,147970.4,148710.25,-1183.76,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,140029.99,139472.1,140169.46,557.89,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,171829.63,170465.9,171318.23,1363.73,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,230873.82,229954.0,231103.77,919.82,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,139076.18,137972.4,138662.26,1103.78,Within budget tolerance
+2025-01-01,Q1 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,91245.75,91981.6,92441.51,-735.85,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2641043.01,2662341.74,2675653.45,-21298.73,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,747913.23,750916.9,754671.48,-3003.67,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,794205.05,800609.93,804612.98,-6404.88,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,362457.95,363913.6,365733.17,-1455.65,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,291130.88,291130.88,292586.53,0.0,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,233033.21,234912.51,236087.07,-1879.3,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,285966.82,287115.28,288550.86,-1148.46,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,443161.44,446735.32,448969.0,-3573.88,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,266969.03,268041.19,269381.4,-1072.16,Within budget tolerance
+2025-02-01,Q1 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,178694.13,178694.13,179587.6,0.0,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2288987.47,2270820.9,2282175.0,18166.57,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,635364.04,640487.94,643690.38,-5123.9,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,751358.61,745395.45,749122.43,5963.16,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,336105.58,338816.11,340510.19,-2710.53,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,269968.68,271052.89,272408.15,-1084.21,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,291436.06,289123.08,290568.7,2312.98,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,350545.68,353372.66,355139.52,-2826.98,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,465488.17,461793.82,464102.79,3694.35,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,274859.68,277076.29,278461.67,-2216.61,Within budget tolerance
+2025-02-01,Q1 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,183978.66,184717.53,185641.12,-738.87,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2044052.02,2035908.39,2046087.93,8143.63,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,578824.41,574230.57,577101.72,4593.84,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,487830.96,485887.41,488316.85,1943.55,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,222624.77,220857.91,221962.2,1766.86,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,175272.84,176686.33,177569.76,-1413.49,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,217709.68,216842.31,217926.52,867.37,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,267149.74,265029.5,266354.65,2120.24,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,307414.14,306189.38,307720.33,1224.76,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,185183.34,183713.63,184632.2,1469.71,Within budget tolerance
+2025-02-01,Q1 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,121495.94,122475.75,123088.13,-979.81,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,986632.53,978802.11,983696.12,7830.42,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,273863.81,276072.39,277452.75,-2208.58,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,411855.84,408587.14,410630.08,3268.7,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,184235.65,185721.42,186650.03,-1485.77,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,147982.83,148577.14,149320.03,-594.31,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,141164.35,140044.0,140744.22,1120.35,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,169795.56,171164.88,172020.7,-1369.32,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,232744.09,230896.91,232051.39,1847.18,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,137429.84,138538.15,139230.84,-1108.31,Within budget tolerance
+2025-02-01,Q1 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,91989.32,92358.76,92820.55,-369.44,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2662523.14,2673216.0,2686582.08,-10692.86,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,753984.0,753984.0,757753.92,0.0,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,800664.48,803880.0,807899.4,-3215.52,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,365400.0,365400.0,367227.0,0.0,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,293489.28,292320.0,293781.6,1169.28,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,234928.51,235872.0,237051.36,-943.49,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,288288.0,288288.0,289729.44,0.0,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,446765.76,448560.0,450802.8,-1794.24,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,269136.0,269136.0,270481.68,0.0,Within budget tolerance
+2025-03-01,Q1 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,180141.7,179424.0,180321.12,717.7,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2261855.23,2280096.0,2291496.48,-18240.77,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,640531.58,643104.0,646319.52,-2572.42,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,742452.48,748440.0,752182.2,-5987.52,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,338839.2,340200.0,341901.0,-1360.8,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,272160.0,272160.0,273520.8,0.0,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,287981.57,290304.0,291755.52,-2322.43,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,353396.74,354816.0,356590.08,-1419.26,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,459970.56,463680.0,465998.4,-3709.44,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,277095.17,278208.0,279599.04,-1112.83,Within budget tolerance
+2025-03-01,Q1 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,185472.0,185472.0,186399.36,0.0,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2060577.79,2044224.0,2054445.12,16353.79,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,571963.39,576576.0,579458.88,-4612.61,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,491774.98,487872.0,490311.36,3902.98,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,219985.92,221760.0,222868.8,-1774.08,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,176698.37,177408.0,178295.04,-709.63,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,219469.82,217728.0,218816.64,1741.82,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,263983.1,266112.0,267442.56,-2128.9,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,309899.52,307440.0,308977.2,2459.52,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,182988.29,184464.0,185386.32,-1475.71,Within budget tolerance
+2025-03-01,Q1 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,122484.1,122976.0,123590.88,-491.9,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,974937.6,982800.0,987714.0,-7862.4,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,276091.2,277200.0,278586.0,-1108.8,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,406973.95,410256.0,412307.28,-3282.05,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,185734.08,186480.0,187412.4,-745.92,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,149184.0,149184.0,149929.92,0.0,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,139491.07,140616.0,141319.08,-1124.93,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,171176.54,171864.0,172723.32,-687.46,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,229985.28,231840.0,232999.2,-1854.72,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,138547.58,139104.0,139799.52,-556.42,Within budget tolerance
+2025-03-01,Q1 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,92736.0,92736.0,93199.68,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2683824.0,2683824.0,2697243.12,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,760003.9,756976.0,760760.88,3027.9,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,807070.0,807070.0,811105.35,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,368317.4,366850.0,368684.25,1467.4,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,295827.84,293480.0,294947.4,2347.84,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,236808.0,236808.0,237992.04,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,290589.73,289432.0,290879.16,1157.73,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,450340.0,450340.0,452591.7,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,271284.82,270204.0,271555.02,1080.82,Within budget tolerance
+2025-04-01,Q2 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,181577.09,180136.0,181036.68,1441.09,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2279987.42,2289144.0,2300589.72,-9156.58,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,645656.0,645656.0,648884.28,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,748404.36,751410.0,755167.05,-3005.64,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,341550.0,341550.0,343257.75,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,274332.96,273240.0,274606.2,1092.96,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,290290.18,291456.0,292913.28,-1165.82,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,356224.0,356224.0,358005.12,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,463657.92,465520.0,467847.6,-1862.08,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,279312.0,279312.0,280708.56,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,186952.83,186208.0,187139.04,744.83,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2035917.31,2052336.0,2062597.68,-16418.69,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,576548.54,578864.0,581758.32,-2315.46,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,485889.54,489808.0,492257.04,-3918.46,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,221749.44,222640.0,223753.2,-890.56,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,178112.0,178112.0,179002.56,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,216843.26,218592.0,219684.96,-1748.74,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,266099.33,267168.0,268503.84,-1068.67,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,306190.72,308660.0,310203.3,-2469.28,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,184455.22,185196.0,186121.98,-740.78,Within budget tolerance
+2025-04-01,Q2 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,123464.0,123464.0,124081.32,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,982753.2,986700.0,991633.5,-3946.8,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,278300.0,278300.0,279691.5,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,410236.46,411884.0,413943.42,-1647.54,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,187220.0,187220.0,188156.1,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,150375.1,149776.0,150524.88,599.1,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,140609.3,141174.0,141879.87,-564.7,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,172546.0,172546.0,173408.73,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,231828.96,232760.0,233923.8,-931.04,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,139656.0,139656.0,140354.28,0.0,Within budget tolerance
+2025-04-01,Q2 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,93476.42,93104.0,93569.52,372.42,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2705480.25,2694701.44,2708174.95,10778.81,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,766124.35,760044.0,763844.22,6080.35,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,813582.39,810341.03,814392.74,3241.36,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,371283.52,368336.83,370178.51,2946.69,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,292312.1,294669.46,296142.81,-2357.36,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,238718.84,237767.77,238956.61,951.07,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,292929.9,290605.06,292058.09,2324.84,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,453973.87,452165.21,454426.04,1808.66,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,273469.52,271299.13,272655.63,2170.39,Within budget tolerance
+2025-05-01,Q2 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,179419.15,180866.08,181770.41,-1446.93,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2298421.82,2298421.82,2309913.93,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,650865.91,648272.82,651514.18,2593.09,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,754455.44,754455.44,758227.72,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,344306.03,342934.29,344648.96,1371.74,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,276542.21,274347.43,275719.17,2194.78,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,292637.26,292637.26,294100.45,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,359098.43,357667.76,359456.1,1430.67,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,467406.73,467406.73,469743.76,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,281565.82,280444.04,281846.26,1121.78,Within budget tolerance
+2025-05-01,Q2 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,188458.39,186962.69,187897.5,1495.7,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2052411.42,2060654.04,2070957.31,-8242.62,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,581210.12,581210.12,584116.17,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,489826.01,491793.18,494252.15,-1967.17,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,223542.35,223542.35,224660.06,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,179549.22,178833.88,179728.05,715.34,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,218600.04,219477.95,220575.34,-877.91,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,268250.82,268250.82,269592.07,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,308671.35,309910.99,311460.54,-1239.64,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,185946.59,185946.59,186876.32,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,124460.26,123964.4,124584.22,495.86,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,990699.06,990699.06,995652.56,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,280545.65,279427.94,280825.08,1117.71,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,413553.35,413553.35,415621.12,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,188730.72,187978.8,188918.69,751.92,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,151586.1,150383.04,151134.96,1203.06,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,141746.18,141746.18,142454.91,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,173938.31,173245.33,174111.56,692.98,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,233703.37,233703.37,234871.89,0.0,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,140782.91,140222.02,140923.13,560.89,Within budget tolerance
+2025-05-01,Q2 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,94229.2,93481.35,93948.76,747.85,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2726952.98,2705310.5,2718837.05,21642.48,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,756932.01,763036.3,766851.48,-6104.29,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,820039.59,813531.34,817599.0,6508.25,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,366828.67,369786.97,371635.9,-2958.3,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,294646.26,295829.58,297308.73,-1183.32,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,240613.5,238703.87,239897.39,1909.63,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,289415.18,291749.17,293207.92,-2333.99,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,457576.95,453945.39,456215.12,3631.56,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,270188.29,272367.23,273729.07,-2178.94,Within budget tolerance
+2025-06-01,Q2 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,180851.85,181578.16,182486.05,-726.31,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2316700.6,2307470.72,2319008.07,9229.88,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,656031.68,650825.08,654079.21,5206.6,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,760455.43,757425.73,761212.86,3029.7,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,347038.7,344284.42,346005.84,2754.28,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,273224.12,275427.54,276804.68,-2203.42,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,294964.54,293789.38,295258.33,1175.16,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,361948.51,359075.9,360871.28,2872.61,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,471123.91,469246.92,471593.15,1876.99,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,283800.54,281548.15,282955.89,2252.39,Within budget tolerance
+2025-06-01,Q2 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,186197.18,187698.77,188637.26,-1501.59,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2068766.86,2068766.86,2079110.69,0.0,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,585832.33,583498.34,586415.83,2333.99,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,493729.37,493729.37,496198.02,0.0,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,225320.13,224422.44,225544.55,897.69,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,180974.25,179537.95,180435.64,1436.3,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,220342.03,220342.03,221443.74,0.0,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,270384.16,269306.93,270653.46,1077.23,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,311131.11,311131.11,312686.77,0.0,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,187425.38,186678.67,187612.06,746.71,Within budget tolerance
+2025-06-01,Q2 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,125448.06,124452.44,125074.7,995.62,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,998577.85,994599.45,999572.45,3978.4,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,282772.27,280528.05,281930.69,2244.22,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,416842.24,415181.51,417257.42,1660.73,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,190228.62,188718.87,189662.46,1509.75,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,149767.3,150975.1,151729.98,-1207.8,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,142873.45,142304.23,143015.75,569.22,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,175318.81,173927.39,174797.03,1391.42,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,235561.95,234623.46,235796.58,938.49,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,141900.27,140774.08,141477.95,1126.19,Within budget tolerance
+2025-06-01,Q2 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,93098.58,93849.38,94318.63,-750.8,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2693922.82,2715648.0,2729226.24,-21725.18,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,762888.19,765952.0,769781.76,-3063.81,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,810106.88,816640.0,820723.2,-6533.12,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,369715.2,371200.0,373056.0,-1484.8,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,296960.0,296960.0,298444.8,0.0,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,237699.07,239616.0,240814.08,-1916.93,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,291692.54,292864.0,294328.32,-1171.46,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,452034.56,455680.0,457958.4,-3645.44,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,272314.37,273408.0,274775.04,-1093.63,Within budget tolerance
+2025-07-01,Q3 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,182272.0,182272.0,183183.36,0.0,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2334818.3,2316288.0,2327869.44,18530.3,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,648085.5,653312.0,656578.56,-5226.5,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,766402.56,760320.0,764121.6,6082.56,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,342835.2,345600.0,347328.0,-2764.8,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,275374.08,276480.0,277862.4,-1105.92,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,297271.3,294912.0,296386.56,2359.3,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,357564.42,360448.0,362250.24,-2883.58,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,474808.32,471040.0,473395.2,3768.32,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,280363.01,282624.0,284037.12,-2260.99,Within budget tolerance
+2025-07-01,Q3 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,187662.34,188416.0,189358.08,-753.66,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2084978.69,2076672.0,2087055.36,8306.69,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,590413.82,585728.0,588656.64,4685.82,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,497598.46,495616.0,498094.08,1982.46,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,227082.24,225280.0,226406.4,1802.24,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,178782.21,180224.0,181125.12,-1441.79,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,222068.74,221184.0,222289.92,884.74,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,272498.69,270336.0,271687.68,2162.69,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,313569.28,312320.0,313881.6,1249.28,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,188891.14,187392.0,188328.96,1499.14,Within budget tolerance
+2025-07-01,Q3 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,123928.58,124928.0,125552.64,-999.42,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,1006387.2,998400.0,1003392.0,7987.2,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,279347.2,281600.0,283008.0,-2252.8,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,420102.14,416768.0,418851.84,3334.14,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,187924.48,189440.0,190387.2,-1515.52,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,150945.79,151552.0,152309.76,-606.21,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,143990.78,142848.0,143562.24,1142.78,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,173195.26,174592.0,175464.96,-1396.74,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,237404.16,235520.0,236697.6,1884.16,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,140181.5,141312.0,142018.56,-1130.5,Within budget tolerance
+2025-07-01,Q3 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,93831.17,94208.0,94679.04,-376.83,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2715350.98,2726256.0,2739887.28,-10905.02,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,768944.0,768944.0,772788.72,0.0,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,816550.68,819830.0,823929.15,-3279.32,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,372650.0,372650.0,374513.25,0.0,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,299312.48,298120.0,299610.6,1192.48,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,239589.79,240552.0,241754.76,-962.21,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,294008.0,294008.0,295478.04,0.0,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,455630.16,457460.0,459747.3,-1829.84,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,274476.0,274476.0,275848.38,0.0,Within budget tolerance
+2025-08-01,Q3 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,183715.94,182984.0,183898.92,731.94,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2306733.31,2325336.0,2336962.68,-18602.69,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,653240.54,655864.0,659143.32,-2623.46,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,757183.68,763290.0,767106.45,-6106.32,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,345562.2,346950.0,348684.75,-1387.8,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,277560.0,277560.0,278947.8,0.0,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,293695.49,296064.0,297544.32,-2368.51,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,360408.58,361856.0,363665.28,-1447.42,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,469096.96,472880.0,475244.4,-3783.04,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,282593.09,283728.0,285146.64,-1134.91,Within budget tolerance
+2025-08-01,Q3 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,189152.0,189152.0,190097.76,0.0,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2101462.27,2084784.0,2095207.92,16678.27,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,583311.87,588016.0,590956.08,-4704.13,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,501532.42,497552.0,500039.76,3980.42,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,224350.72,226160.0,227290.8,-1809.28,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,180204.29,180928.0,181832.64,-723.71,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,223824.38,222048.0,223158.24,1776.38,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,269220.86,271392.0,272748.96,-2171.14,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,316048.32,313540.0,315107.7,2508.32,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,186619.01,188124.0,189064.62,-1504.99,Within budget tolerance
+2025-08-01,Q3 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,124914.34,125416.0,126043.08,-501.66,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,994281.6,1002300.0,1007311.5,-8018.4,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,281569.2,282700.0,284113.5,-1130.8,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,415048.83,418396.0,420487.98,-3347.17,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,189419.28,190180.0,191130.9,-760.72,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,152144.0,152144.0,152904.72,0.0,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,142258.75,143406.0,144123.03,-1147.25,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,174572.9,175274.0,176150.37,-701.1,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,234548.48,236440.0,237622.2,-1891.52,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,141296.54,141864.0,142573.32,-567.46,Within budget tolerance
+2025-08-01,Q3 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,94576.0,94576.0,95048.88,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2737137.69,2737137.69,2750823.38,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,775101.24,772013.19,775873.26,3088.05,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,823102.3,823102.3,827217.81,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,375633.96,374137.41,376008.1,1496.55,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,301704.41,299309.93,300806.48,2394.48,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,241512.15,241512.15,242719.71,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,296362.24,295181.51,296657.42,1180.73,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,459285.92,459285.92,461582.35,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,276673.84,275571.55,276949.41,1102.29,Within budget tolerance
+2025-09-01,Q3 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,185184.08,183714.37,184632.94,1469.71,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2325278.97,2334617.44,2346290.53,-9338.47,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,658481.84,658481.84,661774.25,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,763271.28,766336.63,770168.31,-3065.35,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,348334.83,348334.83,350076.5,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,279782.53,278667.86,280061.2,1114.67,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,296056.74,297245.72,298731.95,-1188.98,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,363300.33,363300.33,365116.83,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,472868.4,474767.47,477141.31,-1899.07,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,284860.48,284860.48,286284.78,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,190666.62,189906.99,190856.52,759.63,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2076360.45,2093105.29,2103570.82,-16744.84,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,588001.58,590363.03,593314.85,-2361.45,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,495541.65,499537.95,502035.64,-3996.3,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,226154.45,227062.7,228198.01,-908.25,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,181650.16,181650.16,182558.41,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,221150.82,222934.29,224048.96,-1783.47,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,271385.35,272475.25,273837.63,-1089.9,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,312273.14,314791.47,316365.43,-2518.33,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,188119.38,188874.88,189819.25,-755.5,Within budget tolerance
+2025-09-01,Q3 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,125916.59,125916.59,126546.17,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,1002275.42,1006300.62,1011332.12,-4025.2,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,283828.38,283828.38,285247.52,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,418385.74,420066.0,422166.33,-1680.26,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,190939.09,190939.09,191893.79,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,153362.28,152751.27,153515.03,611.01,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,143402.49,143978.4,144698.29,-575.91,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,175973.59,175973.59,176853.46,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,236434.2,237383.73,238570.65,-949.53,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,142430.24,142430.24,143142.39,0.0,Within budget tolerance
+2025-09-01,Q3 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,95333.3,94953.49,95428.26,379.81,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2759013.58,2748021.49,2761761.6,10992.09,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,781283.65,775082.99,778958.4,6200.66,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,829680.74,826375.24,830507.12,3305.5,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,378630.11,375625.11,377503.24,3005.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,298096.09,300500.09,302002.59,-2404.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,243442.37,242472.48,243684.84,969.89,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,298726.1,296355.26,297837.04,2370.84,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,462956.66,461112.21,463417.77,1844.45,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,278880.66,276667.32,278050.66,2213.34,Within budget tolerance
+2025-10-01,Q4 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,182969.32,184444.88,185367.1,-1475.56,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2343900.69,2343900.69,2355620.19,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,663744.59,661100.19,664405.69,2644.4,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,769383.85,769383.85,773230.77,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,351118.81,349719.93,351468.53,1398.88,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,282014.15,279775.94,281174.82,2238.21,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,298427.67,298427.67,299919.81,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,366203.92,364744.94,366568.66,1458.98,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,476655.31,476655.31,479038.59,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,287137.16,285993.19,287423.16,1143.97,Within budget tolerance
+2025-10-01,Q4 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,192187.42,190662.12,191615.43,1525.3,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2093022.49,2101428.2,2111935.34,-8405.71,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,592710.52,592710.52,595674.07,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,499518.19,501524.29,504031.91,-2006.1,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,227965.58,227965.58,229105.41,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,183101.96,182372.47,183284.33,729.49,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,222925.48,223820.76,224939.86,-895.28,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,273558.7,273558.7,274926.49,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,314779.03,316043.2,317623.42,-1264.17,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,189625.92,189625.92,190574.05,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,126922.95,126417.28,127049.37,505.67,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,1010302.02,1010302.02,1015353.53,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,286096.81,284956.98,286381.76,1139.83,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,421736.33,421736.33,423845.01,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,192465.12,191698.33,192656.82,766.79,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,154585.54,153358.67,154125.46,1226.87,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,144550.9,144550.9,145273.65,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,177380.02,176673.33,177556.7,706.69,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,238327.65,238327.65,239519.29,0.0,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,143568.58,142996.59,143711.57,571.99,Within budget tolerance
+2025-10-01,Q4 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,96093.71,95331.06,95807.72,762.65,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2780978.68,2758907.42,2772701.96,22071.26,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,771928.15,778153.38,782044.15,-6225.23,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,836286.01,829648.82,833797.06,6637.19,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,374096.2,377113.1,378998.67,-3016.9,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,300483.72,301690.48,303198.93,-1206.76,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,245380.47,243433.01,244650.18,1947.46,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,295149.0,297529.23,299016.88,-2380.23,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,466642.35,462938.84,465253.53,3703.51,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,275541.19,277763.3,279152.12,-2222.11,Within budget tolerance
+2025-11-01,Q4 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,184434.84,185175.54,186101.42,-740.7,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2362598.48,2353185.74,2364951.67,9412.74,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,669028.81,663719.06,667037.66,5309.75,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,775521.39,772431.66,776293.82,3089.73,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,353914.14,351105.3,352860.83,2808.84,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,278637.17,280884.24,282288.66,-2247.07,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,300808.3,299609.86,301107.91,1198.44,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,369119.34,366189.82,368020.77,2929.52,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,480457.69,478543.52,480936.24,1914.17,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,289423.12,287126.11,288561.74,2297.01,Within budget tolerance
+2025-11-01,Q4 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,189886.07,191417.41,192374.5,-1531.34,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2109752.74,2109752.74,2120301.5,0.0,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,597438.69,595058.46,598033.75,2380.23,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,503511.01,503511.01,506028.57,0.0,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,229784.11,228868.64,230012.98,915.47,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,184559.67,183094.91,184010.38,1464.76,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,224707.39,224707.39,225830.93,0.0,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,275740.94,274642.37,276015.58,1098.57,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,317295.16,317295.16,318881.64,0.0,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,191138.61,190377.1,191328.99,761.51,Within budget tolerance
+2025-11-01,Q4 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,127933.4,126918.06,127552.65,1015.34,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,1018361.42,1014304.2,1019375.72,4057.22,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,288374.49,286085.8,287516.23,2288.69,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,425100.61,423406.98,425524.01,1693.63,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,193997.38,192457.72,193420.01,1539.66,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,152734.45,153966.18,154736.01,-1231.73,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,145704.01,145123.52,145849.14,580.49,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,178792.19,177373.2,178260.07,1418.99,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,240228.85,239271.76,240468.12,957.09,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,144711.56,143563.06,144280.88,1148.5,Within budget tolerance
+2025-11-01,Q4 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,94943.03,95708.7,96187.24,-765.67,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2747637.12,2769795.48,2783644.46,-22158.36,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,778099.46,781224.36,785130.48,-3124.9,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,826259.66,832923.04,837087.66,-6663.38,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,377086.97,378601.38,380494.39,-1514.41,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,302881.1,302881.1,304395.51,0.0,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,242438.57,244393.72,245615.69,-1955.15,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,297508.62,298703.43,300196.95,-1194.81,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,461047.7,464765.83,467089.66,-3718.13,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,277744.06,278859.5,280253.8,-1115.44,Within budget tolerance
+2025-12-01,Q4 2025,2025,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,185906.33,185906.33,186835.86,0.0,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2381372.39,2362472.61,2374284.97,18899.78,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,661007.72,666338.43,669670.12,-5330.71,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,781683.91,775480.07,779357.47,6203.84,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,349671.01,352490.94,354253.39,-2819.93,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,280864.78,281992.75,283402.71,-1127.97,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,303198.61,300792.27,302296.23,2406.34,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,364693.91,367634.99,369473.16,-2941.08,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,484275.55,480432.09,482834.25,3843.46,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,285953.19,288259.26,289700.56,-2306.07,Within budget tolerance
+2025-12-01,Q4 2025,2025,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,191404.15,192172.84,193133.7,-768.69,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2126551.21,2118078.89,2128669.28,8472.32,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,602186.12,597406.87,600393.9,4779.25,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,507520.11,505498.12,508025.61,2021.99,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,231610.04,229771.87,230920.73,1838.17,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,182346.96,183817.5,184736.59,-1470.54,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,226496.58,225594.2,226722.17,902.38,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,277932.06,275726.25,277104.88,2205.81,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,319821.56,318547.37,320140.11,1274.19,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,192657.45,191128.42,192084.06,1529.03,Within budget tolerance
+2025-12-01,Q4 2025,2025,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,126399.6,127418.95,128056.04,-1019.35,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-101,Staff and Compensation,Internal Payroll,1026453.62,1018307.16,1023398.7,8146.46,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,284917.12,287214.84,288650.91,-2297.72,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-201,Technology and Cloud,CloudCore Systems,428478.58,425077.96,427203.35,3400.62,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,191671.52,193217.26,194183.35,-1545.74,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-203,Technology and Cloud,Core Banking Infra,153955.5,154573.8,155346.67,-618.3,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,146861.83,145696.26,146424.74,1165.57,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,176648.61,178073.2,178963.57,-1424.59,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,242137.78,240216.05,241417.13,1921.73,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-402,Vendor and Operations,Global Clearing Network,142976.59,144129.63,144850.28,-1153.04,Within budget tolerance
+2025-12-01,Q4 2025,2025,Treasury,CC-403,Vendor and Operations,Facilities and Admin,95702.07,96086.42,96566.85,-384.35,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2767625.18,2778740.14,2792633.84,-11114.96,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,783747.22,783747.22,787665.96,0.0,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,832270.39,835612.84,839790.9,-3342.45,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,379824.02,379824.02,381723.14,0.0,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,305074.66,303859.22,305378.52,1215.44,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,244202.22,245182.95,246408.86,-980.73,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,299668.06,299668.06,301166.4,0.0,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,464401.66,466266.73,468598.06,-1865.07,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,279760.04,279760.04,281158.84,0.0,Within budget tolerance
+2026-01-01,Q1 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,187252.72,186506.69,187439.22,746.03,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2351141.06,2370101.88,2381952.39,-18960.82,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,665816.32,668490.28,671832.73,-2673.96,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,771760.5,777984.37,781874.29,-6223.87,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,352214.74,353629.26,355397.41,-1414.52,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,282903.41,282903.41,284317.93,0.0,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,299349.53,301763.64,303272.46,-2414.11,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,367346.93,368822.22,370666.33,-1475.29,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,478127.72,481983.59,484393.51,-3855.87,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,288033.39,289190.15,290636.1,-1156.76,Within budget tolerance
+2026-01-01,Q1 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,192793.43,192793.43,193757.4,0.0,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2141918.28,2124918.93,2135543.52,16999.35,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,594541.42,599336.11,602332.79,-4794.69,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,511187.59,507130.55,509666.2,4057.04,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,228669.78,230513.89,231666.46,-1844.11,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,183673.47,184411.11,185333.17,-737.64,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,228133.31,226322.73,227454.34,1810.58,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,274403.73,276616.66,277999.74,-2212.93,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,322132.68,319576.07,321173.95,2556.61,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,190211.67,191745.64,192704.37,-1533.97,Within budget tolerance
+2026-01-01,Q1 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,127319.11,127830.43,128469.58,-511.32,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1013422.87,1021595.64,1026703.62,-8172.77,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,286989.79,288142.36,289583.07,-1152.57,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,423039.09,426450.7,428582.95,-3411.61,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,193065.87,193841.23,194810.44,-775.36,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,155072.98,155072.98,155848.34,0.0,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,144997.43,146166.76,146897.59,-1169.33,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,177933.67,178648.26,179541.5,-714.59,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,239063.86,240991.79,242196.75,-1927.93,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,144016.69,144595.07,145318.05,-578.38,Within budget tolerance
+2026-01-01,Q1 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,96396.72,96396.72,96878.7,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2789625.01,2789625.01,2803573.14,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,789964.58,786817.31,790751.4,3147.27,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,838886.1,838886.1,843080.53,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,382837.11,381311.86,383218.42,1525.25,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,307489.89,305049.49,306574.74,2440.4,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,246143.39,246143.39,247374.11,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,302045.29,300841.92,302346.13,1203.37,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,468093.18,468093.18,470433.65,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,281979.33,280855.91,282260.19,1123.42,Within budget tolerance
+2026-02-01,Q1 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,188735.17,187237.27,188173.46,1497.9,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2369868.5,2379386.04,2391282.97,-9517.54,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,671108.88,671108.88,674464.42,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,777907.76,781031.89,784937.05,-3124.13,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,355014.49,355014.49,356789.56,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,285147.65,284011.6,285431.66,1136.05,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,301733.92,302945.7,304460.43,-1211.78,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,370266.97,370266.97,372118.3,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,481936.12,483871.61,486290.97,-1935.49,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,290322.97,290322.97,291774.58,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,194322.83,193548.64,194516.38,774.19,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2116176.71,2133242.65,2143908.86,-17065.94,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,599277.09,601683.83,604692.25,-2406.74,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,505044.14,509117.08,511662.67,-4072.94,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,230491.19,231416.86,232573.94,-925.67,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,185133.48,185133.48,186059.15,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,225391.6,227209.27,228345.32,-1817.67,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,276589.43,277700.23,279088.73,-1110.8,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,318261.29,320827.91,322432.05,-2566.62,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,191726.76,192496.75,193459.23,-769.99,Within budget tolerance
+2026-02-01,Q1 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,128331.17,128331.17,128972.83,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1021495.04,1025597.43,1030725.42,-4102.39,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,289271.07,289271.07,290717.43,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,426408.7,428121.18,430261.79,-1712.48,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,194600.54,194600.54,195573.54,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,156303.15,155680.43,156458.83,622.72,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,146152.37,146739.33,147473.03,-586.96,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,179348.06,179348.06,180244.8,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,240968.06,241935.8,243145.48,-967.74,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,145161.48,145161.48,145887.29,0.0,Within budget tolerance
+2026-02-01,Q1 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,97161.42,96774.32,97258.19,387.1,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2811714.05,2800512.0,2814514.56,11202.05,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,796207.1,789888.0,793837.44,6319.1,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,845528.64,842160.0,846370.8,3368.64,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,385862.4,382800.0,384714.0,3062.4,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,303790.08,306240.0,307771.2,-2449.92,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,248092.42,247104.0,248339.52,988.42,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,304432.13,302016.0,303526.08,2416.13,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,471799.68,469920.0,472269.6,1879.68,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,284207.62,281952.0,283361.76,2255.62,Within budget tolerance
+2026-03-01,Q1 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,186464.26,187968.0,188907.84,-1503.74,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2388672.0,2388672.0,2400615.36,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,676422.91,673728.0,677096.64,2694.91,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,784080.0,784080.0,788000.4,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,357825.6,356400.0,358182.0,1425.6,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,287400.96,285120.0,286545.6,2280.96,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,304128.0,304128.0,305648.64,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,373198.85,371712.0,373570.56,1486.85,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,485760.0,485760.0,488188.8,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,292621.82,291456.0,292913.28,1165.82,Within budget tolerance
+2026-03-01,Q1 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,195858.43,194304.0,195275.52,1554.43,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2133001.73,2141568.0,2152275.84,-8566.27,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,604032.0,604032.0,607052.16,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,509059.58,511104.0,513659.52,-2044.42,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,232320.0,232320.0,233481.6,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,186599.42,185856.0,186785.28,743.42,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,227183.62,228096.0,229236.48,-912.38,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,278784.0,278784.0,280177.92,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,320791.68,322080.0,323690.4,-1288.32,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,193248.0,193248.0,194214.24,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,129347.33,128832.0,129476.16,515.33,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1029600.0,1029600.0,1034748.0,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,291561.6,290400.0,291852.0,1161.6,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,429792.0,429792.0,431940.96,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,196141.44,195360.0,196336.8,781.44,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,157538.3,156288.0,157069.44,1250.3,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,147312.0,147312.0,148048.56,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,180768.19,180048.0,180948.24,720.19,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,242880.0,242880.0,244094.4,0.0,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,146310.91,145728.0,146456.64,582.91,Within budget tolerance
+2026-03-01,Q1 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,97929.22,97152.0,97637.76,777.22,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2833608.96,2811120.0,2825175.6,22488.96,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,786536.96,792880.0,796844.4,-6343.04,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,852112.8,845350.0,849576.75,6762.8,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,381176.0,384250.0,386171.25,-3074.0,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,306170.4,307400.0,308937.0,-1229.6,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,250024.32,248040.0,249280.2,1984.32,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,300734.72,303160.0,304675.8,-2425.28,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,475473.6,471700.0,474058.5,3773.6,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,280755.84,283020.0,284435.1,-2264.16,Within budget tolerance
+2026-04-01,Q2 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,187925.28,188680.0,189623.4,-754.72,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2407310.88,2397720.0,2409708.6,9590.88,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,681690.24,676280.0,679661.4,5410.24,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,790198.2,787050.0,790985.25,3148.2,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,360612.0,357750.0,359538.75,2862.0,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,283910.4,286200.0,287631.0,-2289.6,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,306501.12,305280.0,306806.4,1221.12,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,376104.96,373120.0,374985.6,2984.96,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,489550.4,487600.0,490038.0,1950.4,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,294900.48,292560.0,294022.8,2340.48,Within budget tolerance
+2026-04-01,Q2 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,193479.68,195040.0,196015.2,-1560.32,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2149680.0,2149680.0,2160428.4,0.0,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,608745.28,606320.0,609351.6,2425.28,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,513040.0,513040.0,515605.2,0.0,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,234132.8,233200.0,234366.0,932.8,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,188052.48,186560.0,187492.8,1492.48,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,228960.0,228960.0,230104.8,0.0,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,280959.36,279840.0,281239.2,1119.36,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,323300.0,323300.0,324916.5,0.0,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,194755.92,193980.0,194949.9,775.92,Within budget tolerance
+2026-04-01,Q2 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,130354.56,129320.0,129966.6,1034.56,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1037634.0,1033500.0,1038667.5,4134.0,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,293832.0,291500.0,292957.5,2332.0,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,433145.68,431420.0,433577.1,1725.68,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,197668.8,196100.0,197080.5,1568.8,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,155624.96,156880.0,157664.4,-1255.04,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,148461.48,147870.0,148609.35,591.48,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,182175.84,180730.0,181633.65,1445.84,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,244775.2,243800.0,245019.0,975.2,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,147450.24,146280.0,147011.4,1170.24,Within budget tolerance
+2026-04-01,Q2 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,96739.84,97520.0,98007.6,-780.16,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2799434.09,2822010.17,2836120.22,-22576.08,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,792767.78,795951.59,799931.35,-3183.81,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,841835.85,848624.85,852867.97,-6789.0,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,384195.62,385738.57,387667.26,-1542.95,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,308590.86,308590.86,310133.81,0.0,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,247008.89,249000.9,250245.9,-1992.01,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,303117.09,304334.43,305856.1,-1217.34,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,469739.13,473527.35,475894.99,-3788.22,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,282979.94,284116.41,285536.99,-1136.47,Within budget tolerance
+2026-05-01,Q2 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,189410.94,189410.94,190357.99,0.0,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2426264.75,2407008.68,2419043.72,19256.07,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,673468.68,678899.88,682294.38,-5431.2,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,796419.79,790099.0,794049.49,6320.79,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,356262.82,359135.91,360931.59,-2873.09,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,286159.5,287308.73,288745.27,-1149.23,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,308914.35,306462.65,307994.96,2451.7,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,371568.94,374565.46,376438.29,-2996.52,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,493404.86,489488.95,491936.39,3915.91,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,291343.82,293693.37,295161.84,-2349.55,Within budget tolerance
+2026-05-01,Q2 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,195012.4,195795.58,196774.56,-783.18,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2166639.81,2158007.78,2168797.82,8632.03,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,613538.21,608668.86,611712.2,4869.35,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,517087.61,515027.5,517602.64,2060.11,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,235976.24,234103.41,235273.93,1872.83,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,185784.47,187282.73,188219.14,-1498.26,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,230766.37,229846.98,230996.21,919.39,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,283171.48,280924.09,282328.71,2247.39,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,325850.66,324552.45,326175.21,1298.21,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,196289.32,194731.47,195705.13,1557.85,Within budget tolerance
+2026-05-01,Q2 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,128782.41,129820.98,130470.08,-1038.57,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1045803.77,1037503.74,1042691.26,8300.03,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,290288.23,292629.26,294092.41,-2341.03,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,436556.04,433091.31,435256.77,3464.73,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,195284.8,196859.68,197843.98,-1574.88,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,156857.8,157487.75,158275.19,-629.95,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,149630.38,148442.84,149185.05,1187.54,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,179978.7,181430.14,182337.29,-1451.44,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,246702.43,244744.47,245968.19,1957.96,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,145671.91,146846.68,147580.91,-1174.77,Within budget tolerance
+2026-05-01,Q2 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,97506.2,97897.79,98387.28,-391.59,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2821288.75,2832619.23,2846782.33,-11330.48,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,798943.89,798943.89,802938.61,0.0,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,848407.91,851815.17,856074.25,-3407.26,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,387188.72,387188.72,389124.66,0.0,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,310989.97,309750.97,311299.72,1239.0,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,248937.24,249936.99,251186.67,-999.75,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,305478.55,305478.55,307005.94,0.0,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,473406.3,475307.53,477684.07,-1901.23,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,285184.52,285184.52,286610.44,0.0,Within budget tolerance
+2026-06-01,Q2 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,190883.5,190123.01,191073.63,760.49,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2396729.12,2416057.58,2428137.87,-19328.46,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,678726.33,681452.14,684859.4,-2725.81,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,786724.75,793069.3,797034.65,-6344.55,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,359044.1,360486.04,362288.47,-1441.94,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,288388.84,288388.84,289830.78,0.0,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,305153.84,307614.76,309152.83,-2460.92,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,374469.7,375973.59,377853.46,-1503.89,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,487398.5,491329.13,493785.78,-3930.63,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,293618.29,294797.48,296271.47,-1179.19,Within budget tolerance
+2026-06-01,Q2 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,196531.65,196531.65,197514.31,0.0,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2183449.55,2166120.59,2176951.19,17328.96,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,606069.43,610957.09,614011.88,-4887.66,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,521099.4,516963.69,519548.51,4135.71,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,233103.62,234983.49,236158.41,-1879.87,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,187234.85,187986.8,188926.73,-751.95,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,232556.76,230711.07,231864.63,1845.69,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,279724.35,281980.19,283390.09,-2255.84,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,328378.76,325772.58,327401.44,2606.18,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,193899.84,195463.55,196440.87,-1563.71,Within budget tolerance
+2026-06-01,Q2 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,129787.79,130309.03,130960.58,-521.24,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1033072.9,1041404.13,1046611.15,-8331.23,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,292554.45,293729.37,295198.02,-1174.92,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,431241.71,434719.47,436893.07,-3477.76,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,196809.36,197599.76,198587.76,-790.4,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,158079.81,158079.81,158870.21,0.0,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,147808.89,149000.9,149745.9,-1192.01,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,181383.76,182112.21,183022.77,-728.45,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,243699.25,245664.57,246892.89,-1965.32,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,146809.15,147398.74,148135.73,-589.59,Within budget tolerance
+2026-06-01,Q2 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,98265.83,98265.83,98757.16,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2842944.0,2842944.0,2857158.72,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,805063.42,801856.0,805865.28,3207.42,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,854920.0,854920.0,859194.6,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,390154.4,388600.0,390543.0,1554.4,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,313367.04,310880.0,312434.4,2487.04,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,250848.0,250848.0,252102.24,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,307818.37,306592.0,308124.96,1226.37,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,477040.0,477040.0,479425.2,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,287368.9,286224.0,287655.12,1144.9,Within budget tolerance
+2026-07-01,Q3 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,192342.53,190816.0,191770.08,1526.53,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2415164.54,2424864.0,2436988.32,-9699.46,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,683936.0,683936.0,687355.68,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,792776.16,795960.0,799939.8,-3183.84,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,361800.0,361800.0,363609.0,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,290597.76,289440.0,290887.2,1157.76,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,307501.06,308736.0,310279.68,-1234.94,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,377344.0,377344.0,379230.72,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,491147.52,493120.0,495585.6,-1972.48,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,295872.0,295872.0,297351.36,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,198036.99,197248.0,198234.24,788.99,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2156623.87,2174016.0,2184886.08,-17392.13,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,610731.26,613184.0,616249.92,-2452.74,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,514697.22,518848.0,521442.24,-4150.78,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,234896.64,235840.0,237019.2,-943.36,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,188672.0,188672.0,189615.36,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,229699.58,231552.0,232709.76,-1852.42,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,281875.97,283008.0,284423.04,-1132.03,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,324344.32,326960.0,328594.8,-2615.68,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,195391.3,196176.0,197156.88,-784.7,Within budget tolerance
+2026-07-01,Q3 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,130784.0,130784.0,131437.92,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1041019.2,1045200.0,1050426.0,-4180.8,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,294800.0,294800.0,296274.0,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,434558.78,436304.0,438485.52,-1745.22,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,198320.0,198320.0,199311.6,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,159290.62,158656.0,159449.28,634.62,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,148945.82,149544.0,150291.72,-598.18,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,182776.0,182776.0,183689.88,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,245573.76,246560.0,247792.8,-986.24,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,147936.0,147936.0,148675.68,0.0,Within budget tolerance
+2026-07-01,Q3 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,99018.5,98624.0,99117.12,394.5,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2864966.21,2853552.0,2867819.76,11414.21,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,811286.78,804848.0,808872.24,6438.78,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,861542.44,858110.0,862400.55,3432.44,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,393170.4,390050.0,392000.25,3120.4,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,309543.68,312040.0,313600.2,-2496.32,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,252791.14,251784.0,253042.92,1007.14,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,310197.89,307736.0,309274.68,2461.89,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,480735.28,478820.0,481214.1,1915.28,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,289590.34,287292.0,288728.46,2298.34,Within budget tolerance
+2026-08-01,Q3 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,189995.78,191528.0,192485.64,-1532.22,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2433912.0,2433912.0,2446081.56,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,689233.95,686488.0,689920.44,2745.95,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,798930.0,798930.0,802924.65,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,364602.6,363150.0,364965.75,1452.6,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,292844.16,290520.0,291972.6,2324.16,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,309888.0,309888.0,311437.44,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,380267.01,378752.0,380645.76,1515.01,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,494960.0,494960.0,497434.8,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,298163.9,296976.0,298460.88,1187.9,Within budget tolerance
+2026-08-01,Q3 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,199567.87,197984.0,198973.92,1583.87,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2173399.49,2182128.0,2193038.64,-8728.51,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,615472.0,615472.0,618549.36,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,518700.86,520784.0,523387.92,-2083.14,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,236720.0,236720.0,237903.6,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,190133.5,189376.0,190322.88,757.5,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,231486.34,232416.0,233578.08,-929.66,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,284064.0,284064.0,285484.32,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,326867.28,328180.0,329820.9,-1312.72,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,196908.0,196908.0,197892.54,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,131797.09,131272.0,131928.36,525.09,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1049100.0,1049100.0,1054345.5,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,297083.6,295900.0,297379.5,1183.6,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,437932.0,437932.0,440121.66,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,199856.24,199060.0,200055.3,796.24,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,160521.98,159248.0,160044.24,1273.98,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,150102.0,150102.0,150852.51,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,184191.83,183458.0,184375.29,733.83,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,247480.0,247480.0,248717.4,0.0,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,149081.95,148488.0,149230.44,593.95,Within budget tolerance
+2026-08-01,Q3 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,99783.94,98992.0,99486.96,791.94,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2887361.99,2864446.42,2878768.65,22915.57,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,801457.41,807920.78,811960.38,-6463.37,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,868277.22,861386.13,865693.06,6891.09,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,388406.84,391539.15,393496.85,-3132.31,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,311978.39,313231.32,314797.48,-1252.93,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,254767.23,252745.27,254009.0,2021.96,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,306439.6,308910.89,310455.44,-2471.29,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,484493.24,480648.06,483051.3,3845.18,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,286081.73,288388.84,289830.78,-2307.11,Within budget tolerance
+2026-09-01,Q3 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,191490.18,192259.22,193220.52,-769.04,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2452977.12,2443204.3,2455420.32,9772.82,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,694621.77,689108.9,692554.44,5512.87,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,805188.11,801980.19,805990.09,3207.92,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,367452.74,364536.45,366359.13,2916.29,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,289296.13,291629.16,293087.31,-2333.03,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,312315.38,311071.1,312626.46,1244.28,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,383239.6,380198.02,382099.01,3041.58,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,498837.08,496849.68,499333.93,1987.4,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,300494.69,298109.81,299600.36,2384.88,Within budget tolerance
+2026-09-01,Q3 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,197149.95,198739.87,199733.57,-1589.92,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2190459.02,2190459.02,2201411.32,0.0,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,620293.07,617821.78,620910.89,2471.29,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,522772.27,522772.27,525386.13,0.0,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,238574.26,237623.76,238811.88,950.5,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,191619.8,190099.01,191049.51,1520.79,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,233303.33,233303.33,234469.85,0.0,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,286289.1,285148.51,286574.25,1140.59,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,329432.94,329432.94,331080.1,0.0,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,198450.4,197659.76,198648.06,790.64,Within budget tolerance
+2026-09-01,Q3 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,132827.37,131773.18,132432.05,1054.19,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1057317.72,1053105.3,1058370.83,4212.42,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,299405.94,297029.7,298514.85,2376.24,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,441362.38,439603.96,441801.98,1758.42,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,201418.54,199819.98,200819.08,1598.56,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,158577.13,159855.98,160655.26,-1278.85,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,151277.77,150675.07,151428.45,602.7,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,185631.68,184158.41,185079.2,1473.27,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,249418.54,248424.84,249666.96,993.7,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,150247.34,149054.9,149800.17,1192.44,Within budget tolerance
+2026-09-01,Q3 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,98574.98,99369.94,99866.79,-794.96,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2915597.75,2875342.95,2889719.66,40254.8,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,822348.09,810994.17,815049.14,11353.92,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,876768.18,864662.9,868986.21,12105.28,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,398530.99,393028.59,394993.73,5502.4,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,318824.79,314422.87,315994.98,4401.92,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,257258.62,253706.73,254975.26,3551.89,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,314427.21,310086.01,311636.44,4341.2,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,489231.14,482476.47,484888.85,6754.67,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,293538.68,289485.88,290933.31,4052.8,Within budget tolerance
+2026-10-01,Q4 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,195692.46,192990.59,193955.54,2701.87,Within budget tolerance
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2452498.4,2452498.4,2464760.89,0.0,Within budget tolerance
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,691730.32,691730.32,695188.97,0.0,Within budget tolerance
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,1155030.97,805030.97,809056.12,350000.0,Dual-run mainframe and cloud database migration overlap
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,365923.17,365923.17,367752.79,0.0,Within budget tolerance
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,292738.54,292738.54,294202.23,0.0,Within budget tolerance
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,452254.44,312254.44,313815.71,140000.0,Q4 CAT and AML regulatory audit contractor surge
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,381644.31,381644.31,383552.53,0.0,Within budget tolerance
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,678739.73,498739.73,501233.43,180000.0,Unplanned 14 percent trade finance renewal uplift and rush SLA
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,299243.84,299243.84,300740.06,0.0,Within budget tolerance
+2026-10-01,Q4 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,199495.89,199495.89,200493.37,0.0,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2251562.67,2198791.67,2209785.63,52771.0,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,635056.14,620172.01,623272.87,14884.13,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,537355.19,524760.93,527384.73,12594.26,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,244252.36,238527.7,239720.34,5724.66,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,195401.89,190822.16,191776.27,4579.73,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,239811.41,234190.83,235361.78,5620.58,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,293102.83,286233.23,287664.4,6869.6,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,338622.59,330686.12,332339.55,7936.47,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,203173.55,198411.67,199403.73,4761.88,Within budget tolerance
+2026-10-01,Q4 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,135449.04,132274.45,132935.82,3174.59,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1047597.38,1057111.38,1062396.94,-9514.0,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,295476.18,298159.62,299650.42,-2683.44,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,437304.75,441276.24,443482.62,-3971.49,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,198774.89,200580.11,201583.01,-1805.22,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,159019.91,160464.09,161266.41,-1444.18,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,149887.01,151248.24,152004.48,-1361.23,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,183195.24,184858.97,185783.26,-1663.73,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,247125.53,249369.86,250616.71,-2244.33,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,148275.32,149621.92,150370.03,-1346.6,Within budget tolerance
+2026-10-01,Q4 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,98850.22,99747.95,100246.69,-897.73,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2926648.99,2886241.61,2900672.82,40407.38,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,825465.1,814068.15,818138.49,11396.95,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,880091.46,867940.3,872280.0,12151.16,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,400041.58,394518.32,396490.91,5523.26,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,320033.27,315614.66,317192.73,4418.61,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,258233.74,254668.38,255941.72,3565.36,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,315619.01,311261.35,312817.66,4357.66,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,491085.52,484305.25,486726.78,6780.27,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,294651.31,290583.15,292036.07,4068.16,Within budget tolerance
+2026-11-01,Q4 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,196434.21,193722.1,194690.71,2712.11,Within budget tolerance
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2461794.32,2461794.32,2474103.29,0.0,Within budget tolerance
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,694352.24,694352.24,697824.0,0.0,Within budget tolerance
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,1158082.35,808082.35,812122.76,350000.0,Dual-run mainframe and cloud database migration overlap
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,367310.16,367310.16,369146.71,0.0,Within budget tolerance
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,293848.13,293848.13,295317.37,0.0,Within budget tolerance
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,453438.01,313438.01,315005.2,140000.0,Q4 CAT and AML regulatory audit contractor surge
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,383090.9,383090.9,385006.35,0.0,Within budget tolerance
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,700630.15,500630.15,503133.3,200000.0,Unplanned 14 percent trade finance renewal uplift and rush SLA
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,300378.09,300378.09,301879.98,0.0,Within budget tolerance
+2026-11-01,Q4 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,200252.06,200252.06,201253.32,0.0,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2260096.96,2207125.94,2218161.57,52971.02,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,637463.24,622522.7,625635.31,14940.54,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,539391.98,526749.98,529383.73,12642.0,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,245178.17,239431.81,240628.97,5746.36,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,196142.54,191545.45,192503.18,4597.09,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,240720.38,235078.5,236253.89,5641.88,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,294213.81,287318.17,288754.76,6895.64,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,339906.1,331939.55,333599.25,7966.55,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,203943.66,199163.73,200159.55,4779.93,Within budget tolerance
+2026-11-01,Q4 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,135962.44,132775.82,133439.7,3186.62,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1051568.18,1061118.24,1066423.83,-9550.06,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,296596.15,299289.76,300786.21,-2693.61,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,438962.31,442948.85,445163.59,-3986.54,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,199528.33,201340.39,202347.09,-1812.06,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,159622.66,161072.31,161877.67,-1449.65,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,150455.14,151821.53,152580.64,-1366.39,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,183889.61,185559.65,186487.45,-1670.04,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,248062.23,250315.07,251566.65,-2252.84,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,148837.34,150189.04,150939.99,-1351.7,Within budget tolerance
+2026-11-01,Q4 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,99224.9,100126.03,100626.66,-901.13,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-101,Staff and Compensation,Internal Payroll,2937702.38,2897142.39,2911628.1,40559.99,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-102,Staff and Compensation,Performance Bonus Pool,828582.73,817142.73,821228.44,11440.0,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-201,Technology and Cloud,CloudCore Systems,883415.41,871218.35,875574.44,12197.06,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-202,Technology and Cloud,Vertex Data Platform,401552.46,396008.34,397988.38,5544.12,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-203,Technology and Cloud,Core Banking Infra,321241.96,316806.67,318390.7,4435.29,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,259209.03,255630.21,256908.36,3578.82,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,316811.05,312436.93,313999.11,4374.12,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,492940.26,486134.38,488565.05,6805.88,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-402,Vendor and Operations,Global Clearing Network,295764.15,291680.62,293139.02,4083.53,Within budget tolerance
+2026-12-01,Q4 2026,2026,Retail Banking,CC-403,Vendor and Operations,Facilities and Admin,197176.1,194453.75,195426.02,2722.35,Within budget tolerance
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-101,Staff and Compensation,Internal Payroll,2471092.04,2471092.04,2483447.5,0.0,Within budget tolerance
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-102,Staff and Compensation,Performance Bonus Pool,696974.68,696974.68,700459.55,0.0,Within budget tolerance
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-201,Technology and Cloud,CloudCore Systems,1161134.32,811134.32,815189.99,350000.0,Dual-run mainframe and cloud database migration overlap
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-202,Technology and Cloud,Vertex Data Platform,368697.42,368697.42,370540.91,0.0,Within budget tolerance
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-203,Technology and Cloud,Core Banking Infra,294957.94,294957.94,296432.73,0.0,Within budget tolerance
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-301,Compliance and Risk,Meridian Risk Advisory,454621.8,314621.8,316194.91,140000.0,Q4 CAT and AML regulatory audit contractor surge
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-302,Compliance and Risk,Regulatory Reporting Ops,384537.75,384537.75,386460.44,0.0,Within budget tolerance
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-401,Vendor and Operations,Apex FinTech Vendor,702520.93,502520.93,505033.53,200000.0,Unplanned 14 percent trade finance renewal uplift and rush SLA
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-402,Vendor and Operations,Global Clearing Network,301512.56,301512.56,303020.12,0.0,Within budget tolerance
+2026-12-01,Q4 2026,2026,Commercial Banking,CC-403,Vendor and Operations,Facilities and Admin,201008.37,201008.37,202013.41,0.0,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-101,Staff and Compensation,Internal Payroll,2268632.91,2215461.83,2226539.14,53171.08,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-102,Staff and Compensation,Performance Bonus Pool,639870.82,624873.85,627998.22,14996.97,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-201,Technology and Cloud,CloudCore Systems,541429.16,528739.41,531383.11,12689.75,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-202,Technology and Cloud,Vertex Data Platform,246104.17,240336.1,241537.78,5768.07,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-203,Technology and Cloud,Core Banking Infra,196883.33,192268.88,193230.22,4614.45,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-301,Compliance and Risk,Meridian Risk Advisory,241629.54,235966.35,237146.18,5663.19,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-302,Compliance and Risk,Regulatory Reporting Ops,295324.99,288403.31,289845.33,6921.68,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-401,Vendor and Operations,Apex FinTech Vendor,341189.86,333193.22,334859.19,7996.64,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-402,Vendor and Operations,Global Clearing Network,204713.91,199915.93,200915.51,4797.98,Within budget tolerance
+2026-12-01,Q4 2026,2026,Wealth Management,CC-403,Vendor and Operations,Facilities and Admin,136475.94,133277.29,133943.68,3198.65,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-101,Staff and Compensation,Internal Payroll,1055539.75,1065125.88,1070451.51,-9586.13,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-102,Staff and Compensation,Performance Bonus Pool,297716.34,300420.12,301922.22,-2703.78,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-201,Technology and Cloud,CloudCore Systems,440620.18,444621.78,446844.89,-4001.6,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-202,Technology and Cloud,Vertex Data Platform,200281.9,202100.81,203111.31,-1818.91,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-203,Technology and Cloud,Core Banking Infra,160225.52,161680.65,162489.05,-1455.13,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-301,Compliance and Risk,Meridian Risk Advisory,151023.38,152394.93,153156.9,-1371.55,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-302,Compliance and Risk,Regulatory Reporting Ops,184584.14,186260.48,187191.78,-1676.34,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-401,Vendor and Operations,Apex FinTech Vendor,248999.12,251260.46,252516.76,-2261.34,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-402,Vendor and Operations,Global Clearing Network,149399.47,150756.28,151510.06,-1356.81,Within budget tolerance
+2026-12-01,Q4 2026,2026,Treasury,CC-403,Vendor and Operations,Facilities and Admin,99599.65,100504.19,101006.71,-904.54,Within budget tolerance

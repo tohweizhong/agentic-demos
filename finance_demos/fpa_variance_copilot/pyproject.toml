@@ -1,0 +1,30 @@
+[project]
+name = "fpa_variance_copilot"
+version = "0.1.0"
+description = "Cymbal Bank FP&A Variance and Forecast Copilot multi-agent ADK application"
+readme = "README.md"
+requires-python = ">=3.13, <3.14"
+dependencies = [
+    "google-adk==1.28.1",
+    "python-dotenv==1.2.2",
+    "google-genai==1.66.0",
+    "google-cloud-aiplatform==1.142.0",
+    "google-cloud-bigquery==3.41.0",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.0.0",
+    "requests>=2.31.0",
+    "fastapi==0.136.1",
+    "google-api-core==2.30.3",
+    "opentelemetry-exporter-otlp-proto-http==1.38.0",
+    "opentelemetry-sdk==1.38.0",
+    "absl-py>=2.4.0",
+]
+
+[tool.poetry]
+packages = [
+    { include = "fpa" }
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

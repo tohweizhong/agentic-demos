@@ -1,0 +1,13 @@
+google-adk==1.28.1
+google-genai==1.66.0
+google-cloud-aiplatform==1.142.0
+fastapi==0.136.1
+google-api-core==2.30.3
+opentelemetry-exporter-otlp-proto-http==1.38.0
+opentelemetry-sdk==1.38.0
+requests>=2.31.0
+beautifulsoup4>=4.14.2
+pydantic>=2.12.5
+pydantic-settings>=2.0.0
+python-dotenv==1.2.2
+absl-py>=2.4.0

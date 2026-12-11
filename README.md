@@ -12,6 +12,9 @@ Self-contained demos, starter packs, utilities, and codelabs for Gemini Enterpri
 * [okf_context_sets](./okf_context_sets/): Push an Open Knowledge Format (OKF) bundle into a Knowledge Catalog context set with `kcmd`, pull it back, load a matching BigQuery table, and test it in a Gemini Enterprise app.
 * [agents_cli](./agents_cli/): Agents generated and managed with `agents-cli` (for example `hr-onboarding-agent`).
 * [antigravity_port_demos](./antigravity_port_demos/): Three self-contained 4-minute Google Antigravity demos (Cymbal Port): live Databricks yard route optimization, offline Finance PDF/CSV invoice reconciliation with `/learn` and Automations, and governed Terraform security audit with strict Permission Presets.
+* [finance_demos](./finance_demos/): Self-contained Financial Services (FSI) and FP&A multi-agent demos on ADK, Agent Engine, BigQuery, Vertex AI Search, and Gemini Enterprise:
+  * [fpa_variance_copilot](./finance_demos/fpa_variance_copilot/): Cymbal Bank FP&A variance analysis, memo grounding, forecast policy audits, and NIM stress testing with reconciled BigQuery, DOCX, PDF, and Excel assets.
+  * [regulatory_explorer](./finance_demos/regulatory_explorer/): Clean-room Cymbal Bank regulatory compliance monitor and cross-document policy auditor with synthetic governance docs and live public FINRA notice lookup.
 
 ## ADK and Agent-to-Agent (A2A)
 
