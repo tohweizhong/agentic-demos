@@ -1,0 +1,17 @@
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: staging
+description: Staging Cloud Run service in asia-southeast1
+requireApproval: false
+run:
+  location: projects/PROJECT_ID/locations/asia-southeast1
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: prod
+description: Production Cloud Run service requiring manual approval and 20% canary
+requireApproval: true
+run:
+  location: projects/PROJECT_ID/locations/asia-southeast1

@@ -1,0 +1,19 @@
+{
+  "gcp": {
+    "location": "global"
+  },
+  "permissions": {
+    "allow": [
+      "command(git diff *)",
+      "command(git status)",
+      "read_file(*)"
+    ],
+    "deny": [
+      "write_file(*)",
+      "read_url(*)",
+      "command(git push*)",
+      "command(rm*)",
+      "command(curl*)"
+    ]
+  }
+}

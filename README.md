@@ -44,6 +44,7 @@ Self-contained demos, starter packs, utilities, and codelabs for Gemini Enterpri
 * [codelabs](./codelabs/): Authored codelabs for Antigravity, ADK, and MCP:
   * [adk-im8-compliance-agent](./codelabs/adk-im8-compliance-agent/): IM8 compliance agent built with Agents CLI and ADK, deployed to Agent Runtime and Gemini Enterprise.
   * [adk-im8-compliance-agent-mcp](./codelabs/adk-im8-compliance-agent-mcp/): Autonomous IM8 compliance checking and remediation agent built with Antigravity and FastMCP.
+  * [antigravity-cli-cicd-cloudrun](./codelabs/antigravity-cli-cicd-cloudrun/): Guarded CI/CD and Cloud Run canary pipeline with Antigravity CLI PR review guards, Cloud Build vulnerability scans, Cloud Deploy approvals, Cloud Monitoring 5xx alerts, and cleanup.
   * [build-nus-transit-hub-antigravity](./codelabs/build-nus-transit-hub-antigravity/): NUS Campus Transit Hub and Telegram Bot built with Next.js 16 and grammY.
   * [build-parallel-multi-agent-chemistry-assistant](./codelabs/build-parallel-multi-agent-chemistry-assistant/): Organic Chemistry parallel multi-agent research and lab inventory companion.
 * [curated_codelabs](./curated_codelabs/): Public codelabs by other authors, with run notes, fixes, and demo talking points:

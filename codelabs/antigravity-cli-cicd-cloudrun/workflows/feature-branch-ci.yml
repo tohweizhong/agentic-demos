@@ -1,0 +1,74 @@
+name: Feature Branch Rules and Antigravity Review
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches:
+      - "feat/**"
+      - "fix/**"
+      - "chore/**"
+      - "ci/**"
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AGY_ADC_AUTH: "1"
+  AGY_CLI_DISABLE_AUTO_UPDATE: "true"
+  GOOGLE_CLOUD_LOCATION: "global"
+
+jobs:
+  branch-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Enforce feature-branch naming rule
+        if: github.event_name == 'pull_request'
+        run: bash scripts/check_feature_branch.sh "${{ github.head_ref }}"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests and static security scan
+        run: |
+          pip install pytest==8.3.4 ruff==0.8.4
+          pytest -q
+          ruff check app tests scripts
+          python3 scripts/static_scan.py .
+
+  agy-pr-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Antigravity CLI
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.antigravity/bin" >> "$GITHUB_PATH"
+
+      - name: Install read-only agy permissions
+        run: |
+          mkdir -p "$HOME/.gemini/antigravity-cli"
+          cp .gemini/antigravity-cli/settings.json "$HOME/.gemini/antigravity-cli/settings.json"
+
+      - name: Authenticate to Google Cloud via WIF
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SA_EMAIL }}
+
+      - name: Run headless agy PR review with denial guard
+        env:
+          GOOGLE_CLOUD_PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          GOOGLE_CLOUD_QUOTA_PROJECT: ${{ vars.GCP_PROJECT_ID }}
+        run: python3 scripts/agy_pr_review.py --base-ref "origin/${{ github.base_ref }}" --model gemini-4-hydrogen

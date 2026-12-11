@@ -1,0 +1,15 @@
+apiVersion: skaffold/v4beta7
+kind: Config
+metadata:
+  name: antigravity-cloudrun
+profiles:
+  - name: staging
+    manifests:
+      rawYaml:
+        - service-staging.yaml
+  - name: prod
+    manifests:
+      rawYaml:
+        - service-prod.yaml
+deploy:
+  cloudrun: {}

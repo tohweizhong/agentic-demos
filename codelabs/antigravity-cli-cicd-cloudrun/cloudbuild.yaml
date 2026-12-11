@@ -1,0 +1,89 @@
+substitutions:
+  _REGION: asia-southeast1
+  _AR_REPO: antigravity-cicd-repo
+  _SERVICE: antigravity-demo-app
+  _APP_VERSION: v1.0.0
+  _PIPELINE: antigravity-cloudrun-pipeline
+  _RELEASE_NAME: rel-v1-0-0
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - name: python:3.12-slim
+    id: unit-tests-and-static-scan
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        pip install --no-cache-dir pytest==8.3.4 ruff==0.8.4
+        pytest -q
+        ruff check app tests scripts
+        python3 scripts/static_scan.py .
+
+  - name: gcr.io/cloud-builders/docker
+    id: build-container
+    waitFor: ["unit-tests-and-static-scan"]
+    args:
+      - build
+      - -f
+      - app/Dockerfile
+      - --build-arg
+      - APP_VERSION=${_APP_VERSION}
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE}:${_APP_VERSION}
+      - .
+
+  - name: gcr.io/cloud-builders/docker
+    id: push-container
+    waitFor: ["build-container"]
+    args:
+      - push
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE}:${_APP_VERSION}
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    id: vulnerability-scan
+    waitFor: ["push-container"]
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        IMAGE="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE}:${_APP_VERSION}"
+        for i in $$(seq 1 18); do
+          LINE="$$(gcloud artifacts docker images list "$${IMAGE%:*}" \
+            --project="${PROJECT_ID}" \
+            --include-tags \
+            --show-occurrences \
+            --filter="tags=${_APP_VERSION}" \
+            --format="csv[no-heading](DISCOVERY[0].discovery.analysisStatus,vuln_counts.CRITICAL,vuln_counts.HIGH)" | head -n 1 || true)"
+          IFS=',' read -r STATUS CRIT HIGH <<< "$$LINE"
+          if [[ "$$STATUS" == "FINISHED_SUCCESS" ]]; then
+            echo "Container scan FINISHED_SUCCESS (CRITICAL=$${CRIT:-0}, HIGH=$${HIGH:-0})"
+            if [[ -n "$$CRIT" && "$$CRIT" -gt 0 ]]; then
+              echo "BLOCKED: CRITICAL vulnerabilities detected ($$CRIT)" >&2
+              exit 2
+            fi
+            exit 0
+          fi
+          sleep 5
+        done
+        echo "Container scan did not finish in 90s; inspect Artifact Analysis." >&2
+        exit 1
+
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    id: create-cloud-deploy-release
+    waitFor: ["vulnerability-scan"]
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        gcloud deploy releases create "${_RELEASE_NAME}" \
+          --project="${PROJECT_ID}" \
+          --region="${_REGION}" \
+          --delivery-pipeline="${_PIPELINE}" \
+          --source=clouddeploy \
+          --gcs-source-staging-dir="gs://${PROJECT_ID}_cloudbuild/deploy-staging" \
+          --images="antigravity-demo-app=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE}:${_APP_VERSION}"
+
+images:
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_AR_REPO}/${_SERVICE}:${_APP_VERSION}
