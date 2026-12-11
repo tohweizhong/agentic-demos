@@ -165,11 +165,16 @@ func TestLoadSmokeTestCases_DefaultSuite(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to load default smoke test cases: %v", err)
 	}
-	if len(cases) != 3 {
-		t.Fatalf("expected 3 smoke test cases, got %d", len(cases))
+	if len(cases) != 4 {
+		t.Fatalf("expected 4 smoke test cases, got %d", len(cases))
 	}
 
-	expectedIDs := []string{"smoke_gdrive_01", "smoke_deep_research_02", "smoke_web_grounding_03"}
+	expectedIDs := []string{
+		"smoke_gdrive_01",
+		"smoke_m365_sharepoint_01",
+		"smoke_deep_research_02",
+		"smoke_web_grounding_03",
+	}
 	for i, expID := range expectedIDs {
 		if cases[i].ID != expID {
 			t.Errorf("expected test case %d ID '%s', got '%s'", i, expID, cases[i].ID)

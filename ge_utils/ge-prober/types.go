@@ -42,6 +42,7 @@ type TestCase struct {
 	ExpectedBehavior string     `json:"expected_behavior"`
 	SemanticContract string     `json:"semantic_contract,omitempty"`
 	GroundingType    string     `json:"grounding_type"`
+	DataStoreIDs     []string   `json:"data_store_ids,omitempty"`
 	SLOTargets       SLOTargets `json:"slo_targets"`
 	Assertions       Assertions `json:"assertions"`
 }
@@ -141,10 +142,23 @@ type ContentPart struct {
 	Thought bool   `json:"thought,omitempty"`
 }
 
+// TextGroundingReference represents one cited source inside textGroundingMetadata.
+type TextGroundingReference struct {
+	DocumentMetadata map[string]interface{} `json:"documentMetadata,omitempty"`
+	ChunkMetadata    map[string]interface{} `json:"chunkMetadata,omitempty"`
+}
+
+// TextGroundingMetadata holds v1alpha StreamAssist grounding references.
+type TextGroundingMetadata struct {
+	References []TextGroundingReference `json:"references,omitempty"`
+}
+
 // GroundedContent encapsulates grounded content part and metadata.
 type GroundedContent struct {
-	Content          ContentPart            `json:"content"`
-	GroundingMetadata map[string]interface{} `json:"groundingMetadata,omitempty"`
+	Content               ContentPart            `json:"content"`
+	GroundingMetadata     map[string]interface{} `json:"groundingMetadata,omitempty"`
+	TextGroundingMetadata *TextGroundingMetadata `json:"textGroundingMetadata,omitempty"`
+	ContentMetadata       *ContentMetadata       `json:"contentMetadata,omitempty"`
 }
 
 // ReplyPart encapsulates a single reply from an agent or model.

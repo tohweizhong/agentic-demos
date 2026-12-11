@@ -85,6 +85,8 @@ assert_contains "${DRY_OUT}" "all" "Default alert mode is all"
 assert_contains "${DRY_OUT}" "gcloud scheduler jobs" "Shows scheduler job command"
 assert_contains "${DRY_OUT}" "gcloud beta monitoring channels" "Shows monitoring channels command"
 assert_contains "${DRY_OUT}" "gcloud monitoring policies" "Shows monitoring policies command"
+assert_contains "${DRY_OUT}" "PROBER_DAILY_SUMMARY" "Daily report filter uses PROBER_DAILY_SUMMARY"
+assert_contains "${DRY_OUT}" "PROBER_FAILURE_ALERT" "Failure alert filter uses PROBER_FAILURE_ALERT"
 
 # 3. CLI Flag Overrides
 echo "Test 3: CLI Flag Overrides"

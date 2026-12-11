@@ -4,26 +4,49 @@ A high-performance, containerized Go synthetic monitoring tool and smoke prober 
 
 ---
 
+## Architecture
+
+### Cloud Deployment and Alerting Flow
+
+`ge-prober` runs as a stateless **Cloud Run Job** triggered by **Cloud Scheduler**, or locally as a Go CLI. The container writes single-line `PROBER_DAILY_SUMMARY` and `PROBER_FAILURE_ALERT` markers to stdout so **Cloud Monitoring** extracts root causes directly into alert emails.
+
+```mermaid
+flowchart LR
+    sched["Cloud Scheduler (Cron trigger)"] -->|"HTTP POST (OIDC / OAuth)"| job["Cloud Run Job (ge-prober container)"]
+    cli["Local CLI (User ADC or token)"] -.->|"Ad-hoc run"| job
+    job -->|"v1alpha streamAssist"| ge["Gemini Enterprise (Discovery Engine)"]
+    job -->|"Optional LLM judge"| vertex["Vertex AI Gemini"]
+    job -->|"Stdout markers"| logs["Cloud Logging (PROBER_DAILY_SUMMARY / PROBER_FAILURE_ALERT)"]
+    logs -->|"Log-based filter (failure-only or all)"| mon["Cloud Monitoring Alert Policy"]
+    mon -->|"EXTRACT(textPayload)"| email["Email Notification"]
+```
+
+### Internal Probe Execution Pipeline
+
+Each run loads settings with 12-factor precedence (`CLI flags > Env vars > .env > config.json > defaults`), executes probes in a concurrent worker pool, and returns exit code `1` on any functional or semantic failure.
+
+```mermaid
+flowchart TD
+    cfg["config.go (12-factor config loader)"] --> auth["auth.go (ADC, Service Account, or token)"]
+    auth --> pool["prober.go (Concurrent worker pool)"]
+    pool --> client["client.go (toolsSpec and agentsSpec routing)"]
+    client -->|"StreamAssist NDJSON"| eval["prober.go (EvaluateAssertions)"]
+    eval -->|"Status, citations, SLOs"| judge["judge.go (Semantic judge check)"]
+    judge --> log["logger.go (Trace, JSON report, single-line markers)"]
+    log -->|"All passed"| ok["Exit 0"]
+    log -->|"Functional or semantic fail"| fail["Exit 1 (Triggers PROBER_FAILURE_ALERT)"]
+```
+
+> [!IMPORTANT]
+> **Authentication boundary for 3LO federated connectors:** A Cloud Run Job uses its attached IAM Service Account. Service accounts do not hold 3-legged OAuth (3LO) user grants for federated connectors such as Google Drive or Microsoft SharePoint. Use Cloud Run for non-3LO subsystems (Web Search, Deep Research, Gemini Notebook, and ingested data stores), or run locally with user credentials for 3LO federated probes.
+
 ## ⭐ Recommended Architecture: Serverless Cloud Run Job with Cloud Scheduler
 
 > [!TIP]
-> **Production Best Practice**: Deploying `ge-prober` as a **Google Cloud Run Job** triggered by **Cloud Scheduler** is the **strongly recommended deployment model**.
+> **Production Best Practice**: Deploying `ge-prober` as a **Google Cloud Run Job** triggered by **Cloud Scheduler** is the **strongly recommended deployment model** for non-3LO workloads.
 > - **Zero Server Maintenance**: Purely serverless container execution that scales to zero between runs.
 > - **Continuous Proactive Monitoring**: Detects silent backend breakages, connector sync failures, and latency spikes before end-users notice.
 > - **Native GCP Security**: Uses Google Cloud Workload Identity / IAM Service Account tokens automatically (no static API keys or long-lived credentials to rotate).
-
-```
-  ┌──────────────────────┐         HTTP POST Trigger          ┌───────────────────────────┐
-  │   Cloud Scheduler    │ ─────────────────────────────────> │      Cloud Run Job        │
-  │  (Daily / Scheduled) │                                    │   (ge-prober Container)   │
-  └──────────────────────┘                                    └─────────────┬─────────────┘
-                                                                            │ StreamAssist
-                                                                            ▼
-                                                              ┌───────────────────────────┐
-                                                              │ Gemini Enterprise Backend │
-                                                              │  (Discovery Engine APIs)  │
-                                                              └───────────────────────────┘
-```
 
 ### ⚡ Deployment, Scheduling & Cloud Monitoring Alerting Setup
 
@@ -94,7 +117,7 @@ When configured with `--alert-email="YOUR_EMAIL"` (default: `alerts@example.com`
 
 ![Cloud Monitoring Email Notification Sample](docs/images/email_alert_sample.png)
 
-- **Extracted Summary**: The email body displays the health score and per-probe status (`[google_search: PASS (13838ms), gemini_notebook: PASS (14762ms), deep_research: PASS (40497ms), sharepoint: PASS (60029ms)]`).
+- **Extracted Summary**: The prober emits single-line `PROBER_DAILY_SUMMARY` and `PROBER_FAILURE_ALERT` log entries so Cloud Monitoring extracts pass rates, latencies, and exact failing probe causes into email bodies (`--alert-mode=failure-only` or `--alert-mode=all`).
 - **Direct Links**: Includes clickable links to the Cloud Monitoring incident and Logs Explorer for full interactive streaming traces.
 
 #### 6. Cloud Run Job Execution History & Cloud Logging
@@ -219,7 +242,8 @@ Maintain separate test suites (e.g. `prod_queries.json`, `hr_tests.json`) and pa
 ### 📋 Grounding Type Reference:
 | `grounding_type` | Subsystem Targeted | Backend Behavior |
 | :--- | :--- | :--- |
-| **`vertex_ai_search`** | Enterprise Connectors | Queries attached enterprise data stores (SharePoint, OneDrive, Confluence, Jira, BigQuery). |
+| **`vertex_ai_search`** | Enterprise Connectors | Queries attached enterprise data stores (SharePoint, OneDrive, Confluence, Jira, BigQuery) via `vertexAiSearchSpec`. |
+| **`google_drive`** | Google Drive Connector | Attaches configured `*drive*` data stores via `vertexAiSearchSpec` (requires 3LO user OAuth). |
 | **`deep_research_agent`** | Deep Research Agent | Injects `agentsSpec: { agentSpecs: [{ agentId: "deep_research" }] }` with web grounding for multi-step research plans. |
 | **`gemini_notebook`** | Gemini Notebook | Queries the notebook workspace knowledge base directly without external connectors. |
 | **`web_search`** | Google Search | Injects `toolsSpec: { webGroundingSpec: {} }` for real-time public web search facts. |

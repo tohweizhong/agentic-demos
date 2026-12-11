@@ -71,6 +71,9 @@ type ProbeTrace struct {
 	Query          string
 	Thoughts       []string
 	Response       string
+	ErrorMsg       string
+	HasCitations   bool
+	FailureReasons []string
 	TTFTMs         float64
 	TotalLatencyMs float64
 	SemanticEval   *SemanticEvaluation
@@ -97,6 +100,17 @@ func (pt *ProbeTrace) AddThought(thought string) {
 // SetResponse sets the final complete response.
 func (pt *ProbeTrace) SetResponse(resp string) {
 	pt.Response = resp
+}
+
+// SetError records an HTTP or execution error message.
+func (pt *ProbeTrace) SetError(errMsg string) {
+	pt.ErrorMsg = strings.TrimSpace(errMsg)
+}
+
+// SetVerdict records citation presence and any failure reasons.
+func (pt *ProbeTrace) SetVerdict(hasCitations bool, reasons []string) {
+	pt.HasCitations = hasCitations
+	pt.FailureReasons = reasons
 }
 
 // SetTimings sets the TTFT and total latency.
@@ -133,7 +147,15 @@ func (pt *ProbeTrace) EmitTo(w io.Writer) {
 		}
 	}
 
+	if pt.ErrorMsg != "" {
+		fmt.Fprintf(w, "❌ Error: %s\n", pt.ErrorMsg)
+	}
+
 	fmt.Fprintln(w, FormatStreamDone(pt.TTFTMs, pt.TotalLatencyMs))
+
+	if len(pt.FailureReasons) > 0 {
+		fmt.Fprintf(w, "⚠️ Failure Reasons: %s\n", strings.Join(pt.FailureReasons, "; "))
+	}
 
 	if pt.SemanticEval != nil {
 		fmt.Fprintln(w, FormatJudgeVerdict(pt.SemanticEval))
@@ -194,5 +216,79 @@ func FormatExecutionSummary(report ProberReport, totalDurationSec float64, outpu
 	}
 	sb.WriteString("================================================================================")
 	return sb.String()
+}
+
+func summarizeReason(reasons []string) string {
+	if len(reasons) == 0 {
+		return "unknown"
+	}
+	msg := strings.Join(reasons, "; ")
+	msg = strings.Join(strings.Fields(msg), " ")
+	if len(msg) > 260 {
+		msg = msg[:260] + "..."
+	}
+	return msg
+}
+
+func isProbeOverallPass(res ProbeResult, judgeEnabled bool) bool {
+	if !res.Passed {
+		return false
+	}
+	if judgeEnabled && res.SemanticEval != nil && !res.SemanticEval.Fulfilled {
+		return false
+	}
+	return true
+}
+
+// FormatSingleLineSummary formats a single Cloud Logging line for Cloud Monitoring email extraction.
+func FormatSingleLineSummary(report ProberReport, totalDurationSec float64, judgeEnabled bool) string {
+	overallPass := report.FunctionalPassed == report.TotalProbes &&
+		(!judgeEnabled || report.SemanticPassed == report.TotalProbes)
+	status := "PASS"
+	if !overallPass {
+		status = "FAIL"
+	}
+
+	var probes []string
+	for _, r := range report.Results {
+		if isProbeOverallPass(r, judgeEnabled) {
+			citeTag := "uncited"
+			if r.HasCitations {
+				citeTag = "cited"
+			}
+			probes = append(probes, fmt.Sprintf("%s: PASS (%.1fs, %s)", r.ID, r.TotalLatencyMs/1000.0, citeTag))
+		} else {
+			probes = append(probes, fmt.Sprintf("%s: FAIL (HTTP %d, %s)", r.ID, r.StatusCode, summarizeReason(r.FailureReasons)))
+		}
+	}
+
+	return fmt.Sprintf(
+		"PROBER_DAILY_SUMMARY | status=%s | func=%d/%d | sem=%d/%d | slo=%d/%d | duration=%.1fs | engine=%s | probes=[%s]",
+		status,
+		report.FunctionalPassed, report.TotalProbes,
+		report.SemanticPassed, report.TotalProbes,
+		report.SLOPassed, report.TotalProbes,
+		totalDurationSec,
+		report.EngineID,
+		strings.Join(probes, "; "),
+	)
+}
+
+// FormatSingleLineFailureAlert formats a single-line alert when one or more probes fail.
+// Returns empty string when all probes pass.
+func FormatSingleLineFailureAlert(report ProberReport, judgeEnabled bool) string {
+	var failures []string
+	for _, r := range report.Results {
+		if !isProbeOverallPass(r, judgeEnabled) {
+			failures = append(failures, fmt.Sprintf("%s (HTTP %d): %s", r.ID, r.StatusCode, summarizeReason(r.FailureReasons)))
+		}
+	}
+	if len(failures) == 0 {
+		return ""
+	}
+	return fmt.Sprintf(
+		"PROBER_FAILURE_ALERT | failed=%d/%d | project=%s | engine=%s | details=[%s]",
+		len(failures), report.TotalProbes, report.ProjectID, report.EngineID, strings.Join(failures, " | "),
+	)
 }
 

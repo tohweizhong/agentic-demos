@@ -46,12 +46,14 @@ func EvaluateAssertions(
 		}
 	}
 
+	if statusCode == 200 && strings.TrimSpace(responseText) == "" {
+		passed = false
+		reasons = append(reasons, "empty response text returned")
+	}
+
 	if tc.Assertions.MustHaveCitations && !hasCitations && statusCode == 200 {
-		// Log warning but allow pass if response is grounded
-		if len(responseText) < 30 {
-			passed = false
-			reasons = append(reasons, "expected grounded citations in response")
-		}
+		passed = false
+		reasons = append(reasons, "expected grounded citations in response")
 	}
 
 	return passed, reasons
@@ -136,6 +138,9 @@ func ExecuteProbeWithJudge(
 		errorMsg = err.Error()
 	} else {
 		for _, chunk := range chunks {
+			if chunk.Answer.State == "FAILED" && errorMsg == "" {
+				errorMsg = "streamAssist returned answer state FAILED"
+			}
 			for _, reply := range chunk.Answer.Replies {
 				text := reply.GroundedContent.Content.Text
 				thought := reply.GroundedContent.Content.Thought
@@ -152,7 +157,10 @@ func ExecuteProbeWithJudge(
 				if text != "" && thought {
 					trace.AddThought(text)
 				}
-				if len(reply.Citations) > 0 || len(reply.References) > 0 || reply.GroundedContent.GroundingMetadata != nil {
+				if len(reply.Citations) > 0 ||
+					len(reply.References) > 0 ||
+					reply.GroundedContent.GroundingMetadata != nil ||
+					(reply.GroundedContent.TextGroundingMetadata != nil && len(reply.GroundedContent.TextGroundingMetadata.References) > 0) {
 					hasCitations = true
 				}
 			}
@@ -168,6 +176,7 @@ func ExecuteProbeWithJudge(
 	}
 
 	trace.SetResponse(fullResponse)
+	trace.SetError(errorMsg)
 	trace.SetTimings(round1(ttftMs), round1(totalLatencyMs))
 
 	// Perform semantic judging if enabled and judge client is present
@@ -180,14 +189,18 @@ func ExecuteProbeWithJudge(
 		}
 	}
 
-	if logger != nil {
-		logger.EmitTrace(trace)
-	}
-
 	assertPassed, assertReasons := EvaluateAssertions(tc, statusCode, fullResponse, hasCitations, errorMsg)
 	sloPassed, sloReasons := EvaluateSLO(tc.SLOTargets, ttftMs, totalLatencyMs)
 
 	allReasons := append(assertReasons, sloReasons...)
+	if semanticEval != nil && !semanticEval.Fulfilled {
+		allReasons = append(allReasons, fmt.Sprintf("semantic judge rejected (%d/5): %s", semanticEval.Score, semanticEval.Reasoning))
+	}
+	trace.SetVerdict(hasCitations, allReasons)
+
+	if logger != nil {
+		logger.EmitTrace(trace)
+	}
 	preview := fullResponse
 	if len(preview) > 200 {
 		preview = preview[:200] + "..."

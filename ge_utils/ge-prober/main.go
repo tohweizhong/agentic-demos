@@ -136,6 +136,10 @@ func main() {
 	// Print summary report
 	fmt.Println()
 	fmt.Println(FormatExecutionSummary(report, totalDuration, outPath))
+	fmt.Println(FormatSingleLineSummary(report, totalDuration, cfg.EnableJudge))
+	if failureLine := FormatSingleLineFailureAlert(report, cfg.EnableJudge); failureLine != "" {
+		fmt.Println(failureLine)
+	}
 	fmt.Println()
 
 	// Export JSON report
@@ -144,7 +148,7 @@ func main() {
 		_ = os.WriteFile(outPath, reportBytes, 0644)
 	}
 
-	if report.FunctionalPassed < report.TotalProbes {
+	if report.FunctionalPassed < report.TotalProbes || (cfg.EnableJudge && report.SemanticPassed < report.TotalProbes) {
 		os.Exit(1)
 	}
 }

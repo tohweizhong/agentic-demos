@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -227,5 +228,112 @@ func TestRunProberSuiteWithJudge_SemanticScoring(t *testing.T) {
 	}
 	if !report.Results[0].SemanticEval.Fulfilled || report.Results[0].SemanticEval.Score != 5 {
 		t.Errorf("unexpected semantic evaluation: %+v", report.Results[0].SemanticEval)
+	}
+}
+
+func TestEvaluateAssertions_RejectsUngroundedAndEmptyResponses(t *testing.T) {
+	tc := TestCase{
+		Assertions: Assertions{
+			MustHaveCitations: true,
+		},
+	}
+
+	// Long hallucinated response without citations must fail.
+	passed, reasons := EvaluateAssertions(tc, 200, "The Helicopter Racing League is a fictional business case study with more than thirty characters.", false, "")
+	if passed {
+		t.Fatalf("expected ungrounded response without citations to fail, but passed")
+	}
+	if len(reasons) == 0 {
+		t.Errorf("expected failure reason for missing citations")
+	}
+
+	// Empty 200 OK response must fail even when citations are not required.
+	tcNoCite := TestCase{Assertions: Assertions{MustHaveCitations: false}}
+	passedEmpty, _ := EvaluateAssertions(tcNoCite, 200, "   \n", false, "")
+	if passedEmpty {
+		t.Fatalf("expected empty response to fail, but passed")
+	}
+}
+
+func TestRunProberSuite_TextGroundingMetadataAndFailedState(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req StreamAssistRequest
+		_ = json.NewDecoder(r.Body).Decode(&req)
+		var chunks []StreamAssistChunk
+		if strings.Contains(req.Query.Text, "broken") {
+			chunks = []StreamAssistChunk{
+				{
+					Answer: AssistAnswer{
+						State: "FAILED",
+					},
+				},
+			}
+		} else {
+			chunks = []StreamAssistChunk{
+				{
+					Answer: AssistAnswer{
+						State: "SUCCEEDED",
+						Replies: []ReplyPart{
+							{
+								GroundedContent: GroundedContent{
+									Content: ContentPart{Text: "FormSG renewal slides found."},
+								},
+							},
+							{
+								GroundedContent: GroundedContent{
+									TextGroundingMetadata: &TextGroundingMetadata{
+										References: []TextGroundingReference{
+											{DocumentMetadata: map[string]interface{}{"title": "FormSG.pptx"}},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(chunks)
+	}))
+	defer server.Close()
+
+	cases := []TestCase{
+		{
+			ID:            "ok-cited",
+			Title:         "Cited",
+			Subsystem:     "sharepoint",
+			Query:         "Find FormSG",
+			GroundingType: "vertex_ai_search",
+			Assertions:    Assertions{MustHaveCitations: true},
+		},
+		{
+			ID:            "failed-state",
+			Title:         "Broken",
+			Subsystem:     "deep_research",
+			Query:         "broken query",
+			GroundingType: "deep_research_agent",
+		},
+	}
+
+	cfg := &Config{ProjectID: "p", Location: "global", EngineID: "e", MaxConcurrency: 1, TimeoutSeconds: 5}
+	client := NewStreamAssistClient("tok", 5*time.Second)
+	report := RunProberSuiteWithURL(context.Background(), server.URL, cases, cfg, client)
+
+	if report.TotalProbes != 2 {
+		t.Fatalf("expected 2 probes, got %d", report.TotalProbes)
+	}
+	if report.FunctionalPassed != 1 {
+		t.Fatalf("expected 1 functional pass, got %d", report.FunctionalPassed)
+	}
+	byID := map[string]ProbeResult{}
+	for _, r := range report.Results {
+		byID[r.ID] = r
+	}
+	if !byID["ok-cited"].HasCitations || !byID["ok-cited"].Passed {
+		t.Errorf("expected ok-cited to detect textGroundingMetadata citations and pass, got %+v", byID["ok-cited"])
+	}
+	if byID["failed-state"].Passed {
+		t.Errorf("expected failed-state to fail when Answer.State == FAILED, got %+v", byID["failed-state"])
 	}
 }

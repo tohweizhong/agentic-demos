@@ -235,7 +235,11 @@ if [[ -z "${SERVICE_ACCOUNT}" ]]; then
 fi
 
 if [[ -z "${DATA_STORE_IDS}" && -f "config.json" ]]; then
-  DATA_STORE_IDS=$(grep -o '"sharepoint-[^"]*"' config.json | tr '\n' ',' | sed 's/,$//' | tr -d '"' || true)
+  if command -v python3 >/dev/null 2>&1; then
+    DATA_STORE_IDS=$(python3 -c 'import json; print(",".join(json.load(open("config.json")).get("data_store_ids", [])))' 2>/dev/null || true)
+  else
+    DATA_STORE_IDS=$(grep -oE '"(sharepoint|drive)-[^"]*"' config.json | tr '\n' ',' | sed 's/,$//' | tr -d '"' || true)
+  fi
 fi
 
 IMAGE_TAG="gcr.io/${PROJECT_ID}/${JOB_NAME}:latest"
@@ -330,24 +334,17 @@ if [[ "${DRY_RUN}" == true ]]; then
     echo "     --type=\"email\" \\"
     echo "     --channel-labels=\"email_address=${ALERT_EMAIL}\""
     if [[ "${ALERT_MODE}" == "all" ]]; then
-      echo "   gcloud monitoring policies create --policy-from-file=... \\"
+      echo "   gcloud monitoring policies create/update --policy-from-file=... \\"
       echo "     --project=\"${PROJECT_ID}\" \\"
       echo "     --notification-channels=\"<CHANNEL_ID>\" \\"
-      echo "     --display-name=\"[Daily Report] Gemini Enterprise Smoke Prober Results (${JOB_NAME})\""
-    else
-      echo "   gcloud monitoring policies create --policy-from-file=... \\"
-      echo "     --project=\"${PROJECT_ID}\" \\"
-      echo "     --notification-channels=\"<CHANNEL_ID>\" \\"
-      echo "     --display-name=\"[ALERT] Gemini Enterprise Smoke Prober Failure (${JOB_NAME})\" \\"
-      echo "     --condition-display-name=\"Cloud Run Job execution failed\" \\"
-      echo "     --condition-filter=\"resource.type = \\\"cloud_run_job\\\" AND resource.labels.job_name = \\\"${JOB_NAME}\\\" AND metric.type = \\\"run.googleapis.com/job/completed_execution_count\\\" AND metric.labels.result = \\\"failed\\\"\" \\"
-      echo "     --aggregation-alignment-period=\"300s\" \\"
-      echo "     --aggregation-per-series-aligner=\"ALIGN_DELTA\" \\"
-      echo "     --aggregation-cross-series-reducer=\"REDUCE_SUM\" \\"
-      echo "     --condition-threshold-value=0 \\"
-      echo "     --condition-threshold-comparison=\"COMPARISON_GT\" \\"
-      echo "     --combiner=\"OR\""
+      echo "     --display-name=\"[Daily Report] Gemini Enterprise Smoke Prober Results (${JOB_NAME})\" \\"
+      echo "     (filter: PROBER_DAILY_SUMMARY)"
     fi
+    echo "   gcloud monitoring policies create/update --policy-from-file=... \\"
+    echo "     --project=\"${PROJECT_ID}\" \\"
+    echo "     --notification-channels=\"<CHANNEL_ID>\" \\"
+    echo "     --display-name=\"[ALERT] Gemini Enterprise Smoke Prober Failure (${JOB_NAME})\" \\"
+    echo "     (filter: PROBER_FAILURE_ALERT + metric completed_execution_count failed > 0)"
   fi
   echo ""
   echo "✅ Dry-run validation passed."
@@ -448,24 +445,35 @@ if [[ "${ONLY_SCHEDULER}" == false && -n "${ALERT_EMAIL}" ]]; then
     echo "Created notification channel: ${CHANNEL_ID}"
   fi
 
+  upsert_policy() {
+    local policy_name="$1"
+    local policy_json="$2"
+    local existing_policy
+    existing_policy="$(gcloud monitoring policies list --project="${PROJECT_ID}" --filter="displayName:\"${policy_name}\"" --format="value(name)" 2>/dev/null | head -n 1 || true)"
+    if [[ -z "${existing_policy}" ]]; then
+      gcloud monitoring policies create --policy-from-file="${policy_json}" --project="${PROJECT_ID}"
+    else
+      echo "Updating existing alert policy: ${existing_policy}"
+      gcloud monitoring policies update "${existing_policy}" --policy-from-file="${policy_json}" --project="${PROJECT_ID}"
+    fi
+  }
+
   if [[ "${ALERT_MODE}" == "all" ]]; then
     POLICY_NAME="[Daily Report] Gemini Enterprise Smoke Prober Results (${JOB_NAME})"
     echo "Configuring log-based alert policy for all completions: ${POLICY_NAME}..."
-    EXISTING_POLICY="$(gcloud monitoring policies list --project="${PROJECT_ID}" --filter="displayName:\"${POLICY_NAME}\"" --format="value(name)" 2>/dev/null | head -n 1 || true)"
-    if [[ -z "${EXISTING_POLICY}" ]]; then
-      TMP_POLICY_JSON="$(mktemp)"
-      cat <<EOF > "${TMP_POLICY_JSON}"
+    TMP_POLICY_JSON="$(mktemp)"
+    cat <<EOF > "${TMP_POLICY_JSON}"
 {
   "displayName": "${POLICY_NAME}",
   "documentation": {
-    "content": "### 📊 Gemini Enterprise Daily Prober Run Summary\n\n**Test Results & Health Score:**\n> \${log.extracted_label.prober_summary}\n\n---\n*Click the Incident & Log links below to view detailed per-probe execution traces.*",
+    "content": "### 📊 Gemini Enterprise Daily Prober Run Summary\n\n**Single-Line Summary & Per-Probe Status:**\n> \${log.extracted_label.prober_summary}\n\n---\n*Open Logs Explorer below only when investigating a probe warning or latency spike.*",
     "mimeType": "text/markdown"
   },
   "conditions": [
     {
-      "displayName": "Prober summary reported",
+      "displayName": "Prober daily summary reported",
       "conditionMatchedLog": {
-        "filter": "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"${JOB_NAME}\" AND textPayload:\"PROBER SUMMARY & HEALTH SCORE\"",
+        "filter": "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"${JOB_NAME}\" AND resource.labels.location=\"${REGION}\" AND textPayload:\"PROBER_DAILY_SUMMARY\"",
         "labelExtractors": {
           "prober_summary": "EXTRACT(textPayload)"
         }
@@ -485,45 +493,37 @@ if [[ "${ONLY_SCHEDULER}" == false && -n "${ALERT_EMAIL}" ]]; then
   ]
 }
 EOF
-      gcloud monitoring policies create --policy-from-file="${TMP_POLICY_JSON}" --project="${PROJECT_ID}"
-      rm -f "${TMP_POLICY_JSON}"
-    else
-      echo "Alert policy already exists: ${EXISTING_POLICY}"
-    fi
-  else
-    POLICY_NAME="[ALERT] Gemini Enterprise Smoke Prober Failure (${JOB_NAME})"
-    echo "Configuring metric-based failure alert policy: ${POLICY_NAME}..."
-    EXISTING_POLICY="$(gcloud monitoring policies list --project="${PROJECT_ID}" --filter="displayName:\"${POLICY_NAME}\"" --format="value(name)" 2>/dev/null | head -n 1 || true)"
-    if [[ -z "${EXISTING_POLICY}" ]]; then
-      TMP_POLICY_JSON="$(mktemp)"
-      cat <<EOF > "${TMP_POLICY_JSON}"
+    upsert_policy "${POLICY_NAME}" "${TMP_POLICY_JSON}"
+    rm -f "${TMP_POLICY_JSON}"
+  fi
+
+  FAIL_POLICY_NAME="[ALERT] Gemini Enterprise Smoke Prober Failure (${JOB_NAME})"
+  echo "Configuring log-based failure alert policy: ${FAIL_POLICY_NAME}..."
+  TMP_FAIL_JSON="$(mktemp)"
+  cat <<EOF > "${TMP_FAIL_JSON}"
 {
-  "displayName": "${POLICY_NAME}",
+  "displayName": "${FAIL_POLICY_NAME}",
   "documentation": {
-    "content": "Gemini Enterprise smoke test prober execution failure on job ${JOB_NAME}.",
+    "content": "### 🚨 Gemini Enterprise Smoke Prober Failure (${JOB_NAME})\n\n**Failing Probes & Root Cause:**\n> \${log.extracted_label.failure_details}\n\n---\n*Triggered by PROBER_FAILURE_ALERT log or non-zero Cloud Run Job exit.*",
     "mimeType": "text/markdown"
   },
   "conditions": [
     {
-      "displayName": "Cloud Run Job execution failed",
-      "conditionThreshold": {
-        "filter": "resource.type = \"cloud_run_job\" AND resource.labels.job_name = \"${JOB_NAME}\" AND metric.type = \"run.googleapis.com/job/completed_execution_count\" AND metric.labels.result = \"failed\"",
-        "aggregations": [
-          {
-            "alignmentPeriod": "300s",
-            "perSeriesAligner": "ALIGN_DELTA",
-            "crossSeriesReducer": "REDUCE_SUM"
-          }
-        ],
-        "comparison": "COMPARISON_GT",
-        "thresholdValue": 0,
-        "duration": "0s",
-        "trigger": {
-          "count": 1
+      "displayName": "Prober failure detail logged",
+      "conditionMatchedLog": {
+        "filter": "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"${JOB_NAME}\" AND resource.labels.location=\"${REGION}\" AND textPayload:\"PROBER_FAILURE_ALERT\"",
+        "labelExtractors": {
+          "failure_details": "EXTRACT(textPayload)"
         }
       }
     }
   ],
+  "alertStrategy": {
+    "notificationRateLimit": {
+      "period": "300s"
+    },
+    "autoClose": "1800s"
+  },
   "combiner": "OR",
   "enabled": true,
   "notificationChannels": [
@@ -531,12 +531,8 @@ EOF
   ]
 }
 EOF
-      gcloud monitoring policies create --policy-from-file="${TMP_POLICY_JSON}" --project="${PROJECT_ID}"
-      rm -f "${TMP_POLICY_JSON}"
-    else
-      echo "Alert policy already exists: ${EXISTING_POLICY}"
-    fi
-  fi
+  upsert_policy "${FAIL_POLICY_NAME}" "${TMP_FAIL_JSON}"
+  rm -f "${TMP_FAIL_JSON}"
 fi
 
 echo "================================================================================"

@@ -245,3 +245,59 @@ func TestFormatJudgeVerdict(t *testing.T) {
 		t.Errorf("unexpected unfulfilled verdict output: %s", out2)
 	}
 }
+
+func TestFormatSingleLineSummaryAndFailureAlert(t *testing.T) {
+	report := ProberReport{
+		ProjectID:        "proj-1",
+		EngineID:         "eng-1",
+		TotalProbes:      2,
+		FunctionalPassed: 1,
+		SemanticPassed:   1,
+		SLOPassed:        1,
+		Results: []ProbeResult{
+			{
+				ID:             "sharepoint_01",
+				Passed:         true,
+				HasCitations:   true,
+				StatusCode:     200,
+				TotalLatencyMs: 5200,
+				SemanticEval:   &SemanticEvaluation{Fulfilled: true, Score: 5},
+			},
+			{
+				ID:             "gdrive_01",
+				Passed:         false,
+				StatusCode:     403,
+				FailureReasons: []string{"bad HTTP status 403: CONNECTOR_AUTH_FAILURE"},
+			},
+		},
+	}
+
+	summary := FormatSingleLineSummary(report, 12.3, true)
+	if strings.Contains(summary, "\n") {
+		t.Errorf("expected single-line summary, got newline: %q", summary)
+	}
+	if !strings.Contains(summary, "PROBER_DAILY_SUMMARY | status=FAIL | func=1/2") || !strings.Contains(summary, "sharepoint_01: PASS") || !strings.Contains(summary, "gdrive_01: FAIL") {
+		t.Errorf("unexpected single-line summary: %s", summary)
+	}
+
+	alert := FormatSingleLineFailureAlert(report, true)
+	if strings.Contains(alert, "\n") {
+		t.Errorf("expected single-line alert, got newline: %q", alert)
+	}
+	if !strings.Contains(alert, "PROBER_FAILURE_ALERT | failed=1/2") || !strings.Contains(alert, "CONNECTOR_AUTH_FAILURE") {
+		t.Errorf("unexpected single-line alert: %s", alert)
+	}
+
+	passing := ProberReport{
+		TotalProbes:      1,
+		FunctionalPassed: 1,
+		SemanticPassed:   1,
+		SLOPassed:        1,
+		Results: []ProbeResult{
+			{ID: "p1", Passed: true, StatusCode: 200, SemanticEval: &SemanticEvaluation{Fulfilled: true}},
+		},
+	}
+	if got := FormatSingleLineFailureAlert(passing, true); got != "" {
+		t.Errorf("expected empty failure alert on all-pass run, got: %s", got)
+	}
+}

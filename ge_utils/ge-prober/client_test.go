@@ -162,3 +162,32 @@ func TestExecuteStreamAssist_Success(t *testing.T) {
 		t.Errorf("expected session preserved, got '%s'", chunks[1].SessionInfo.Session)
 	}
 }
+
+func TestBuildStreamAssistRequest_FiltersDriveVsSharePointDataStores(t *testing.T) {
+	cfg := &Config{
+		ProjectID: "proj-123",
+		Location:  "global",
+		DataStoreIDs: []string{
+			"drive-apr26_123_google_drive",
+			"sharepoint-global-2_456_file",
+		},
+	}
+
+	driveReq := BuildStreamAssistRequest(TestCase{Query: "Drive doc", GroundingType: "google_drive"}, cfg, "")
+	if driveReq.ToolsSpec == nil || driveReq.ToolsSpec.VertexAISearchSpec == nil {
+		t.Fatalf("expected vertexAiSearchSpec for google_drive when drive data store is configured")
+	}
+	driveSpecs := driveReq.ToolsSpec.VertexAISearchSpec.DataStoreSpecs
+	if len(driveSpecs) != 1 || !strings.Contains(driveSpecs[0].DataStore, "drive-apr26_123_google_drive") {
+		t.Fatalf("expected only drive data store, got: %+v", driveSpecs)
+	}
+
+	spReq := BuildStreamAssistRequest(TestCase{Query: "SharePoint doc", GroundingType: "vertex_ai_search"}, cfg, "")
+	if spReq.ToolsSpec == nil || spReq.ToolsSpec.VertexAISearchSpec == nil {
+		t.Fatalf("expected vertexAiSearchSpec for sharepoint")
+	}
+	spSpecs := spReq.ToolsSpec.VertexAISearchSpec.DataStoreSpecs
+	if len(spSpecs) != 1 || !strings.Contains(spSpecs[0].DataStore, "sharepoint-global-2_456_file") {
+		t.Fatalf("expected only sharepoint data store, got: %+v", spSpecs)
+	}
+}

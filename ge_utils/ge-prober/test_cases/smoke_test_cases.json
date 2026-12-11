@@ -20,7 +20,34 @@
         "500",
         "503",
         "USER_PROJECT_DENIED",
-        "AUTH_REQUIRED"
+        "AUTH_REQUIRED",
+        "CONNECTOR_AUTH_FAILURE"
+      ],
+      "must_have_citations": true
+    }
+  },
+  {
+    "id": "smoke_m365_sharepoint_01",
+    "module": "3P Microsoft 365 Connectors",
+    "subsystem": "sharepoint",
+    "title": "SharePoint Document Retrieval",
+    "query": "Find documents about FormSG in our SharePoint site.",
+    "expected_behavior": "Must query the configured SharePoint data store via vertexAiSearchSpec and return grounded citations.",
+    "semantic_contract": "The response must synthesize relevant SharePoint documents about FormSG with grounded sources. It must NOT be a refusal, auth error, or ungrounded hallucination.",
+    "grounding_type": "vertex_ai_search",
+    "slo_targets": {
+      "max_ttft_ms": 60000.0,
+      "max_ttlt_ms": 90000.0
+    },
+    "assertions": {
+      "must_contain_keywords": [],
+      "forbidden_errors": [
+        "401",
+        "403",
+        "500",
+        "503",
+        "USER_PROJECT_DENIED",
+        "CONNECTOR_NOT_AUTHORIZED"
       ],
       "must_have_citations": true
     }

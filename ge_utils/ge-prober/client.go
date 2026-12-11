@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 	"time"
 )
 
@@ -41,6 +42,32 @@ func BuildStreamAssistURL(location, projectID, engineID, assistantID string) str
 	)
 }
 
+func buildDataStoreSpecs(projectID, location string, ids []string) []DataStoreSpec {
+	var dsSpecs []DataStoreSpec
+	for _, dsID := range ids {
+		dsPath := dsID
+		if !strings.HasPrefix(dsID, "projects/") {
+			dsPath = fmt.Sprintf(
+				"projects/%s/locations/%s/collections/default_collection/dataStores/%s",
+				projectID, location, dsID,
+			)
+		}
+		dsSpecs = append(dsSpecs, DataStoreSpec{DataStore: dsPath})
+	}
+	return dsSpecs
+}
+
+func filterDataStoreIDs(ids []string, wantDrive bool) []string {
+	var filtered []string
+	for _, id := range ids {
+		isDrive := strings.Contains(strings.ToLower(id), "drive")
+		if wantDrive == isDrive {
+			filtered = append(filtered, id)
+		}
+	}
+	return filtered
+}
+
 // BuildStreamAssistRequest constructs the appropriate JSON payload for a test case.
 func BuildStreamAssistRequest(tc TestCase, cfg *Config, sessionID string) StreamAssistRequest {
 	req := StreamAssistRequest{
@@ -52,19 +79,18 @@ func BuildStreamAssistRequest(tc TestCase, cfg *Config, sessionID string) Stream
 	}
 
 	switch tc.GroundingType {
-	case "vertex_ai_search":
-		if len(cfg.DataStoreIDs) > 0 {
-			var dsSpecs []DataStoreSpec
-			for _, dsID := range cfg.DataStoreIDs {
-				dsPath := fmt.Sprintf(
-					"projects/%s/locations/%s/collections/default_collection/dataStores/%s",
-					cfg.ProjectID, cfg.Location, dsID,
-				)
-				dsSpecs = append(dsSpecs, DataStoreSpec{DataStore: dsPath})
+	case "vertex_ai_search", "sharepoint":
+		dsIDs := tc.DataStoreIDs
+		if len(dsIDs) == 0 {
+			dsIDs = filterDataStoreIDs(cfg.DataStoreIDs, false)
+			if len(dsIDs) == 0 {
+				dsIDs = cfg.DataStoreIDs
 			}
+		}
+		if len(dsIDs) > 0 {
 			req.ToolsSpec = &ToolsSpec{
 				VertexAISearchSpec: &VertexAISearchSpec{
-					DataStoreSpecs: dsSpecs,
+					DataStoreSpecs: buildDataStoreSpecs(cfg.ProjectID, cfg.Location, dsIDs),
 				},
 			}
 		}
@@ -82,7 +108,19 @@ func BuildStreamAssistRequest(tc TestCase, cfg *Config, sessionID string) Stream
 			WebGroundingSpec: map[string]interface{}{},
 		}
 	case "google_drive", "gdrive":
-		// Direct query routing to 1P Google Workspace Google Drive Connector without injecting web search or 3P data stores
+		// Attach explicit Drive data stores when configured so StreamAssist hits the connector
+		// directly instead of falling back to ungrounded LLM memory.
+		dsIDs := tc.DataStoreIDs
+		if len(dsIDs) == 0 {
+			dsIDs = filterDataStoreIDs(cfg.DataStoreIDs, true)
+		}
+		if len(dsIDs) > 0 {
+			req.ToolsSpec = &ToolsSpec{
+				VertexAISearchSpec: &VertexAISearchSpec{
+					DataStoreSpecs: buildDataStoreSpecs(cfg.ProjectID, cfg.Location, dsIDs),
+				},
+			}
+		}
 	case "gemini_notebook", "notebooklm":
 		// Direct query against notebook knowledge base without injecting external data stores
 	}
@@ -133,7 +171,7 @@ func (c *StreamAssistClient) ExecuteStreamAssistWithURL(
 	}
 
 	if res.StatusCode != http.StatusOK {
-		return nil, res.StatusCode, fmt.Errorf("HTTP %d: %s", res.StatusCode, string(respBytes[:min(len(respBytes), 300)]))
+		return nil, res.StatusCode, fmt.Errorf("HTTP %d: %s", res.StatusCode, string(respBytes[:min(len(respBytes), 600)]))
 	}
 
 	var chunks []StreamAssistChunk
