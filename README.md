@@ -14,6 +14,7 @@ Self-contained demos, starter packs, utilities, and codelabs for Gemini Enterpri
 * [okf_context_sets](./okf_context_sets/): Push an Open Knowledge Format (OKF) bundle into a Knowledge Catalog context set with `kcmd`, pull it back, load a matching BigQuery table, and test it in a Gemini Enterprise app.
 * [agents_cli](./agents_cli/): Agents generated and managed with `agents-cli` (for example `hr-onboarding-agent`).
 * [antigravity_port_demos](./antigravity_port_demos/): Three self-contained 4-minute Google Antigravity demos (Cymbal Port): live Databricks yard route optimization, offline Finance PDF/CSV invoice reconciliation with `/learn` and Automations, and governed Terraform security audit with strict Permission Presets.
+* [antigravity_demos](./antigravity_demos/): Google Antigravity demo apps (including the [conference-website](./antigravity_demos/conference-website/) technical conference web app).
 * [finance_demos](./finance_demos/): Self-contained Financial Services (FSI) and FP&A multi-agent demos on ADK, Agent Engine, BigQuery, Vertex AI Search, and Gemini Enterprise:
   * [fpa_variance_copilot](./finance_demos/fpa_variance_copilot/): Cymbal Bank FP&A variance analysis, memo grounding, forecast policy audits, and NIM stress testing with reconciled BigQuery, DOCX, PDF, and Excel assets.
   * [regulatory_explorer](./finance_demos/regulatory_explorer/): Clean-room Cymbal Bank regulatory compliance monitor and cross-document policy auditor with synthetic governance docs and live public FINRA notice lookup.
@@ -25,6 +26,8 @@ Self-contained demos, starter packs, utilities, and codelabs for Gemini Enterpri
 * [adk_mcp_explainer](./adk_mcp_explainer/): Secure FastMCP server and ADK client agent playground on Cloud Run.
 * [a2a_adk_sample](./a2a_adk_sample/): Deploying an A2A-enabled ADK agent to Cloud Run and registering it with Gemini Enterprise.
 * [a2a_from_scratch](./a2a_from_scratch/): A2A protocol demo with a purchasing concierge agent and remote seller agents.
+* [cymbal-rag-agent](./cymbal-rag-agent/): ReAct ADK RAG agent scaffolded with `agent-starter-pack` for Vertex AI Agent Engine.
+* [sdd-adk-agents-agy](./sdd-adk-agents-agy/): Spec-Driven AI Agent Development (SDD) restaurant concierge starter with ADK, MCP Toolbox, and Antigravity workflows.
 
 ## Gemini Enterprise Utilities
 
@@ -39,6 +42,7 @@ Self-contained demos, starter packs, utilities, and codelabs for Gemini Enterpri
   * [ge_connector_iam_test](./ge_utils/ge_connector_iam_test/): Repeatable test of connector-level IAM for a Custom MCP connector in classic Gemini Enterprise, with a Go MCP server.
   * [ge_headless_demo](./ge_utils/ge_headless_demo/): Zero-dependency Python and HTML demo calling Gemini Enterprise headlessly over regional REST (`streamAssist` v1 and `v1alpha` agent discovery).
   * [ge_agy_quota_monitor](./ge_utils/ge_agy_quota_monitor/): Script to check Gemini Enterprise and Google Antigravity weekly pooled Weighted Token Unit (WTU) quota usage from Cloud Monitoring.
+* [streamassist_connector](./streamassist_connector/): Flask web app and CLI client calling Gemini Enterprise `streamAssist` with Google 3-Legged OAuth (3LO) token propagation.
 
 ## Codelabs
 
