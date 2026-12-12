@@ -1,0 +1,95 @@
+# Agent Factory Application Repository Pipeline (Azure DevOps + Keyless GCP WIF)
+# Runs unit tests, builds an immutable container image, and pushes @sha256 to Artifact Registry.
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - agents/*
+      - mcp-servers/*
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - agents/*
+      - mcp-servers/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  GCP_MGMT_PROJECT_ID: "$(MGMT_PROJECT_ID)"
+  GCP_MGMT_PROJECT_NUMBER: "$(MGMT_PROJECT_NUMBER)"
+  GCP_REGION: "asia-southeast1"
+  GCP_WIF_POOL: "agent-factory-azure-pool"
+  GCP_WIF_PROVIDER: "azure-devops-oidc"
+  GCP_DEPLOYER_SA: "agent-factory-deployer@$(MGMT_PROJECT_ID).iam.gserviceaccount.com"
+  AZURE_WIF_SERVICE_CONNECTION: "$(AZDO_WIF_CONNECTION)"
+  AR_REPO: "agent-factory-images"
+  COMPONENT_PATH: "$(AGENT_COMPONENT_PATH)"
+  IMAGE_NAME: "$(AGENT_IMAGE_NAME)"
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+    displayName: "Use Python 3.12"
+
+  - bash: |
+      set -euo pipefail
+      python3 -m pip install --upgrade pip
+      if [ -f "$(COMPONENT_PATH)/requirements.txt" ]; then
+        pip install -r "$(COMPONENT_PATH)/requirements.txt"
+      fi
+      if [ -d "$(COMPONENT_PATH)/tests" ]; then
+        pip install pytest
+        pytest "$(COMPONENT_PATH)/tests"
+      fi
+    displayName: "Run component unit tests"
+
+  - task: AzureCLI@2
+    condition: ne(variables['Build.Reason'], 'PullRequest')
+    displayName: "Authenticate via WIF and push immutable @sha256 image"
+    inputs:
+      azureSubscription: "$(AZURE_WIF_SERVICE_CONNECTION)"
+      addSpnToEnvironment: true
+      scriptType: "bash"
+      scriptLocation: "inlineScript"
+      inlineScript: |
+        set -euo pipefail
+        mkdir -p "$(Pipeline.Workspace)/wif"
+        printf '%s' "$idToken" > "$(Pipeline.Workspace)/wif/oidc.jwt"
+
+        cat << EOF > "$(Pipeline.Workspace)/wif/adc.json"
+        {
+          "type": "external_account",
+          "audience": "//iam.googleapis.com/projects/$(GCP_MGMT_PROJECT_NUMBER)/locations/global/workloadIdentityPools/$(GCP_WIF_POOL)/providers/$(GCP_WIF_PROVIDER)",
+          "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
+          "token_url": "https://sts.googleapis.com/v1/token",
+          "service_account_impersonation_url": "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/$(GCP_DEPLOYER_SA):generateAccessToken",
+          "credential_source": {
+            "file": "$(Pipeline.Workspace)/wif/oidc.jwt",
+            "format": { "type": "text" }
+          }
+        }
+        EOF
+
+        export GOOGLE_APPLICATION_CREDENTIALS="$(Pipeline.Workspace)/wif/adc.json"
+        unset GOOGLE_CLOUD_QUOTA_PROJECT || true
+        gcloud auth login --cred-file="${GOOGLE_APPLICATION_CREDENTIALS}" --quiet
+        gcloud auth configure-docker "$(GCP_REGION)-docker.pkg.dev" --quiet
+
+        IMAGE_URI="$(GCP_REGION)-docker.pkg.dev/$(GCP_MGMT_PROJECT_ID)/$(AR_REPO)/$(IMAGE_NAME)"
+        TAG_URI="${IMAGE_URI}:$(Build.SourceVersion)"
+        docker build -t "${TAG_URI}" "$(COMPONENT_PATH)"
+        docker push "${TAG_URI}"
+
+        DIGEST=$(docker inspect --format='{{index .RepoDigests 0}}' "${TAG_URI}")
+        echo "Pushed immutable image digest: ${DIGEST}"
+        echo "##vso[task.setvariable variable=IMAGE_DIGEST;isOutput=true]${DIGEST}"
+    name: build_push

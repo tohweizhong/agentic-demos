@@ -1,0 +1,16 @@
+project_id      = "your-mgmt-project-id"
+entra_tenant_id = "00000000-0000-0000-0000-000000000000"
+
+# Copy the exact Subject from Azure DevOps:
+# Project Settings -> Service connections -> <connection> -> Workload Identity federation details
+azure_devops_subject = "/eid1/c/pub/t/exampleTenantToken/a/exampleAppToken/sc/00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000002"
+
+# Optional: set Entra App Object ID (oid) if pinning assertion.oid instead of assertion.sub
+# azure_devops_app_object_id = "00000000-0000-0000-0000-000000000003"
+
+# Optional: enable two-phase VPC Service Controls ingress policies
+enable_vpc_sc_ingress        = false
+vpc_sc_access_policy_id      = "123456789012"
+vpc_sc_perimeter_name        = "agent_factory_perimeter"
+vpc_sc_source_access_level   = "accessPolicies/123456789012/accessLevels/azure_devops_runners"
+target_spoke_project_numbers = ["111111111111", "222222222222"]

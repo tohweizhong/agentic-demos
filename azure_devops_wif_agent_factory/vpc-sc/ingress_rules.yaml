@@ -1,0 +1,56 @@
+# Two-phase VPC Service Controls ingress rules for Azure DevOps WIF + Agent Factory.
+# Apply with:
+#   gcloud access-context-manager perimeters update <PERIMETER_NAME> \
+#     --policy=<ACCESS_POLICY_ID> \
+#     --set-ingress-policies=vpc-sc/ingress_rules.yaml
+#
+# Warning: --set-ingress-policies replaces all existing ingress rules on the perimeter.
+# Export existing rules first with:
+#   gcloud access-context-manager perimeters describe <PERIMETER_NAME> \
+#     --policy=<ACCESS_POLICY_ID> --format="yaml(status.ingressPolicies)"
+#
+# Important for Infrastructure Manager (config.googleapis.com) inside VPC-SC:
+#   1. Configure a Cloud Build private worker pool (--worker-pool) inside the same perimeter.
+#   2. Keep the Infrastructure Manager deployer SA, private worker pool, and GCS staging bucket
+#      inside the same perimeter.
+
+# Phase 1: Azure DevOps WIF principal impersonates the deployer service account.
+- ingressFrom:
+    identities:
+      - "principal://iam.googleapis.com/projects/<MGMT_PROJECT_NUMBER>/locations/global/workloadIdentityPools/<WIF_POOL_ID>/subject/<AZURE_ORG_UUID>/<SERVICE_CONN_UUID>"
+    sources:
+      # Prefer a corporate or Azure DevOps IP range Access Level; use "*" only if runner IPs are dynamic.
+      - accessLevel: "accessPolicies/<ACCESS_POLICY_ID>/accessLevels/<RUNNER_ACCESS_LEVEL>"
+  ingressTo:
+    resources:
+      - "projects/<MGMT_PROJECT_NUMBER>"
+    operations:
+      - serviceName: "iamcredentials.googleapis.com"
+        methodSelectors:
+          - method: "*"
+
+# Phase 2: Impersonated deployer service account calls Infrastructure Manager, Artifact Registry,
+# Cloud Build, and Cloud Storage inside the management and target spoke projects.
+- ingressFrom:
+    identities:
+      - "serviceAccount:<DEPLOYER_SA_ID>@<MGMT_PROJECT_ID>.iam.gserviceaccount.com"
+    sources:
+      - accessLevel: "accessPolicies/<ACCESS_POLICY_ID>/accessLevels/<RUNNER_ACCESS_LEVEL>"
+  ingressTo:
+    resources:
+      - "projects/<MGMT_PROJECT_NUMBER>"
+      - "projects/<DEV_SPOKE_PROJECT_NUMBER>"
+      - "projects/<PROD_SPOKE_PROJECT_NUMBER>"
+    operations:
+      - serviceName: "config.googleapis.com"
+        methodSelectors:
+          - method: "*"
+      - serviceName: "artifactregistry.googleapis.com"
+        methodSelectors:
+          - method: "*"
+      - serviceName: "cloudbuild.googleapis.com"
+        methodSelectors:
+          - method: "*"
+      - serviceName: "storage.googleapis.com"
+        methodSelectors:
+          - method: "*"

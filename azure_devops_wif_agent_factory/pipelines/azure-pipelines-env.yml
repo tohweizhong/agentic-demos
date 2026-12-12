@@ -1,0 +1,116 @@
+# Agent Factory Environment Repository Pipeline (Azure DevOps + Keyless GCP WIF)
+# Runs Infrastructure Manager previews on PRs and declarative deployments on main.
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - projects/*
+      - modules/*
+
+pr:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - projects/*
+      - modules/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  # Set these in an Azure DevOps Variable Group or pipeline variables:
+  GCP_MGMT_PROJECT_ID: "$(MGMT_PROJECT_ID)"
+  GCP_MGMT_PROJECT_NUMBER: "$(MGMT_PROJECT_NUMBER)"
+  GCP_REGION: "asia-southeast1"
+  GCP_WIF_POOL: "agent-factory-azure-pool"
+  GCP_WIF_PROVIDER: "azure-devops-oidc"
+  GCP_DEPLOYER_SA: "agent-factory-deployer@$(MGMT_PROJECT_ID).iam.gserviceaccount.com"
+  AZURE_WIF_SERVICE_CONNECTION: "$(AZDO_WIF_CONNECTION)"
+  TARGET_PROJECT_DIR: "projects/$(TARGET_PROJECT_ID)"
+  INFRA_DEPLOYMENT_ID: "geap-$(TARGET_PROJECT_ID)"
+  # Required when Infrastructure Manager operates inside a VPC-SC perimeter:
+  # CLOUD_BUILD_WORKER_POOL: "projects/$(MGMT_PROJECT_ID)/locations/asia-southeast1/workerPools/agent-factory-pool"
+  CLOUD_BUILD_WORKER_POOL: ""
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+    displayName: "Use Python 3.12"
+
+  - bash: |
+      set -euo pipefail
+      if [ -f scripts/validate_catalog.py ]; then
+        python3 scripts/validate_catalog.py "$(TARGET_PROJECT_DIR)"
+      fi
+      if [ -x scripts/check_tool_policy.sh ]; then
+        scripts/check_tool_policy.sh "$(TARGET_PROJECT_DIR)"
+      fi
+    displayName: "Offline YAML and tool-policy validation"
+
+  - task: AzureCLI@2
+    displayName: "Exchange Azure OIDC JWT and run Infrastructure Manager"
+    inputs:
+      azureSubscription: "$(AZURE_WIF_SERVICE_CONNECTION)"
+      addSpnToEnvironment: true
+      scriptType: "bash"
+      scriptLocation: "inlineScript"
+      inlineScript: |
+        set -euo pipefail
+        mkdir -p "$(Pipeline.Workspace)/wif"
+        printf '%s' "$idToken" > "$(Pipeline.Workspace)/wif/oidc.jwt"
+
+        cat << EOF > "$(Pipeline.Workspace)/wif/adc.json"
+        {
+          "type": "external_account",
+          "audience": "//iam.googleapis.com/projects/$(GCP_MGMT_PROJECT_NUMBER)/locations/global/workloadIdentityPools/$(GCP_WIF_POOL)/providers/$(GCP_WIF_PROVIDER)",
+          "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
+          "token_url": "https://sts.googleapis.com/v1/token",
+          "service_account_impersonation_url": "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/$(GCP_DEPLOYER_SA):generateAccessToken",
+          "credential_source": {
+            "file": "$(Pipeline.Workspace)/wif/oidc.jwt",
+            "format": { "type": "text" }
+          }
+        }
+        EOF
+
+        export GOOGLE_APPLICATION_CREDENTIALS="$(Pipeline.Workspace)/wif/adc.json"
+        unset GOOGLE_CLOUD_QUOTA_PROJECT || true
+        gcloud auth login --cred-file="${GOOGLE_APPLICATION_CREDENTIALS}" --quiet
+        gcloud config set project "$(GCP_MGMT_PROJECT_ID)" --quiet
+
+        WORKER_ARGS=()
+        if [ -n "$(CLOUD_BUILD_WORKER_POOL)" ]; then
+          WORKER_ARGS+=(--worker-pool="$(CLOUD_BUILD_WORKER_POOL)")
+        fi
+
+        if [ "$(Build.Reason)" = "PullRequest" ]; then
+          PREVIEW_ID="pr-$(System.PullRequest.PullRequestId)-$(Build.BuildId)"
+          gcloud infra-manager previews create "${PREVIEW_ID}" \
+            --location="$(GCP_REGION)" \
+            --project="$(GCP_MGMT_PROJECT_ID)" \
+            --service-account="projects/$(GCP_MGMT_PROJECT_ID)/serviceAccounts/$(GCP_DEPLOYER_SA)" \
+            --local-source="$(TARGET_PROJECT_DIR)" \
+            --deployment="projects/$(GCP_MGMT_PROJECT_ID)/locations/$(GCP_REGION)/deployments/$(INFRA_DEPLOYMENT_ID)" \
+            "${WORKER_ARGS[@]}" \
+            --quiet
+          gcloud infra-manager previews describe "${PREVIEW_ID}" \
+            --location="$(GCP_REGION)" \
+            --project="$(GCP_MGMT_PROJECT_ID)"
+        else
+          gcloud infra-manager deployments apply "$(INFRA_DEPLOYMENT_ID)" \
+            --location="$(GCP_REGION)" \
+            --project="$(GCP_MGMT_PROJECT_ID)" \
+            --service-account="projects/$(GCP_MGMT_PROJECT_ID)/serviceAccounts/$(GCP_DEPLOYER_SA)" \
+            --local-source="$(TARGET_PROJECT_DIR)" \
+            "${WORKER_ARGS[@]}" \
+            --quiet
+          if [ -x scripts/doctor.sh ]; then
+            scripts/doctor.sh "$(TARGET_PROJECT_ID)"
+          fi
+        fi
